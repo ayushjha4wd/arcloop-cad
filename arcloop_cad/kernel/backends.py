@@ -31,12 +31,79 @@ class OCCBackend(GeometryBackend):
 
     def build(self, doc):
         cq = self.cq
+        from . import occ_ops
+        from .sketch import Sketch
         wp = None
         segs = doc.shaft_segments()
+        sketches: dict[str, Sketch] = {}
+
+        def combine(wp, body, p):
+            at = p.get("at")
+            if at:
+                body = body.translate(tuple(at))
+            rot = p.get("rotate")                         # [ax, ay, az] degrees
+            if rot:
+                for i, ang in enumerate(rot):
+                    if ang:
+                        axis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)][i]
+                        body = body.rotate((0, 0, 0), axis, ang)
+            op = p.get("op", "add")
+            if wp is None:
+                if op == "cut":
+                    raise ValueError("nothing to cut from yet")
+                return body
+            return wp.cut(body) if op == "cut" else wp.intersect(body) if op == "intersect" else wp.union(body)
+
         for f in doc.features:
             if f.suppressed:
                 continue
             p, t = f.params, f.type
+            if t == "sketch":
+                sketches[f.id] = Sketch.from_dict(p["sketch"])
+                continue
+            if t == "sketch_extrude":
+                sk = sketches.get(p["sketch"]) or Sketch.from_dict(doc.get(p["sketch"]).params["sketch"])
+                body = occ_ops.sketch_solid_extrude(cq, sk, p["distance"] if p.get("op") != "cut" or p["distance"] > 0 else p["distance"],
+                                                    p.get("symmetric", False))
+                if p.get("op") == "cut" and not p.get("symmetric") and p.get("flip", True):
+                    body = occ_ops.sketch_solid_extrude(cq, sk, -abs(p["distance"]))
+                wp = combine(wp, body, {"op": p.get("op", "add")})
+                continue
+            if t == "sketch_revolve":
+                sk = sketches.get(p["sketch"]) or Sketch.from_dict(doc.get(p["sketch"]).params["sketch"])
+                body = occ_ops.sketch_solid_revolve(cq, sk, p["angle"], p.get("axis", "U"))
+                wp = combine(wp, body, {"op": p.get("op", "add")})
+                continue
+            if t == "import":
+                body = occ_ops.import_shape(cq, p["path"], p["format"])
+                wp = combine(wp, body, p)
+                continue
+            if t == "hole_on_face":
+                face = occ_ops.resolve_face(wp.val(), p["face"])
+                fr = occ_ops.face_frame(face, p["u"], p["v"])
+                pl = cq.Plane(origin=tuple(fr["origin"]), xDir=tuple(fr["xdir"]), normal=tuple(fr["normal"]))
+                depth = p["depth"] if not p.get("through") else 1e4
+                cut = cq.Workplane(pl).circle(p["diameter"] / 2).extrude(-depth)
+                if p.get("cbore_d"):
+                    cut = cut.union(cq.Workplane(pl).circle(p["cbore_d"] / 2).extrude(-p["cbore_depth"]))
+                wp = wp.cut(cut)
+                continue
+            if t in ("fillet_edges", "chamfer_edges"):
+                solid = wp.val()
+                edges = [occ_ops.resolve_edge(solid, r) for r in p["edges"]]
+                new = solid.fillet(p["radius"], edges) if t == "fillet_edges" else solid.chamfer(p["size"], None, edges)
+                wp = cq.Workplane(obj=new)
+                continue
+            if t in ("box", "plate", "cylinder", "sphere", "extrude", "revolve") and (p.get("at") or p.get("op") or p.get("rotate")):
+                body = {"box": lambda: cq.Workplane("XY").box(p["length"], p["width"], p["height"], centered=(True, True, False)),
+                        "plate": lambda: cq.Workplane("XY").box(p["length"], p["width"], p["thickness"], centered=(True, True, False)),
+                        "cylinder": lambda: cq.Workplane("XY").circle(p["diameter"] / 2).extrude(p["height"]),
+                        "sphere": lambda: cq.Workplane("XY").sphere(p["diameter"] / 2),
+                        "extrude": lambda: cq.Workplane("XY").polyline([tuple(q) for q in p["points"]]).close().extrude(p["height"]),
+                        "revolve": lambda: cq.Workplane("XY").polyline([tuple(q) for q in p["points"]]).close().revolve(360, (0, 0, 0), (1, 0, 0)),
+                        }[t]()
+                wp = combine(wp, body, p)
+                continue
             if t == "box":
                 body = cq.Workplane("XY").box(p["length"], p["width"], p["height"], centered=(True, True, False))
                 wp = body if wp is None else wp.union(body)
@@ -114,6 +181,27 @@ class OCCBackend(GeometryBackend):
         if wp is None:
             raise ValueError("document has no solid body yet")
         return wp
+
+    def topology(self, shape, tol: float = 0.08) -> dict:
+        """Per-face triangles (for picking) + edge polylines with geometric refs."""
+        from . import occ_ops
+        solid = shape.val()
+        verts, tris, fid = [], [], []
+        faces = []
+        for i, f in enumerate(solid.Faces()):
+            v, t = f.tessellate(tol, 0.3)
+            base = len(verts)
+            verts += [[q.x, q.y, q.z] for q in v]
+            tris += [[a + base, b + base, c + base] for a, b, c in t]
+            fid += [i] * len(t)
+            faces.append(occ_ops.face_ref(f))
+        edges = []
+        for e in solid.Edges():
+            n = 2 if e.geomType() == "LINE" else 24
+            pts = [e.positionAt(k / (n - 1)) for k in range(n)]
+            edges.append({**occ_ops.edge_ref(e), "pts": [[round(q.x, 4), round(q.y, 4), round(q.z, 4)] for q in pts]})
+        return {"vertices": np.array(verts, dtype=np.float32), "faces": np.array(tris, dtype=np.int32),
+                "face_id": fid, "face_refs": faces, "edges": edges}
 
     def mesh(self, shape, tol: float = 0.2):
         v, f = shape.val().tessellate(tol, 0.3)

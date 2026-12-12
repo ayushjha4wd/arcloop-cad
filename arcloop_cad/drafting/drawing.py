@@ -49,6 +49,7 @@ class Datum:
     letter: str
     anchor: tuple[float, float]
     view: str = "front"
+    id: str = ""
 
 
 @dataclass
@@ -57,6 +58,7 @@ class Finish:
     anchor: tuple[float, float]
     view: str = "front"
     process: str = ""
+    id: str = ""
 
 
 @dataclass
@@ -64,6 +66,7 @@ class View:
     name: str
     origin: tuple[float, float]    # sheet mm
     scale: float
+    hatch: list[list[tuple[float, float]]] = field(default_factory=list)   # closed polygons to hatch (section)
     lines: list[tuple[tuple[float, float], tuple[float, float], str]] = field(default_factory=list)  # (p,q,style)
     circles: list[tuple[tuple[float, float], float, str]] = field(default_factory=list)
     label: str = ""
@@ -99,6 +102,94 @@ class Drawing:
     def add_gdt(self, **kw) -> GDT:
         g = GDT(**kw); g.id = g.id or self._id("GDT"); self.gdt.append(g); return g
 
+    def occupied(self) -> list[tuple[float, float, float, float]]:
+        """Sheet-mm rectangles used by views (+label), notes and title block."""
+        W, H = SHEETS[self.sheet]
+        rects = [(W - 192, H - 46, W - 8, H - 8), (12, 12, 160, 24 + 4.6 * len(self.notes))]
+        for v in self.views.values():
+            pts = [p for l in v.lines for p in l[:2]] + [(c[0][0] + sx * c[1], c[0][1] + sy * c[1]) for c in v.circles
+                                                          for sx in (-1, 1) for sy in (-1, 1)]
+            pts += [p for r in v.hatch for lp in r for p in lp]
+            if not pts:
+                continue
+            xs = [v.origin[0] + p[0] * v.scale for p in pts]
+            ys = [v.origin[1] - p[1] * v.scale for p in pts]
+            rects.append((min(xs) - 14, min(ys) - 14, max(xs) + 26, max(ys) + 22))
+        return rects
+
+    def free_spot(self, w: float, h: float) -> tuple[float, float] | None:
+        """Top-left sheet position for a w×h block that overlaps nothing (scan right→left, bottom→top)."""
+        W, H = SHEETS[self.sheet]
+        occ = self.occupied()
+        y = H - 50 - h
+        while y >= 14:
+            x = W - 14 - w
+            while x >= 14:
+                if all(x + w < a or x > c or y + h < b or y > d for a, b, c, d in occ):
+                    return x, y
+                x -= 4
+            y -= 4
+        return None
+
+    def _assign_ids(self) -> None:
+        for d in self.datums:
+            if not d.id:
+                d.id = self._id("DAT")
+        for f in self.finishes:
+            if not f.id:
+                f.id = self._id("RA")
+
+    def find(self, aid: str):
+        self._assign_ids()
+        for coll in (self.dims, self.gdt, self.datums, self.finishes):
+            for a in coll:
+                if a.id == aid:
+                    return a
+        return None
+
+    def move(self, aid: str, dx_sheet: float, dy_sheet: float) -> dict:
+        a = self.find(aid)
+        if a is None:
+            raise KeyError(aid)
+        v = self.views[a.view]
+        du, dv = dx_sheet / v.scale, -dy_sheet / v.scale
+        if hasattr(a, "p1"):                     # dimension: move text/leader end (keep feature attachment)
+            if a.kind == "note":
+                a.p2 = (a.p2[0] + du, a.p2[1] + dv)
+            elif a.kind == "linear_h":
+                a.offset -= dy_sheet
+            else:
+                a.offset += dx_sheet
+        else:
+            a.anchor = (a.anchor[0] + du, a.anchor[1] + dv)
+        return {"id": aid, "moved": [dx_sheet, dy_sheet]}
+
+    def edit(self, aid: str, **kw) -> dict:
+        if aid.startswith("NOTE"):
+            i = int(aid[4:]) - 1
+            self.notes[i] = kw.get("text", self.notes[i])
+            return {"id": aid, "text": self.notes[i]}
+        a = self.find(aid)
+        if a is None:
+            raise KeyError(aid)
+        for k, v in kw.items():
+            if k in ("tolerance", "tol") and hasattr(a, "symbol"):
+                a.tol = float(v)
+            elif hasattr(a, k):
+                setattr(a, k, type(getattr(a, k))(v) if getattr(a, k) is not None and not isinstance(getattr(a, k), (list, tuple)) else v)
+        return {"id": aid, **{k: getattr(a, k, None) for k in kw}}
+
+    def delete(self, aid: str) -> None:
+        if aid.startswith("NOTE"):
+            self.notes.pop(int(aid[4:]) - 1)
+            return
+        for coll in (self.dims, self.gdt, self.datums, self.finishes):
+            for a in list(coll):
+                if a.id == aid:
+                    coll.remove(a)
+                    return
+        raise KeyError(aid)
+
     def summary(self) -> dict:
         return {"title": self.title, "sheet": self.sheet, "views": list(self.views), "dimensions": len(self.dims),
                 "gdt_frames": [{"id": g.id, "symbol": g.symbol, "tol": g.tol, "datums": g.datums} for g in self.gdt],
@@ -128,25 +219,30 @@ class Drawing:
             if v.label:
                 o.append(f'<text x="{v.origin[0]:.1f}" y="{v.origin[1] + 0:.1f}" font-size="3.5" dy="0" '
                          f'transform="translate(0,{self._view_label_dy(v):.1f})">{html.escape(v.label)}</text>')
+        self._assign_ids()
+        for v in self.views.values():
+            for region in v.hatch:
+                o += _hatch_svg(region, v)
         for d in self.dims:
-            o += self._svg_dim(d)
+            o.append(f'<g data-id="{d.id}" class="ann">'); o += self._svg_dim(d); o.append("</g>")
         for g in self.gdt:
-            o += self._svg_gdt(g)
+            o.append(f'<g data-id="{g.id}" class="ann">'); o += self._svg_gdt(g); o.append("</g>")
         for d in self.datums:
             v = self.views[d.view]; x, y = v.origin[0] + d.anchor[0] * v.scale, v.origin[1] - d.anchor[1] * v.scale
+            o.append(f'<g data-id="{d.id}" class="ann">')
             o.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{x:.2f}" y2="{y + 8:.2f}" stroke="#000" stroke-width="0.3"/>'
                      f'<path d="M{x - 2:.2f},{y:.2f} L{x + 2:.2f},{y:.2f} L{x:.2f},{y + 2.5:.2f} z" fill="#000"/>'
                      f'<rect x="{x - 3:.2f}" y="{y + 8:.2f}" width="6" height="6" fill="white" stroke="#000" stroke-width="0.35"/>'
-                     f'<text x="{x:.2f}" y="{y + 12.6:.2f}" font-size="4" text-anchor="middle">{d.letter}</text>')
+                     f'<text x="{x:.2f}" y="{y + 12.6:.2f}" font-size="4" text-anchor="middle">{d.letter}</text></g>')
         for f in self.finishes:
             v = self.views[f.view]; x, y = v.origin[0] + f.anchor[0] * v.scale, v.origin[1] - f.anchor[1] * v.scale
-            o.append(f'<path d="M{x - 3:.2f},{y - 5:.2f} L{x:.2f},{y:.2f} L{x + 6:.2f},{y - 10:.2f}" fill="none" stroke="#000" stroke-width="0.3"/>'
-                     f'<text x="{x + 1:.2f}" y="{y - 10.5:.2f}" font-size="2.6">Ra {f.ra:g}</text>')
+            o.append(f'<g data-id="{f.id}" class="ann"><path d="M{x - 3:.2f},{y - 5:.2f} L{x:.2f},{y:.2f} L{x + 6:.2f},{y - 10:.2f}" fill="none" stroke="#000" stroke-width="0.3"/>'
+                     f'<text x="{x + 1:.2f}" y="{y - 10.5:.2f}" font-size="2.6">Ra {f.ra:g}</text></g>')
         o += self._svg_title(W, H)
         ny = 22
         o.append(f'<text x="16" y="{ny}" font-size="3.2" font-weight="bold">NOTES:</text>')
         for i, n in enumerate(self.notes, 1):
-            o.append(f'<text x="16" y="{ny + 4.6 * i}" font-size="2.8">{i}. {html.escape(n)}</text>')
+            o.append(f'<text data-id="NOTE{i}" class="ann" x="16" y="{ny + 4.6 * i}" font-size="2.8">{i}. {html.escape(n)}</text>')
         o.append("</svg>")
         return "\n".join(o)
 
@@ -276,6 +372,31 @@ class Drawing:
             msp.add_text(f"{k}: {val}", height=2.5, dxfattribs={"layer": "TITLE"}).set_placement((x0 + 3, y0 + 28 - 4.8 * i))
         doc.saveas(path)
         return path
+
+
+def _hatch_svg(region, v: View, pitch: float = 2.0) -> list[str]:
+    """45° section hatching clipped to a region (outer loop + holes, even-odd scanline)."""
+    import math as _m
+    loops = [[(v.origin[0] + x * v.scale, v.origin[1] - y * v.scale) for x, y in lp] for lp in region]
+    o = ['<path d="' + " ".join("M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in P) + " Z" for P in loops)
+         + '" fill="none" stroke="#000" stroke-width="0.5"/>']
+    c, s = _m.cos(_m.pi / 4), _m.sin(_m.pi / 4)
+    Rs = [[(x * c + y * s, -x * s + y * c) for x, y in P] for P in loops]
+    ys = [p[1] for R in Rs for p in R]
+    y = min(ys) + pitch / 2
+    while y < max(ys):
+        xs = []
+        for R in Rs:
+            for i in range(len(R)):
+                (x1, y1), (x2, y2) = R[i - 1], R[i]
+                if (y1 > y) != (y2 > y):
+                    xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+        xs.sort()
+        for a, b in zip(xs[0::2], xs[1::2]):  # noqa: B905
+            p, q = (a * c - y * s, a * s + y * c), (b * c - y * s, b * s + y * c)
+            o.append(f'<line x1="{p[0]:.2f}" y1="{p[1]:.2f}" x2="{q[0]:.2f}" y2="{q[1]:.2f}" stroke="#000" stroke-width="0.15"/>')
+        y += pitch
+    return o
 
 
 def _gdt_glyph(sym: str, cx: float, cy: float) -> str:

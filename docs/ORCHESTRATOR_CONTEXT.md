@@ -57,11 +57,15 @@ against. Arcloop CAD's agent is built in **three layers**. The top two are
 
 | Category   | Examples |
 |------------|----------|
-| `model`    | new_document, sketch_profile, extrude, revolve, box, cylinder, hole, fillet, chamfer, keyway, groove, pattern, boolean, edit_parameter, export_stl/step |
+| `model`    | new_document, box/cylinder/sphere (with at/op=add·cut·intersect/rotate), extrude, revolve, shaft, hole, hole_pattern, pocket, slot, keyway, groove, fillet, chamfer, shell, mirror, edit_parameter, undo/redo, import_file (STEP/IGES/STL/BREP/DXF), export_model |
+| `model` · sketch | sketch_new (plane or picked face), sketch_line/polyline/rect/circle/arc/slot, sketch_constrain (20 constraint types), sketch_set_dimension, sketch_move_point, sketch_finish (extrude/cut/revolve), sketch_edit, sketch_cancel |
+| `model` · selection | hole_on_face, fillet_selected, chamfer_selected — targets are geometric face/edge refs that survive regeneration |
+| `model` · assembly | assembly_new/add/faces/mate/move/delete/solve/export/edit_part (mates: coincident, concentric, distance, parallel, perpendicular, angle, fixed) |
+| `view`     | list_faces, measure, mesh_for_view |
 | `library`  | material_lookup, iso_fit, thread_lookup, bearing_select, standard_search, standard_rule |
 | `intent`   | interpret_intent, extract_requirements, infer_datums, tolerance_advisor |
-| `simulate` | shaft_static, shaft_fatigue, critical_speed, beam_fem, modal_fem, thermal_fem_2d, thermal_shaft, bolt_check, stress_concentration |
-| `draft`    | make_drawing, add_view, add_dimension, add_gdt_frame, add_datum, title_block, export_dxf/svg |
+| `simulate` | shaft_analysis, modal_shaft, beam_fem, fea_static, thermal_fea, thermal_plate_2d, bolt_check, stress_concentration, unbalance, assembly_interference |
+| `draft`    | make_drawing, section_view (hatched), add_dimension, add_gdt_frame, add_datum, add_surface_finish, add_note, drawing_move/edit/delete, export_drawing |
 | `dfm`      | run_dfm (253 Arcloop rules), check_standards (ASME/ISO/KSC/MED), manufacturability_score |
 | `cam`      | plan_route, turning_gcode, milling_gcode, drilling_gcode, feeds_speeds, cycle_time, simulate_toolpath |
 | `workflow` | run_workflow, list_workflows |
@@ -76,3 +80,16 @@ against. Arcloop CAD's agent is built in **three layers**. The top two are
    (e.g. a design workflow must include sim + dfm before drafting is marked
    "released").
 4. `Reporter`: final message + artifacts (STL, STEP, DXF, SVG, G-code, PDF/HTML report).
+
+## Session state (additive)
+
+`ToolContext.extras` holds per-session state that is not part of a part document:
+`sketch` (the active Sketch), `sketch_edit` (feature id being re-edited), `assembly`, `prefs`.
+Tools own these keys; L1 never reads them. Adding a key is an L3 change.
+
+## Selection references
+
+Face/edge picks are stored as geometric references (`{"center","normal"}` / `{"mid"}`) and resolved
+to the nearest matching face/edge at every regeneration (`kernel/occ_ops.py`). This survives most
+upstream edits; a large topology change can rebind a reference to a neighbouring face (the classic
+"topological naming" limit) — re-pick in that case.

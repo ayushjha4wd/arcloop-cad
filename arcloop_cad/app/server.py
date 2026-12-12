@@ -38,10 +38,17 @@ def _state() -> dict:
     doc = agent.ctx.document
     out: dict = {"document": doc.to_dict() if doc else None, "kernel": get_backend().name,
                  "runtime": agent.runtime.name if agent.runtime else "offline (deterministic)"}
-    if doc and doc.features:
+    if doc and any(f.type != "sketch" for f in doc.features):
         try:
-            v, f = doc.mesh(0.08)
-            out["mesh"] = {"vertices": v.round(4).ravel().tolist(), "faces": f.ravel().tolist()}
+            if hasattr(doc.backend, "topology"):
+                from ..tools.model_tools import _topology
+                t = _topology(agent.ctx)
+                out["mesh"] = {"vertices": t["vertices"].round(4).ravel().tolist(), "faces": t["faces"].ravel().tolist(),
+                               "face_id": t["face_id"], "edges": [e["pts"] for e in t["edges"]],
+                               "face_refs": t["face_refs"], "edge_refs": [{k: v for k, v in e.items() if k != "pts"} for e in t["edges"]]}
+            else:
+                v, f = doc.mesh(0.08)
+                out["mesh"] = {"vertices": v.round(4).ravel().tolist(), "faces": f.ravel().tolist()}
             out["properties"] = doc.properties()
         except Exception as e:  # noqa: BLE001
             out["mesh_error"] = str(e)
@@ -50,6 +57,19 @@ def _state() -> dict:
         fields = doc.meta.get("_fields")
         if fields:
             out["fields"] = list(fields)
+    sk = agent.ctx.extras.get("sketch")
+    if sk is not None:
+        from ..tools.sketch_tools import _state as sk_state
+        out["sketch"] = sk_state(sk, solve=False) | {"editing": agent.ctx.extras.get("sketch_edit"), "frame": sk.frame()}
+    asm = agent.ctx.extras.get("assembly")
+    if asm is not None and asm.components:
+        try:
+            out["assembly"] = {"name": asm.name, "components": asm.meshes(0.1),
+                               "mates": [{k: v for k, v in m.items() if k not in ("a", "b")} | {
+                                   "a": m["a"].get("comp"), "b": m.get("b", {}).get("comp")} for m in asm.mates]}
+        except Exception as e:  # noqa: BLE001
+            out["assembly_error"] = str(e)
+    out["prefs"] = agent.ctx.extras.get("prefs", {"units": "mm", "tolerance": 0.08, "theme": "dark"})
     return out
 
 
@@ -151,6 +171,26 @@ async def open_doc(file: UploadFile) -> dict:
     data = json.loads((await file.read()).decode())
     agent.ctx.document = Document.from_dict(data)
     return _state()
+
+
+@app.post("/api/import")
+async def import_upload(file: UploadFile) -> dict:
+    d = WORKDIR / "imports"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / Path(file.filename).name
+    p.write_bytes(await file.read())
+    if p.suffix.lower() == ".json":
+        agent.ctx.document = Document.from_dict(json.loads(p.read_text()))
+        return {"result": {"ok": True, "tool": "open_document", "summary": f"opened {p.name}"}, "state": _state()}
+    r = registry.invoke(agent.ctx, "import_file", {"path": str(p)})
+    return {"result": json.loads(r.model_dump_json()), "state": _state()}
+
+
+@app.post("/api/prefs")
+def set_prefs(prefs: dict) -> dict:
+    cur = agent.ctx.extras.setdefault("prefs", {"units": "mm", "tolerance": 0.08, "theme": "dark"})
+    cur.update(prefs)
+    return cur
 
 
 @app.get("/api/save")

@@ -66,6 +66,7 @@ class ToolContext:
     _n: int = 0
     _a: int = 0
     events: list[dict] = field(default_factory=list)
+    extras: dict = field(default_factory=dict)      # additive session state (active sketch, assembly, prefs)
 
     def next_call_id(self) -> str:
         self._n += 1

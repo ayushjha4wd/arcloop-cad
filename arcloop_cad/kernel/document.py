@@ -33,6 +33,15 @@ FEATURE_TYPES = {
     "fillet": {"radius"},
     "shell": {"thickness"},
     "mirror": {"plane"},
+    # sketch-based
+    "sketch": {"sketch"},                                # Sketch.to_dict()
+    "sketch_extrude": {"sketch", "distance"},            # op: add|cut, symmetric
+    "sketch_revolve": {"sketch", "angle"},               # axis: sketch line id | "U" | "V"; op
+    # placed primitives / selection-driven
+    "import": {"path", "format"},
+    "hole_on_face": {"face", "u", "v", "diameter", "depth"},
+    "fillet_edges": {"edges", "radius"},
+    "chamfer_edges": {"edges", "size"},
 }
 
 

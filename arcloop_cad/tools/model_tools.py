@@ -1,5 +1,5 @@
 """Modeling tools — every feature/edit/export the base CAD application supports."""
-from typing import Any, List, Optional
+from typing import Any, List, Optional  # noqa: F401
 
 from ..kernel.document import Document
 from .envelope import ToolContext, ToolFailure, ToolOutput, tool
@@ -9,6 +9,16 @@ def _doc(ctx: ToolContext) -> Document:
     if ctx.document is None:
         ctx.document = Document()
     return ctx.document
+
+
+def _place(params: dict, at, op, rotate) -> dict:
+    if at:
+        params["at"] = list(at)
+    if op and op != "add":
+        params["op"] = op
+    if rotate:
+        params["rotate"] = list(rotate)
+    return params
 
 
 def _added(ctx, f, extra: str = "") -> ToolOutput:
@@ -31,9 +41,10 @@ def new_document(ctx: ToolContext, name: str = "Part1", material: str = "AISI_10
 
 
 @tool("model", side_effect=True, examples=("box 100 60 20",))
-def box(ctx: ToolContext, length: float, width: float, height: float) -> ToolOutput:
-    """Add a rectangular block (centred in XY, sitting on Z=0)."""
-    return _added(ctx, _doc(ctx).add("box", dict(length=length, width=width, height=height)))
+def box(ctx: ToolContext, length: float, width: float, height: float, at: Optional[List[float]] = None,
+        op: str = "add", rotate: Optional[List[float]] = None) -> ToolOutput:
+    """Add a rectangular block (centred in XY on its base). at=[x,y,z] position, op=add|cut|intersect, rotate=[ax,ay,az]°."""
+    return _added(ctx, _doc(ctx).add("box", _place(dict(length=length, width=width, height=height), at, op, rotate)))
 
 
 @tool("model", side_effect=True)
@@ -43,15 +54,16 @@ def plate(ctx: ToolContext, length: float, width: float, thickness: float) -> To
 
 
 @tool("model", side_effect=True, examples=("cylinder 40 80",))
-def cylinder(ctx: ToolContext, diameter: float, height: float) -> ToolOutput:
-    """Add a cylinder along +Z."""
-    return _added(ctx, _doc(ctx).add("cylinder", dict(diameter=diameter, height=height)))
+def cylinder(ctx: ToolContext, diameter: float, height: float, at: Optional[List[float]] = None,
+             op: str = "add", rotate: Optional[List[float]] = None) -> ToolOutput:
+    """Add a cylinder along +Z. at=[x,y,z] base centre, op=add|cut|intersect, rotate=[ax,ay,az]°."""
+    return _added(ctx, _doc(ctx).add("cylinder", _place(dict(diameter=diameter, height=height), at, op, rotate)))
 
 
 @tool("model", side_effect=True)
-def sphere(ctx: ToolContext, diameter: float) -> ToolOutput:
-    """Add a sphere at the origin."""
-    return _added(ctx, _doc(ctx).add("sphere", dict(diameter=diameter)))
+def sphere(ctx: ToolContext, diameter: float, at: Optional[List[float]] = None, op: str = "add") -> ToolOutput:
+    """Add a sphere (centre at `at`, default origin)."""
+    return _added(ctx, _doc(ctx).add("sphere", _place(dict(diameter=diameter), at, op, None)))
 
 
 @tool("model", side_effect=True, aliases=("sketch_extrude",))
@@ -237,3 +249,94 @@ def mesh_for_view(ctx: ToolContext, tolerance: float = 0.1) -> ToolOutput:
     v, f = _doc(ctx).mesh(tolerance)
     return ToolOutput({"vertices": v.round(4).ravel().tolist(), "faces": f.ravel().tolist(),
                        "n_tri": int(len(f))}, summary=f"{len(f)} triangles")
+
+
+@tool("view", aliases=("faces", "topology"))
+def list_faces(ctx: ToolContext) -> ToolOutput:
+    """Faces (id, type, centre, normal, area) and edges (id, type, midpoint, length) of the current solid,
+    for selecting targets of hole_on_face / fillet_selected / sketch_new(face=…)."""
+    t = _topology(ctx)
+    return ToolOutput({"faces": [{"id": i, **f} for i, f in enumerate(t["face_refs"])],
+                       "edges": [{"id": i, **{k: v for k, v in e.items() if k != "pts"}} for i, e in enumerate(t["edges"])]},
+                      summary=f"{len(t['face_refs'])} faces, {len(t['edges'])} edges")
+
+
+def _topology(ctx):
+    doc = _doc(ctx)
+    key = ("topo", id(doc._shape))
+    if ctx.extras.get("_topo_key") != key or doc._shape is None:
+        if not hasattr(doc.backend, "topology"):
+            raise ToolFailure("UNAVAILABLE", "face/edge picking needs the OCC kernel (pip install cadquery)")
+        ctx.extras["_topo"] = doc.backend.topology(doc.shape())
+        ctx.extras["_topo_key"] = ("topo", id(doc._shape))
+    return ctx.extras["_topo"]
+
+
+def _face_ref(ctx, face) -> dict:
+    if isinstance(face, dict):
+        return face
+    t = _topology(ctx)
+    try:
+        return t["face_refs"][int(face)]
+    except (IndexError, ValueError):
+        raise ToolFailure("NOT_FOUND", f"no face {face}")
+
+
+def _edge_refs(ctx, edges) -> list[dict]:
+    t = _topology(ctx)
+    out = []
+    for e in edges:
+        if isinstance(e, dict):
+            out.append({"mid": e["mid"]})
+        else:
+            try:
+                out.append({"mid": t["edges"][int(e)]["mid"]})
+            except (IndexError, ValueError):
+                raise ToolFailure("NOT_FOUND", f"no edge {e}")
+    return out
+
+
+@tool("model", side_effect=True, aliases=("hole_face",))
+def hole_on_face(ctx: ToolContext, face: Any, diameter: float, depth: float = 10.0, u: float = 0.0, v: float = 0.0,
+                 through: bool = False, cbore_d: Optional[float] = None, cbore_depth: float = 0.0,
+                 fit: Optional[str] = None) -> ToolOutput:
+    """Hole normal to a picked face (face id from list_faces or a face ref), offset (u, v) from the face centre.
+    Optional counterbore."""
+    ref = _face_ref(ctx, face)
+    p = dict(face={"center": ref["center"], "normal": ref["normal"]}, u=u, v=v, diameter=diameter, depth=depth,
+             through=through, fit=fit)
+    if cbore_d:
+        p.update(cbore_d=cbore_d, cbore_depth=cbore_depth)
+    return _added(ctx, _doc(ctx).add("hole_on_face", p))
+
+
+@tool("model", side_effect=True, aliases=("fillet_edges",))
+def fillet_selected(ctx: ToolContext, edges: List[Any], radius: float) -> ToolOutput:
+    """Fillet only the picked edges (edge ids from list_faces or edge refs)."""
+    return _added(ctx, _doc(ctx).add("fillet_edges", dict(edges=_edge_refs(ctx, edges), radius=radius)))
+
+
+@tool("model", side_effect=True, aliases=("chamfer_edges",))
+def chamfer_selected(ctx: ToolContext, edges: List[Any], size: float) -> ToolOutput:
+    """Chamfer only the picked edges."""
+    return _added(ctx, _doc(ctx).add("chamfer_edges", dict(edges=_edge_refs(ctx, edges), size=size)))
+
+
+@tool("model", side_effect=True, aliases=("import",))
+def import_file(ctx: ToolContext, path: str, format: Optional[str] = None, at: Optional[List[float]] = None,
+                op: str = "add") -> ToolOutput:
+    """Import STEP/IGES/BREP/STL as a body (add/cut), or DXF as an editable sketch (opens the sketcher)."""
+    from pathlib import Path as _P
+    fmt = (format or _P(path).suffix.lstrip(".")).lower()
+    if not _P(path).exists():
+        raise ToolFailure("NOT_FOUND", path)
+    if fmt == "dxf":
+        from ..kernel.occ_ops import dxf_to_sketch
+        sk = dxf_to_sketch(path)
+        ctx.extras["sketch"] = sk
+        ctx.extras["sketch_edit"] = None
+        return ToolOutput({"entities": len(sk.entities), "loops": len(sk.loops()), "area_mm2": round(sk.profile_area(), 3)},
+                          summary=f"DXF → sketch with {len(sk.entities)} entities, {len(sk.loops())} closed loops; "
+                                  "use sketch_finish to extrude")
+    f = _doc(ctx).add("import", _place({"path": str(path), "format": fmt}, at, op, None), name=_P(path).stem)
+    return _added(ctx, f, f" ({fmt.upper()})")

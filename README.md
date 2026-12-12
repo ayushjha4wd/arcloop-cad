@@ -8,6 +8,17 @@ ribbon, the command line, natural language, multi-step workflows, or MCP.
 > The deterministic orchestrator (L1) and the tool-calling core (L2) are frozen; only the bottom layer
 > (LLM runtimes, geometry kernels, solvers) is meant to change.
 
+## Base CAD
+
+- **Sketcher**: lines, rectangles, circles, arcs and slots, with 20 constraint types (coincident, H/V, parallel, perpendicular, tangent, equal, concentric, fix, length, distance, radius/diameter, angle, symmetric, …). It shows remaining DOF, flags conflicts, and lets you drag points and edit dimensions by clicking them. Sketch on XY/XZ/YZ, an offset plane or a picked face, then extrude, cut or revolve. Sketches can be re-edited later.
+- **Parametric features** on the OpenCascade kernel: a history tree with edit, suppress, delete, undo and redo; bodies placed with `at`/`rotate` and combined with `op=add|cut|intersect`.
+- **Viewport picking**: click faces or edges (shift to add) to put a hole where you clicked, fillet or chamfer only the selected edges, sketch on a face, or measure.
+- **Import and export**: STEP, IGES, STL and BREP in; DXF imported as an editable sketch. STEP, STL, DXF and native JSON out.
+- **Assemblies**: components plus mates (coincident, concentric, distance, parallel, perpendicular, angle, fixed) solved over 6 DOF per component, with interference volumes, BOM, STEP export and in-place part editing.
+- **Inspection**: measure (distance, gap, angle, area, length, radius); a live section plane in the viewport; hatched section views placed in free space on the drawing.
+- **Drawing editor**: drag dimensions, GD&T frames, datums and Ra symbols; double-click to edit; Delete to remove. ASME rules are enforced (for example, datum letters I, O and Q are rejected).
+- **UX**: hotkeys (`?` lists them), mm/in display units, light/dark theme, and a preferences panel.
+
 ## One prompt → manufacturable part
 
 ```
@@ -43,8 +54,10 @@ Force one with `ARCLOOP_RUNTIME=anthropic|openai|gemini|stub`.
 ## Desktop installer
 
 `desktop/` holds a Tauri 2 shell (Rust) plus a PyInstaller engine sidecar. The shell starts the engine on a free
-port, waits for `/api/health` and loads the UI. Build with `desktop/build.ps1` (Windows: NSIS/MSI) or `desktop/build.sh`
-(macOS dmg, Linux AppImage/deb).
+port, waits for `/api/health` and loads the UI.
+
+- **CI installers:** in GitHub, go to Actions ▸ *release* ▸ Run workflow (or push a tag `v0.2.0`). It builds and smoke-tests the engine, then produces the Windows `.exe`/`.msi`, macOS `.dmg` and Linux `.AppImage`/`.deb`, and attaches them to the Release when run from a tag.
+- **Local build:** `desktop/build.ps1` (Windows) or `desktop/build.sh` (macOS/Linux).
 
 ## Layout
 

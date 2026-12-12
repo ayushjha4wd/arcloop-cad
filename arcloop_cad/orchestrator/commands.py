@@ -38,7 +38,9 @@ def _coerce(v: str) -> Any:
         try:
             return json.loads(v)
         except json.JSONDecodeError:
-            pass
+            if v.startswith("[") and v.endswith("]"):
+                inner = v[1:-1].strip()
+                return [_coerce(x.strip().strip("'\"")) for x in inner.split(",")] if inner else []
     return v
 
 
@@ -48,6 +50,8 @@ def parse_command(line: str) -> tuple[str, dict] | None:
         return None
     if line.startswith("/"):
         line = line[1:]
+    import re as _re
+    line = _re.sub(r"\[[^\]]*\]", lambda m: m.group(0).replace(" ", ""), line)   # keep lists as one token
     try:
         toks = shlex.split(line)
     except ValueError:
@@ -82,6 +86,14 @@ def parse_command(line: str) -> tuple[str, dict] | None:
         rest_pos = [p for p in pos if "," not in p]
         args["points"] = pts
         pos = rest_pos
+    if spec.name == "sketch_constrain" and pos:
+        args.setdefault("type", pos[0])
+        ids = [p for p in pos[1:] if _re.fullmatch(r"[plack]\d+", p)]
+        nums = [p for p in pos[1:] if p not in ids]
+        args.setdefault("refs", ids)
+        if nums and "value" not in args:
+            args["value"] = _coerce(nums[0]) if len(nums) == 1 else [_coerce(n) for n in nums]
+        pos = []
     if spec.name == "new_document":
         pos = [p for p in pos if p.lower() not in ("part", "document", "doc")]
     free = [f for f in fields if f not in args]
