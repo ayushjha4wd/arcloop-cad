@@ -53,7 +53,7 @@ def parse_command(line: str) -> tuple[str, dict] | None:
     import re as _re
     line = _re.sub(r"\[[^\]]*\]", lambda m: m.group(0).replace(" ", ""), line)   # keep lists as one token
     try:
-        toks = shlex.split(line)
+        toks = shlex.split(line.replace("\\", "\\\\"))   # keep Windows path backslashes
     except ValueError:
         return None
     name, rest = toks[0].lower(), toks[1:]
