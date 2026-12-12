@@ -1,0 +1,109 @@
+{
+  "standard": "MED",
+  "family": "CAM",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-CAM-001",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "requirement": "The direction of rotation of a cam shall be clearly marked on the drawing.",
+      "checklist_line": "Cam direction of rotation not marked",
+      "condition": "bool(not it['rotation_direction_marked'])",
+      "feature_type": "cam",
+      "suggestion": "Add an arrow showing the direction of rotation"
+    },
+    {
+      "id": "MED-CAM-002",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "requirement": "The zero or program-start reference of a cam shall be conveniently established on the same centre line as the shaft keyway, or by a timing hole drilled on the plate, or by an engraved mark on the p...",
+      "checklist_line": "Verify The zero or program-start reference of a cam shall be conveniently established on the",
+      "condition": "bool(not it['zero_reference_marked'] or it['zero_reference_kind'] not in ['keyway','timing_hole','engraved_mark'])",
+      "feature_type": "cam",
+      "suggestion": "Add establish the zero on the keyway centre line, or add a timing hole, or engrave a mark on the plate"
+    },
+    {
+      "id": "MED-CAM-003",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "requirement": "Where a cam can be fitted back-to-front, the direction of rotation shall also be clearly marked.",
+      "checklist_line": "Verify Where a cam can be fitted back-to-front, the direction of rotation shall also be",
+      "condition": "bool(it.get('can_be_fitted_back_to_front') and not it['rotation_direction_marked'])",
+      "feature_type": "cam",
+      "suggestion": "Add the direction of rotation marking"
+    },
+    {
+      "id": "MED-CAM-004",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "requirement": "A flat follower shall only be used where the cam profile is always convex.",
+      "checklist_line": "Flat follower used on a cam profile with concave portions",
+      "condition": "bool(it['follower_type'] == 'flat' and not it['flat_follower_profile_always_convex'])",
+      "feature_type": "cam",
+      "suggestion": "Add switch to a roller follower or change the profile so it is always convex"
+    },
+    {
+      "id": "MED-CAM-005",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MINOR",
+      "requirement": "Where rapid changes in direction occur on the cam profile, or where the position of the profile is uncertain, more points shall be plotted at 10° or 15° intervals.",
+      "checklist_line": "Cam profile drawn only at 30° intervals through a rapid-change region",
+      "condition": "bool(not it['more_points_at_rapid_change'])",
+      "feature_type": "cam",
+      "suggestion": "Add intermediate points at 10° or 15° intervals"
+    },
+    {
+      "id": "MED-CAM-006",
+      "standard": "MED",
+      "family": "CAM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Cams",
+      "severity": "MINOR",
+      "requirement": "The cam graph Y-axis (follower lift) shall be drawn to exact scale; the X-axis scale shall be stated, e.g. 12 mm representing 30°.",
+      "checklist_line": "Cam graph axes not correctly scaled or labelled",
+      "condition": "bool(not it['cam_graph_axes_correct'] or not it['cam_graph_y_exact'] or not it['cam_graph_x_scale_stated'])",
+      "feature_type": "cam",
+      "suggestion": "Add draw the Y-axis to exact scale and add the X-axis scale (e.g"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "standard": "MED",
+  "file_count": 23,
+  "rule_count": 252,
+  "families": {
+    "ADH": {
+      "file": "MED-ADH.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 11
+    },
+    "APP": {
+      "file": "MED-APP.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 15
+    },
+    "BRG": {
+      "file": "MED-BRG.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 4
+    },
+    "CAM": {
+      "file": "MED-CAM.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 6
+    },
+    "DEV": {
+      "file": "MED-DEV.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 3
+    },
+    "DIM": {
+      "file": "MED-DIM.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 32
+    },
+    "FST": {
+      "file": "MED-FST.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 9
+    },
+    "GDT": {
+      "file": "MED-GDT.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 14
+    },
+    "GEA": {
+      "file": "MED-GEA.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 11
+    },
+    "GP": {
+      "file": "MED-GP.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 7
+    },
+    "ISO": {
+      "file": "MED-ISO.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 2
+    },
+    "KEY": {
+      "file": "MED-KEY.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 11
+    },
+    "LAY": {
+      "file": "MED-LAY.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 7
+    },
+    "LIM": {
+      "file": "MED-LIM.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 9
+    },
+    "LW": {
+      "file": "MED-LW.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 18
+    },
+    "MMC": {
+      "file": "MED-MMC.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 8
+    },
+    "PNE": {
+      "file": "MED-PNE.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 25
+    },
+    "POS": {
+      "file": "MED-POS.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 7
+    },
+    "PRD": {
+      "file": "MED-PRD.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 10
+    },
+    "SEC": {
+      "file": "MED-SEC.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 12
+    },
+    "SPR": {
+      "file": "MED-SPR.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 9
+    },
+    "THR": {
+      "file": "MED-THR.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 8
+    },
+    "WEL": {
+      "file": "MED-WEL.json",
+      "editions": [
+        "2nd"
+      ],
+      "rules": 14
+    }
+  },
+  "by_severity": {
+    "MAJOR": 188,
+    "MINOR": 50,
+    "CRITICAL": 14
+  },
+  "by_category": {
+    "Adhesives": 11,
+    "GD&T": 39,
+    "Bearings": 4,
+    "Cams": 6,
+    "Developments": 3,
+    "Dimensioning": 32,
+    "Linework": 13,
+    "Fasteners": 9,
+    "Datums": 5,
+    "Gears": 11,
+    "Content": 5,
+    "Compliance": 1,
+    "Projection": 2,
+    "Keys": 11,
+    "Scale": 3,
+    "Notes": 1,
+    "Views": 1,
+    "Tolerancing": 9,
+    "Sheet": 3,
+    "TitleBlock": 1,
+    "Lettering": 4,
+    "Pneumatics": 25,
+    "Production": 10,
+    "Sections": 12,
+    "Springs": 9,
+    "Threads": 8,
+    "Welding": 14
+  }
+}

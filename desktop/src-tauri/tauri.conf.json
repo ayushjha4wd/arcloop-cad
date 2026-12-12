@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Arcloop CAD",
+  "version": "0.1.0",
+  "identifier": "tech.arcloop.cad",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [
+      { "label": "main", "title": "Arcloop CAD", "width": 1600, "height": 980, "minWidth": 1100, "minHeight": 700,
+        "url": "index.html" }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "dmg", "appimage", "deb"],
+    "icon": ["icons/icon.png"],
+    "externalBin": ["binaries/arcloop-engine"],
+    "windows": { "nsis": { "installMode": "currentUser" } },
+    "shortDescription": "AI-native parametric CAD",
+    "longDescription": "Parametric CAD with an agent that models, simulates, checks DFM, drafts GD&T and writes G-code."
+  },
+  "plugins": {}
+}

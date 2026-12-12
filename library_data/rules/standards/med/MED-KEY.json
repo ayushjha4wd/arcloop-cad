@@ -1,0 +1,194 @@
+{
+  "standard": "MED",
+  "family": "KEY",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-KEY-001",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A sunk key shall be sunk into the shaft for half its thickness; this measurement shall be taken at the side of the key, not along the centre line through the shaft axis.",
+      "checklist_line": "Sunk key depth measured along the shaft centre line",
+      "condition": "any(k.get('kind') in ['square_parallel','rect_parallel','gib_head'] and not k['is_sunk_to_half_thickness'] for k in m['keys'])",
+      "feature_type": "section",
+      "suggestion": "Add the sunk depth at the side of the key"
+    },
+    {
+      "id": "MED-KEY-002",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MINOR",
+      "requirement": "Square and rectangular keys may be made with a taper of 1 in 100 along the length of the key.",
+      "checklist_line": "Tapered key taper not 1 in 100",
+      "condition": "any(k.get('has_taper_1_in_100') and k.get('taper_ratio') != '1:100' for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add a taper of 1 in 100"
+    },
+    {
+      "id": "MED-KEY-003",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A gib-head key shall have a taper of 1 in 100 on the top surface.",
+      "checklist_line": "Gib-head key taper not on the top surface",
+      "condition": "any(k.get('kind') == 'gib_head' and k.get('taper_on_face') != 'top' for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the 1 in 100 taper on the top surface of the gib-head key"
+    },
+    {
+      "id": "MED-KEY-004",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "Both pairs of opposite faces of a feather key shall be parallel.",
+      "checklist_line": "Feather key faces not parallel on",
+      "condition": "any(k.get('kind') == 'feather' and not k['both_opposite_faces_parallel'] for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the feather key with parallel opposite faces"
+    },
+    {
+      "id": "MED-KEY-005",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A Woodruff key is a segment of a circular disc and fits into a circular recess in the shaft.",
+      "checklist_line": "Woodruff key recess depth or diameter missing",
+      "condition": "any(k.get('kind') == 'woodruff' and (k.get('recess_diameter') is None or k.get('recess_depth_from_shaft_outside') is None) for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add both the recess diameter and the recess depth from the outside of the shaft"
+    },
+    {
+      "id": "MED-KEY-006",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A Woodruff key cannot be used as a feather key since it would jam.",
+      "checklist_line": "Woodruff key used as a feather key",
+      "condition": "any(k.get('kind') == 'woodruff' and k.get('used_as_feather') for k in m['keys'])",
+      "feature_type": "sheet",
+      "suggestion": "Replace with a parallel or feather key"
+    },
+    {
+      "id": "MED-KEY-007",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MINOR",
+      "requirement": "Saddle keys are for light duty only; both flat and hollow saddle keys may have a taper of 1 in 100 on the face in contact with the hub.",
+      "checklist_line": "Saddle key taper not on the hub contact face",
+      "condition": "any(k.get('kind') in ['saddle_flat','saddle_hollow'] and k.get('has_taper_1_in_100') and k.get('taper_on_face') != 'contact_face' for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the 1 in 100 taper on the hub contact face"
+    },
+    {
+      "id": "MED-KEY-008",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "CRITICAL",
+      "requirement": "A parallel shaft keyway and a parallel hub keyway shall each be dimensioned to the bottom of the keyway measured across the diameter of the shaft or the bore of the hub.",
+      "checklist_line": "Parallel keyway dimension not across the diameter",
+      "condition": "any(k.get('kind') in ['square_parallel','rect_parallel','feather'] and not k['keyway_depth_dimension_across_diameter'] for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the keyway depth across the diameter of the shaft or bore of the hub"
+    },
+    {
+      "id": "MED-KEY-009",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A keyway in a tapered shaft shall be dimensioned from the outside edge of the shaft and measured vertically into the bottom of the slot.",
+      "checklist_line": "Tapered-shaft keyway dimensioned across diameter on",
+      "condition": "any(k.get('is_tapered_shaft') and k['keyway_depth_dimension_across_diameter'] for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Convert to the from-outside-edge, vertically measured depth"
+    },
+    {
+      "id": "MED-KEY-010",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "requirement": "A tapered hub with a parallel keyway shall have the dimension to the bottom of the slot taken across the major diameter.",
+      "checklist_line": "Tapered-hub keyway not dimensioned across major diameter",
+      "condition": "any(k.get('is_tapered_hub') and not k['keyway_depth_dimension_across_major_diameter'] for k in m['keys'])",
+      "feature_type": "dimension",
+      "suggestion": "Add across the major diameter of the taper"
+    },
+    {
+      "id": "MED-KEY-011",
+      "standard": "MED",
+      "family": "KEY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.17",
+      "category": "Keys",
+      "severity": "MINOR",
+      "requirement": "A flat surface on a shaft shall be indicated by narrow diagonal lines across the flat.",
+      "checklist_line": "Flat on a shaft missing narrow diagonal lines",
+      "condition": "any(k.get('is_flat_on_shaft') and not k['has_narrow_diagonal_lines'] for k in m['keys'])",
+      "feature_type": "view",
+      "suggestion": "Add the narrow diagonal lines to indicate the flat"
+    }
+  ]
+}

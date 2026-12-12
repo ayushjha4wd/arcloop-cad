@@ -1,0 +1,262 @@
+{
+  "standard": "MED",
+  "family": "APP",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-APP-001",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A straightness tolerance applied to a surface line shall lie between two parallel straight lines separated by the tolerance value.",
+      "checklist_line": "Straightness tolerance for a surface line not using two parallel lines",
+      "condition": "it.get('characteristic') == 'straightness' and it.get('applies_to') == 'surface_line' and it.get('tolerance_zone_shape') != 'two_parallel_lines'",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add use a two-parallel-lines tolerance zone for surface straightness"
+    },
+    {
+      "id": "MED-APP-002",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A straightness tolerance applied to an axis shall be a cylindrical zone of the specified diameter when the ⌀ symbol is used, or a boxed zone of the specified dimensions.",
+      "checklist_line": "Axis straightness tolerance zone shape not consistent with ⌀ symbol",
+      "condition": "it.get('characteristic') == 'straightness' and it.get('applies_to') == 'axis' and not (it.get('tolerance_zone_shape') in ['cylinder','boxed'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add specify a cylindrical or boxed tolerance zone for an axis"
+    },
+    {
+      "id": "MED-APP-003",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A flatness tolerance shall define a zone between two parallel planes, with the tolerance value being the distance between the planes.",
+      "checklist_line": "Flatness tolerance not defined between two parallel planes",
+      "condition": "it.get('characteristic') == 'flatness' and it.get('tolerance_zone_shape') != 'two_parallel_planes'",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add use a two-parallel-planes tolerance zone"
+    },
+    {
+      "id": "MED-APP-004",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A circularity tolerance shall define a zone between two coplanar concentric circles; the tolerance value is the algebraic difference of their radii.",
+      "checklist_line": "Circularity tolerance not defined between two concentric circles",
+      "condition": "it.get('characteristic') == 'circularity' and it.get('tolerance_zone_shape') != 'two_concentric_circles'",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add use a two-concentric-circles tolerance zone"
+    },
+    {
+      "id": "MED-APP-005",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A cylindricity tolerance shall define a zone between two coaxial cylinders; the tolerance value is the radial difference.",
+      "checklist_line": "Cylindricity tolerance not defined between two coaxial cylinders",
+      "condition": "it.get('characteristic') == 'cylindricity' and it.get('tolerance_zone_shape') != 'two_coaxial_cylinders'",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add use a two-coaxial-cylinders tolerance zone"
+    },
+    {
+      "id": "MED-APP-006",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A profile-of-a-line tolerance shall define a zone bounded by two lines (or circles) whose centres lie on the true form; the tolerance value equals the diameter of the circles unless otherwise stated.",
+      "checklist_line": "Profile-of-a-line tolerance zone not defined about the true form",
+      "condition": "it.get('characteristic') == 'profile_of_line' and not it.get('tolerance_zone_about_true_form')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add define the tolerance zone symmetrically about the true form"
+    },
+    {
+      "id": "MED-APP-007",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A profile-of-a-surface tolerance shall define a zone bounded by two surfaces whose spheres have their centres on the true form; the tolerance value equals the sphere diameter.",
+      "checklist_line": "Profile-of-a-surface tolerance zone not defined about the true form",
+      "condition": "it.get('characteristic') == 'profile_of_surface' and not it.get('tolerance_zone_about_true_form')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add define the tolerance zone symmetrically about the true form using spheres"
+    },
+    {
+      "id": "MED-APP-008",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A parallelism tolerance shall be referenced to a datum; the tolerance zone may be two parallel lines, two parallel planes, or a cylinder parallel to the datum.",
+      "checklist_line": "Verify A parallelism tolerance shall be referenced to a datum; the tolerance zone may be",
+      "condition": "it.get('characteristic') == 'parallelism' and not it.get('datum_refs')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a datum reference to the parallelism tolerance"
+    },
+    {
+      "id": "MED-APP-009",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A perpendicularity tolerance shall be referenced to a datum; the tolerance zone may be two parallel lines, two parallel planes, or a cylinder perpendicular to the datum.",
+      "checklist_line": "Verify A perpendicularity tolerance shall be referenced to a datum; the tolerance zone may be",
+      "condition": "it.get('characteristic') == 'perpendicularity' and not it.get('datum_refs')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a datum reference to the perpendicularity tolerance"
+    },
+    {
+      "id": "MED-APP-010",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An angularity tolerance shall define a zone between two parallel lines or planes inclined at the specified basic angle to the datum; the angle is a boxed (TED) dimension.",
+      "checklist_line": "Angularity tolerance angle not specified as a TED",
+      "condition": "it.get('characteristic') == 'angularity' and not it.get('angle_is_ted')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add box the angle as a theoretically exact dimension"
+    },
+    {
+      "id": "MED-APP-011",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A circular runout tolerance shall require the part to be rotated 360° about its datum axis without axial movement, and the full indicator movement shall not exceed the tolerance value.",
+      "checklist_line": "Circular runout tolerance missing datum axis reference",
+      "condition": "it.get('characteristic') == 'circular_runout' and not it.get('datum_refs')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a datum axis reference to the runout tolerance"
+    },
+    {
+      "id": "MED-APP-012",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A total runout tolerance shall require the complete surface to be measured, not single points; the tolerance zone controls all surface elements.",
+      "checklist_line": "Total runout tolerance missing datum axis reference",
+      "condition": "it.get('characteristic') == 'total_runout' and not it.get('datum_refs')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a datum axis reference to the total runout tolerance"
+    },
+    {
+      "id": "MED-APP-013",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A positional tolerance shall define the permissible deviation of a feature from its theoretically exact position.",
+      "checklist_line": "Position tolerance not referenced to TED",
+      "condition": "it.get('characteristic') == 'position' and not it.get('locates_ted')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add reference the positional tolerance to a TED"
+    },
+    {
+      "id": "MED-APP-014",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A concentricity or coaxiality tolerance shall contain the centre (or axis) of the toleranced feature within a circular (or cylindrical) tolerance zone centred on the datum.",
+      "checklist_line": "Verify A concentricity or coaxiality tolerance shall contain the centre (or axis) of the toleranced",
+      "condition": "it.get('characteristic') in ['concentricity','coaxiality'] and not it.get('datum_refs')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the datum reference to the concentricity tolerance"
+    },
+    {
+      "id": "MED-APP-015",
+      "standard": "MED",
+      "family": "APP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.21",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A symmetry tolerance shall define a zone between two parallel lines or planes symmetrically disposed about the datum; symmetry also implies perpendicularity with the plane of the drawing where dept...",
+      "checklist_line": "Symmetry tolerance missing datum or not symmetrically disposed",
+      "condition": "it.get('characteristic') == 'symmetry' and (not it.get('datum_refs') or not it.get('symmetrically_disposed'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the datum reference and ensure the tolerance zone is symmetrically disposed"
+    }
+  ]
+}

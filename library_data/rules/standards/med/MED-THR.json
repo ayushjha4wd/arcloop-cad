@@ -1,0 +1,143 @@
+{
+  "standard": "MED",
+  "family": "THR",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-THR-001",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "A thread shall be designated by the thread type followed by the nominal diameter; if no pitch is quoted the coarse series is assumed (e.g. M16 means M16 coarse).",
+      "checklist_line": "Thread designation missing type or pitch, coarse assumed",
+      "condition": "any(t.get('designation') and t.get('pitch_specified') is False and t.get('kind') == 'iso_metric' and not t.get('is_coarse_by_default') for t in m['threads'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the pitch explicitly, or confirm coarse series is intended"
+    },
+    {
+      "id": "MED-THR-002",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "A male thread shall be drawn with the minor diameter as parallel lines and in the end elevation the projected minor-diameter circle shall be broken (not continuous).",
+      "checklist_line": "Male thread end elevation shows continuous minor-diameter circle",
+      "condition": "any(t['is_male'] and t['minor_diameter_line_type'] != 'broken_circle' for t in m['threads'])",
+      "feature_type": "view",
+      "suggestion": "Split the inner circle in the end elevation to distinguish male from female thread"
+    },
+    {
+      "id": "MED-THR-003",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "A female thread shall be drawn with the minor diameter as a complete circle and the major diameter broken in the end elevation.",
+      "checklist_line": "Female thread end elevation shows continuous major-diameter circle",
+      "condition": "any(t['is_female'] and t['major_diameter_line_type'] != 'broken' for t in m['threads'])",
+      "feature_type": "view",
+      "suggestion": "Split the outer circle in the end elevation"
+    },
+    {
+      "id": "MED-THR-004",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MINOR",
+      "requirement": "The thread runout along the shank shall be indicated by a line drawn at 30° to the thread axis; the line may be omitted if there is no functional need.",
+      "checklist_line": "Thread runout line missing when functionally required",
+      "condition": "any(t.get('runout_shown') is False and t.get('runout_omitted_permitted') is False for t in m['threads'])",
+      "feature_type": "view",
+      "suggestion": "Add the 30° runout line where function requires it, or omit it if not needed"
+    },
+    {
+      "id": "MED-THR-005",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "In a blind tapped hole the included angle left by the tapping drill shall be 120°; section hatching shall continue through the major to the minor diameter.",
+      "checklist_line": "Blind tapped hole drill point angle not 120° or hatching stops at major diameter",
+      "condition": "any(t['is_female'] and t.get('is_blind') and (not t['tapping_drill_included_angle_120deg'] or not t['hatching_extends_to_minor_dia']) for t in m['threads'])",
+      "feature_type": "section",
+      "suggestion": "Redraw the 120° drill point and extend hatching to the minor diameter"
+    },
+    {
+      "id": "MED-THR-006",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "When a thread terminates in an undercut, the undercut shall be drawn in line with the minor diameter of the thread.",
+      "checklist_line": "Undercut not drawn to minor diameter",
+      "condition": "any(t.get('has_undercut') and not t['undercut_at_minor_diameter'] for t in m['threads'])",
+      "feature_type": "view",
+      "suggestion": "Redraw the undercut in line with the minor diameter"
+    },
+    {
+      "id": "MED-THR-007",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "A rolled thread shall run out to a bar diameter approximately equal to the effective diameter of the thread.",
+      "checklist_line": "Rolled thread runout diameter not at effective diameter",
+      "condition": "any(t.get('is_rolled') and not t['rolled_thread_runs_out_to_effective_dia'] for t in m['threads'])",
+      "feature_type": "view",
+      "suggestion": "Redraw the rolled thread runout to approximately the effective diameter"
+    },
+    {
+      "id": "MED-THR-008",
+      "standard": "MED",
+      "family": "THR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.15",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "requirement": "The standard drawing conventions do not differentiate between single and multiple threads; details of the thread lead and start shall be quoted with the drawing dimensions.",
+      "checklist_line": "Multiple-start thread not detailed in drawing dimensions",
+      "condition": "any(t['is_multiple_start'] and t['lead_value'] is None for t in m['threads'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the lead and number of starts to the thread designation"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "standard": "MED",
+  "family": "LW",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-LW-001",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "requirement": "Drawing sheets shall be sized according to the ISO A-series (A0 = 841 × 1189 mm, 1 m²; each smaller size progressively halves the longest side).",
+      "checklist_line": "Sheet size not standard ISO A-series",
+      "condition": "bool(it['sheet_size'] not in ['A0','A1','A2','A3','A4'])",
+      "feature_type": "sheet",
+      "suggestion": "Redraw on a standard A-series sheet: A0, A1, A2, A3, or A4"
+    },
+    {
+      "id": "MED-LW-002",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "requirement": "Drawing sheets shall be presented in one of two formats: landscape (longest side horizontal) or portrait (longest side vertical).",
+      "checklist_line": "Sheet orientation is neither landscape nor portrait",
+      "condition": "bool(it['orientation'] not in ['landscape','portrait'])",
+      "feature_type": "sheet",
+      "suggestion": "Add reorient the drawing to landscape or portrait format"
+    },
+    {
+      "id": "MED-LW-003",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "requirement": "Cut sheets shall have a border of at least 15 mm width to provide a frame; the frame may carry triangular microfilm registration marks positioned on the border at the vertical and horizontal centre...",
+      "checklist_line": "Sheet border missing or narrower than 15 mm",
+      "condition": "bool(not it['border_present'] or it.get('border_width_mm', 0) < 15)",
+      "feature_type": "sheet",
+      "suggestion": "Add or widen the sheet border to at least 15 mm"
+    },
+    {
+      "id": "MED-LW-004",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "Title blocks shall be printed in the bottom right-hand corner of cut sheets and contain the firm name, drawing number, component name, scale and units, projection used and/or symbol, draughtsman's ...",
+      "checklist_line": "Title block missing or missing required items",
+      "condition": "bool(not it['title_block_present'] or any(k not in it.get('title_block_items', []) for k in ['firm_name','drawing_number','component_name','scale','projection','draughtsman','checker','date']))",
+      "feature_type": "sheet",
+      "suggestion": "See also (Title blocks); Add the missing required items to the title block"
+    },
+    {
+      "id": "MED-LW-005",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Two thicknesses of line shall be used on a drawing - one wide line and one narrow line - in the ratio 2:1.",
+      "checklist_line": "Line thickness ratio is not 2:1",
+      "condition": "it.get('line_thickness_ratio') != '2:1'",
+      "feature_type": "sheet",
+      "suggestion": "Redraw with one wide line and one narrow line in the ratio 2:1 (e.g., 0.7 mm and 0.35 mm)"
+    },
+    {
+      "id": "MED-LW-006",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MINOR",
+      "requirement": "Line thicknesses of 0.7 mm (wide) and 0.35 mm (narrow) shall be used for typical drawings.",
+      "checklist_line": "Line widths are not the preferred 0.7 mm / 0.35 mm pair",
+      "condition": "it.get('primary_line_width_mm') != 0.7 or it.get('narrow_line_width_mm') != 0.35",
+      "feature_type": "sheet",
+      "suggestion": "Add use 0.7 mm wide lines and 0.35 mm narrow lines"
+    },
+    {
+      "id": "MED-LW-007",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "All chain lines shall start and finish with a long dash.",
+      "checklist_line": "Chain line starts or finishes with a short dash",
+      "condition": "any(not c.get('starts_with_long_dash') or not c.get('ends_with_long_dash') for c in m['chain_lines'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Chain lines); Redraw the chain line to begin and end with a long dash"
+    },
+    {
+      "id": "MED-LW-008",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Where centre points are defined, chain lines shall cross one another at solid portions of the line.",
+      "checklist_line": "Chain lines cross at gaps rather than at solid dashes",
+      "condition": "any(c.get('crossing_at_gap') for c in m['chain_lines'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Chain lines); Complete adjust the chain lines so they intersect at solid segments"
+    },
+    {
+      "id": "MED-LW-009",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Centre lines shall extend for a short distance beyond the feature unless they are required for dimensioning or another purpose.",
+      "checklist_line": "Centre line does not extend beyond the feature or extends excessively",
+      "condition": "any(not c.get('extends_beyond_feature') or c.get('excessive_overshoot') for c in m['chain_lines'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Chain lines); Extend the centre line a short distance past the feature edge (not excessive)"
+    },
+    {
+      "id": "MED-LW-010",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Centre lines shall not extend through the spaces between views and shall never terminate at another line on the drawing.",
+      "checklist_line": "Centre line runs through inter-view space or terminates at another line",
+      "condition": "any(c.get('crosses_view_gap') or c.get('terminates_at_other_line') for c in m['chain_lines'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Chain lines); Complete trim the centre line so it stops short of other views and does not terminate on another drawn line"
+    },
+    {
+      "id": "MED-LW-011",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Arcs drawn as centre lines shall meet straight-line centre lines at tangency points, not with a sharp break.",
+      "checklist_line": "Centre-line arc joins straight centre line without tangency",
+      "condition": "any(c.get('arc_joins_without_tangency') for c in m['chain_lines'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Chain lines, arcs); Redraw the arc so it meets the straight centre line tangentially"
+    },
+    {
+      "id": "MED-LW-012",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "A dashed (hidden) line shall start and finish with dashes in contact with the visible lines from which they originate.",
+      "checklist_line": "Hidden line starts or ends with a gap instead of a dash",
+      "condition": "any(not h.get('starts_with_dash_at_visible_line') or not h.get('ends_with_dash_at_visible_line') for h in m['hidden_lines'])",
+      "feature_type": "view",
+      "suggestion": "See also (Chain lines, hidden detail); Complete adjust the dashed line so its first and last dashes touch the visible lines"
+    },
+    {
+      "id": "MED-LW-013",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Dashed lines shall meet with dashes at corners when representing hidden detail.",
+      "checklist_line": "Hidden detail corners meet with a gap",
+      "condition": "any(h.get('corner_meets_with_gap') for h in m['hidden_lines'])",
+      "feature_type": "view",
+      "suggestion": "See also (Chain lines, hidden detail); Redraw corners of hidden detail so the dashes meet"
+    },
+    {
+      "id": "MED-LW-014",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Linework",
+      "severity": "MINOR",
+      "requirement": "Where a long uniform part is interrupted, the interruption shall be shown by a narrow continuous line with zig-zags, provided the line is not an axis.",
+      "checklist_line": "Interrupted view uses wrong line type or is placed on an axis",
+      "condition": "bool(it.get('has_interrupted_zigzag_cut') and (it.get('zigzag_line_type') != 'continuous_narrow' or it['zigzag_on_axis']))",
+      "feature_type": "view",
+      "suggestion": "Add use a continuous narrow zig-zag line for the break; do not use the break on an axis"
+    },
+    {
+      "id": "MED-LW-015",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "requirement": "Slanted lettering shall have a slope of approximately 65° to 70° from the horizontal.",
+      "checklist_line": "Verify Slanted lettering shall have a slope of approximately 65° to 70° from the horizontal",
+      "condition": "bool(m['drawing'].get('uses_slanted_lettering') and (m['drawing'].get('lettering_slope_degrees', 0) < 65 or m['drawing'].get('lettering_slope_degrees', 0) > 70))",
+      "feature_type": "sheet",
+      "suggestion": "Redraw slanted lettering at 65°–70° from horizontal"
+    },
+    {
+      "id": "MED-LW-016",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Lettering",
+      "severity": "MAJOR",
+      "requirement": "Only one lettering style shall be used on a drawing.",
+      "checklist_line": "Multiple lettering styles on the same drawing",
+      "condition": "m['drawing'].get('lettering_style') == 'mixed'",
+      "feature_type": "sheet",
+      "suggestion": "Add use a single lettering style consistently throughout"
+    },
+    {
+      "id": "MED-LW-017",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "requirement": "Lettering shall not be underlined since underlining impairs legibility.",
+      "checklist_line": "Verify Lettering shall not be underlined since underlining impairs legibility",
+      "condition": "bool(m['drawing'].get('has_underlined_lettering'))",
+      "feature_type": "sheet",
+      "suggestion": "Remove underlining from lettering"
+    },
+    {
+      "id": "MED-LW-018",
+      "standard": "MED",
+      "family": "LW",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.5",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "requirement": "Capital letters shall be used in preference to lower case except where required by standard symbols, codes, or abbreviations.",
+      "checklist_line": "Lower-case lettering used where capitals are required",
+      "condition": "bool(m['drawing'].get('uses_lower_case_lettering') and not m['drawing'].get('lower_case_is_required_by_symbol'))",
+      "feature_type": "sheet",
+      "suggestion": "Replace lower-case lettering with capital letters except where a standard requires lower case"
+    }
+  ]
+}

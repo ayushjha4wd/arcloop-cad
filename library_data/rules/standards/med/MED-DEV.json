@@ -1,0 +1,58 @@
+{
+  "standard": "MED",
+  "family": "DEV",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-DEV-001",
+      "standard": "MED",
+      "family": "DEV",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.13",
+      "category": "Developments",
+      "severity": "MINOR",
+      "requirement": "It is normal practice on a development drawing to leave the joint along the shortest edge, unless the pattern can be cut more economically by turning a half through 180°.",
+      "checklist_line": "Development joint placed on the longest edge without economic justification",
+      "condition": "any(v.get('is_development') and v.get('joint_on_longest_edge') and not v.get('economy_justifies_turning') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "Move the joint to the shortest edge, or note the economic justification"
+    },
+    {
+      "id": "MED-DEV-002",
+      "standard": "MED",
+      "family": "DEV",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.13",
+      "category": "Developments",
+      "severity": "MINOR",
+      "requirement": "Apart from cases where explicitly noted, development drawings shall make no allowance for joints and seams.",
+      "checklist_line": "Development drawing includes seam allowance without note",
+      "condition": "any(v.get('is_development') and v.get('has_seam_allowance') and not v.get('seam_allowance_noted') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "Remove the seam allowance or add an explicit note"
+    },
+    {
+      "id": "MED-DEV-003",
+      "standard": "MED",
+      "family": "DEV",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.13",
+      "category": "Developments",
+      "severity": "MAJOR",
+      "requirement": "A development shall show the true shape of the surface; true lengths shall be obtained by projection or by right-angled-triangle construction where lines are not true lengths.",
+      "checklist_line": "Development uses non-true-length lines without construction",
+      "condition": "any(v.get('is_development') and v.get('has_non_true_length_lines') and not v.get('true_length_construction_shown') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "Add the true-length construction or replace with true-length lines"
+    }
+  ]
+}

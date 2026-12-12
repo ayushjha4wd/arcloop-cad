@@ -1,0 +1,194 @@
+{
+  "standard": "MED",
+  "family": "ADH",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-ADH-001",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "Bonded joints shall be designed so that the main loading is in shear, tension, or compression; peel and cleavage loading shall be avoided wherever possible.",
+      "checklist_line": "Adhesive joint loaded predominantly in peel or cleavage",
+      "condition": "bool(it.get('has_peel_loading') or it.get('has_cleavage_loading'))",
+      "feature_type": "sheet",
+      "suggestion": "Replace the joint to convert peel or cleavage into shear loading"
+    },
+    {
+      "id": "MED-ADH-002",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "A butt joint shall not be used for adhesive bonding where the bond area is small.",
+      "checklist_line": "Butt joint with small bond area used for adhesive bonding",
+      "condition": "bool(it.get('has_butt_joint_with_small_area'))",
+      "feature_type": "sheet",
+      "suggestion": "Replace with a scarf joint to increase the bond area"
+    },
+    {
+      "id": "MED-ADH-003",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "requirement": "A scarfed joint shall be used instead of a plain butt joint to increase the bonding area.",
+      "checklist_line": "Plain butt joint used where a scarf joint would give better bonding",
+      "condition": "bool(it.get('has_plain_butt') and not it.get('has_scarf_joint'))",
+      "feature_type": "sheet",
+      "suggestion": "Convert to a scarfed joint"
+    },
+    {
+      "id": "MED-ADH-004",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "requirement": "A tapered lap joint shall be used where the ends of the lap joint would otherwise produce a stress concentration.",
+      "checklist_line": "Lap joint end not tapered where a stress concentration is expected",
+      "condition": "bool(it.get('has_lap_joint') and not it.get('has_tapered_lap'))",
+      "feature_type": "sheet",
+      "suggestion": "Convert the lap joint end"
+    },
+    {
+      "id": "MED-ADH-005",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "Where a bracket bonded to a fixed surface is likely to be loaded in peel, the bracket shall be repositioned or a shear component added to eliminate the peel loading.",
+      "checklist_line": "Bracket adhesive joint loaded in peel not strengthened",
+      "condition": "bool(it.get('has_bracket_peel_loading') and not it.get('peel_eliminated_by_reposition_or_shear_component'))",
+      "feature_type": "sheet",
+      "suggestion": "Move the bracket or add a component loaded in shear to eliminate peel"
+    },
+    {
+      "id": "MED-ADH-006",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "requirement": "Sharp corners on a bonded part shall be replaced by a bevel or radius to avoid stress concentrations and to allow the adhesive to flow.",
+      "checklist_line": "Sharp edge or corner left on a bonded part",
+      "condition": "bool(it.get('has_sharp_edges'))",
+      "feature_type": "sheet",
+      "suggestion": "Add a chamfer or radius to the sharp edge or corner"
+    },
+    {
+      "id": "MED-ADH-007",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "requirement": "Tapered joints such as slotted joints shall be tapered to remove the high stress concentrations caused by abrupt changes in section.",
+      "checklist_line": "Slotted joint with abrupt change in section",
+      "condition": "bool(it.get('has_slotted_joint') and not it.get('slotted_joint_tapered'))",
+      "feature_type": "sheet",
+      "suggestion": "Convert the slotted joint to remove the stress concentration"
+    },
+    {
+      "id": "MED-ADH-008",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "The bond line thickness shall be controlled; a thick bond line may weaken the joint since the unsupported resin has lower mechanical strength than the substrates.",
+      "checklist_line": "Bond line thickness uncontrolled or excessive",
+      "condition": "it.get('bond_line_thickness_controlled') is False",
+      "feature_type": "sheet",
+      "suggestion": "Add and control the bond line thickness"
+    },
+    {
+      "id": "MED-ADH-009",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "Environmental exposure of the bonded joint shall be considered; a thick bond line provides a path for moisture or solvent ingress through the cured adhesive.",
+      "checklist_line": "Environmental exposure of adhesive joint not considered",
+      "condition": "it.get('environmental_exposure_considered') is False and it.get('thick_bond_line')",
+      "feature_type": "sheet",
+      "suggestion": "Add a thinner bond line or a more resistant adhesive to resist moisture and solvent attack"
+    },
+    {
+      "id": "MED-ADH-010",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "requirement": "Joints shall be designed specifically for adhesive bonding, not as a substitute for a welded joint; the method shall be considered at the early stages of product development.",
+      "checklist_line": "Adhesive bonding adopted as a substitute for a welded joint without redesign",
+      "condition": "bool(it.get('bonded_as_weld_substitute') and not it.get('joint_redesigned_for_adhesive'))",
+      "feature_type": "sheet",
+      "suggestion": "Replace the joint for adhesive bonding"
+    },
+    {
+      "id": "MED-ADH-011",
+      "standard": "MED",
+      "family": "ADH",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.29",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "requirement": "The joint shall allow the adhesive to be applied easily and to remain in place before curing, and shall give uniform stress.",
+      "checklist_line": "Joint design does not permit easy adhesive application or uniform stress",
+      "condition": "it.get('adhesive_application_feasible') is False or it.get('uniform_stress') is False",
+      "feature_type": "sheet",
+      "suggestion": "Convert the joint to allow application and to give uniform stress"
+    }
+  ]
+}

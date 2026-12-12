@@ -1,0 +1,160 @@
+{
+  "standard": "MED",
+  "family": "SPR",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-SPR-001",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "requirement": "In a conventional representation of a compression spring, only the first and last two turns shall be drawn; the space between shall be linked with a thin-chain line.",
+      "checklist_line": "Compression spring drawn with all coils instead of the conventional first/last two turns + chain",
+      "condition": "bool(it['spring_type'] == 'compression' and not (it['first_and_last_turns_drawn'] and it['middle_linked_by_chain_line']))",
+      "feature_type": "spring",
+      "suggestion": "Add draw the first and last two turns and link the middle with a thin-chain line"
+    },
+    {
+      "id": "MED-SPR-002",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MINOR",
+      "requirement": "In a simplified representation of a compression spring, the coils shall be drawn as single lines.",
+      "checklist_line": "Simplified compression spring does not use single-line coils",
+      "condition": "bool(it['spring_type'] == 'compression' and it['simplified_representation_used'] and not it.get('coils_as_single_lines'))",
+      "feature_type": "spring",
+      "suggestion": "Add draw the simplified representation with single-line coils"
+    },
+    {
+      "id": "MED-SPR-003",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "requirement": "A spring detail drawing shall include a specification table listing all design data; the items needed for correct functioning shall be marked with an asterisk so that the manufacturer knows which v...",
+      "checklist_line": "Spring specification table missing or critical values not asterisked",
+      "condition": "bool(not it['specification_table_present'] or not it['critical_dimensions_marked_with_asterisk'])",
+      "feature_type": "spring",
+      "suggestion": "Add the spring specification table and mark functional dimensions with an asterisk"
+    },
+    {
+      "id": "MED-SPR-004",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "requirement": "The spring drawing shall state the material and the protective treatment.",
+      "checklist_line": "Material or protective treatment missing from spring drawing",
+      "condition": "bool(not it['material_specified'] or not it['protective_treatment_specified'])",
+      "feature_type": "spring",
+      "suggestion": "Add the material and the protective treatment to the drawing"
+    },
+    {
+      "id": "MED-SPR-005",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "requirement": "The spring drawing shall state the wind direction (right-hand or left-hand).",
+      "checklist_line": "Verify The spring drawing shall state the wind direction (right-hand or left-hand)",
+      "condition": "bool(not it['wound_direction_specified'])",
+      "feature_type": "spring",
+      "suggestion": "Add the wind direction (R.H"
+    },
+    {
+      "id": "MED-SPR-006",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MINOR",
+      "requirement": "Where grinding is not functionally necessary, the spring ends should not be specified as ground, since grinding considerably increases spring costs.",
+      "checklist_line": "Ground ends specified where not functionally required",
+      "condition": "bool(it['ends'] in ['closed_ground','open_ground'] and not it.get('ground_ends_functionally_required'))",
+      "feature_type": "spring",
+      "suggestion": "Add change the ends to closed or open (unground) if grinding is not required"
+    },
+    {
+      "id": "MED-SPR-007",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MINOR",
+      "requirement": "An extension spring whose end loop is smaller than the body of the spring reduces the stress in the end loop by reducing the moment acting on it.",
+      "checklist_line": "Extension spring end loop same size as body when stress reduction is required",
+      "condition": "bool(it['spring_type'] == 'tension' and not it.get('end_loop_smaller_than_body') and it.get('stress_reduction_required'))",
+      "feature_type": "spring",
+      "suggestion": "Add reduce the end-loop diameter below the body diameter"
+    },
+    {
+      "id": "MED-SPR-008",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MINOR",
+      "requirement": "Where disc springs are stacked in series, the concave and convex surfaces shall be opposed alternately; the total deflection is the sum of the individual deflections and the force equals that of a ...",
+      "checklist_line": "Disc springs in series not stacked concave-to-convex alternately",
+      "condition": "bool(it['spring_type'] == 'disc' and it.get('stacked_in_series') and not it.get('alternate_concave_convex'))",
+      "feature_type": "spring",
+      "suggestion": "Add reverse alternate discs so concave faces the convex surface of the next disc"
+    },
+    {
+      "id": "MED-SPR-009",
+      "standard": "MED",
+      "family": "SPR",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.25",
+      "category": "Springs",
+      "severity": "MINOR",
+      "requirement": "Where disc springs are stacked in parallel, the convex surface shall nest into the concave surface; the deflection equals that of a single spring and the force equals the sum of the individual forces.",
+      "checklist_line": "Disc springs in parallel not stacked convex-into-concave",
+      "condition": "bool(it['spring_type'] == 'disc' and it.get('stacked_in_parallel') and not it.get('convex_into_concave'))",
+      "feature_type": "spring",
+      "suggestion": "Add nest the convex surface into the concave surface of the next disc"
+    }
+  ]
+}

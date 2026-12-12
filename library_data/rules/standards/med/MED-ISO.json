@@ -1,0 +1,41 @@
+{
+  "standard": "MED",
+  "family": "ISO",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-ISO-001",
+      "standard": "MED",
+      "family": "ISO",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.6",
+      "category": "Projection",
+      "severity": "MINOR",
+      "requirement": "In oblique projection, features that involve curves shall be presented in the front elevation if possible; if not, foreshortened projections must be shown.",
+      "checklist_line": "Curved feature not presented in the front elevation of an oblique projection",
+      "condition": "any(v.get('is_oblique') and v.get('has_curved_feature') and not v.get('curve_in_front_view') and not v.get('foreshortened_projection_shown') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Oblique projection); Complete rotate the object so the curved face is in the front elevation, or show the foreshortened ellipse"
+    },
+    {
+      "id": "MED-ISO-002",
+      "standard": "MED",
+      "family": "ISO",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.6",
+      "category": "Projection",
+      "severity": "MINOR",
+      "requirement": "Where features are of different thicknesses, a reference plane shall be taken and all measurements made from it.",
+      "checklist_line": "No reference plane shown for a varying-thickness isometric/oblique view",
+      "condition": "any(v.get('has_varying_thickness') and not v.get('has_reference_plane') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Reference plane); Add a reference plane and dimension from it"
+    }
+  ]
+}

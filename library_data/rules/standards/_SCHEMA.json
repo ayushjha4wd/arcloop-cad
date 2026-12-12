@@ -1,0 +1,249 @@
+{
+  "version": "1.0",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "pattern": "^[A-Z]+-[A-Za-z0-9.\\-]+(-[0-9]{4})?-[0-9]{3}$",
+      "required": true
+    },
+    {
+      "name": "standard",
+      "type": "enum",
+      "values": [
+        "ISO",
+        "ASME",
+        "KSC",
+        "MED"
+      ],
+      "required": true
+    },
+    {
+      "name": "family",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "edition",
+      "type": [
+        "string",
+        "null"
+      ],
+      "required": true
+    },
+    {
+      "name": "editions",
+      "type": "array",
+      "items": "string",
+      "required": true
+    },
+    {
+      "name": "clause",
+      "type": "string",
+      "maxLength": 30,
+      "required": true
+    },
+    {
+      "name": "category",
+      "type": "enum",
+      "values": [
+        "Adhesives",
+        "Bearings",
+        "Cams",
+        "Compliance",
+        "Configuration",
+        "Content",
+        "DatumTargets",
+        "Datums",
+        "Developments",
+        "DigitalData",
+        "Dimensioning",
+        "Fasteners",
+        "GD&T",
+        "Gears",
+        "Keys",
+        "Lettering",
+        "Linework",
+        "Notes",
+        "PartsList",
+        "Pneumatics",
+        "Production",
+        "Projection",
+        "Revision",
+        "Scale",
+        "Sections",
+        "Security",
+        "Sheet",
+        "Springs",
+        "Surface",
+        "Symbology",
+        "Threads",
+        "TitleBlock",
+        "Tolerancing",
+        "Views",
+        "Welding"
+      ],
+      "required": true
+    },
+    {
+      "name": "severity",
+      "type": "enum",
+      "values": [
+        "CRITICAL",
+        "MAJOR",
+        "MINOR"
+      ],
+      "required": true
+    },
+    {
+      "name": "requirement",
+      "type": "string",
+      "maxLength": 200,
+      "required": true
+    },
+    {
+      "name": "checklist_line",
+      "type": "string",
+      "wordCount": [
+        6,
+        15
+      ],
+      "required": true
+    },
+    {
+      "name": "condition",
+      "type": "string",
+      "format": "python-bool-expression",
+      "singleLine": true,
+      "required": true
+    },
+    {
+      "name": "feature_type",
+      "type": "enum",
+      "values": [
+        "cam",
+        "datum",
+        "datum_frame",
+        "datum_target",
+        "dimension",
+        "fastener",
+        "gdt_frame",
+        "gear",
+        "hole",
+        "key",
+        "note",
+        "pneumatic_component",
+        "section",
+        "sheet",
+        "spring",
+        "thread",
+        "view",
+        "weld"
+      ],
+      "required": true
+    },
+    {
+      "name": "suggestion",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "fact_schema_fields": [
+    "drawing.*",
+    "sheet.*",
+    "views[]",
+    "dimensions[]",
+    "gdt_frames[]",
+    "datums[]",
+    "datum_targets[]",
+    "surface_symbols[]",
+    "chain_lines[]",
+    "hidden_lines[]",
+    "hatching[]",
+    "notes[]",
+    "flag_notes[]",
+    "leaders[]",
+    "curves[]",
+    "cam",
+    "gear",
+    "spring",
+    "weld",
+    "pneumatic_circuit",
+    "threads[]",
+    "fasteners[]",
+    "keys[]",
+    "scales[]",
+    "title_block"
+  ],
+  "allowed_functions": [
+    "abs",
+    "all",
+    "any",
+    "bool",
+    "float",
+    "int",
+    "len",
+    "max",
+    "min",
+    "round",
+    "str"
+  ],
+  "allowed_nodes": [
+    "Expression",
+    "BoolOp",
+    "BinOp",
+    "UnaryOp",
+    "Compare",
+    "Name",
+    "Load",
+    "Constant",
+    "And",
+    "Or",
+    "Add",
+    "Sub",
+    "Mult",
+    "Div",
+    "Mod",
+    "Pow",
+    "FloorDiv",
+    "Eq",
+    "NotEq",
+    "Lt",
+    "LtE",
+    "Gt",
+    "GtE",
+    "USub",
+    "UAdd",
+    "Not",
+    "In",
+    "NotIn",
+    "Is",
+    "IsNot",
+    "List",
+    "Tuple",
+    "Call",
+    "Attribute",
+    "Subscript",
+    "GeneratorExp",
+    "comprehension",
+    "IfExp"
+  ],
+  "forbidden_tokens": [
+    "__",
+    "import",
+    "lambda",
+    "globals",
+    "locals",
+    "builtins",
+    "open",
+    "exec",
+    "eval",
+    "compile",
+    "getattr",
+    "setattr",
+    "delattr",
+    "{",
+    "}",
+    ";"
+  ]
+}

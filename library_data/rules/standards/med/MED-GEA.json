@@ -1,0 +1,194 @@
+{
+  "standard": "MED",
+  "family": "GEA",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-GEA-001",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "A gear shall be conventionally represented by drawing the pitch circle and the outside diameter only; hidden teeth are not shown.",
+      "checklist_line": "Gear drawn with individual teeth instead of the conventional pitch-circle + OD representation",
+      "condition": "bool(not it['conventional_representation_used'] or not it['shows_pitch_circle_and_outside_diameter_only'])",
+      "feature_type": "gear",
+      "suggestion": "Redraw using the conventional representation: pitch circle (chain line) + outside diameter"
+    },
+    {
+      "id": "MED-GEA-002",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "In the sectional end elevation of a gear, a section through a tooth space shall be taken.",
+      "checklist_line": "Gear section taken through a tooth instead of a tooth space",
+      "condition": "bool(not it['section_through_tooth_space'])",
+      "feature_type": "gear",
+      "suggestion": "Add take the section through a tooth space"
+    },
+    {
+      "id": "MED-GEA-003",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "The pressure angle for involute gears shall be 20° unless otherwise specified.",
+      "checklist_line": "Verify The pressure angle for involute gears shall be 20° unless otherwise specified",
+      "condition": "bool(it['pressure_angle'] is not None and it['pressure_angle'] != 20)",
+      "feature_type": "gear",
+      "suggestion": "Add use the BS-recommended pressure angle of 20°"
+    },
+    {
+      "id": "MED-GEA-004",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "Involute gears shall mesh together only when they have the same pressure angle and module.",
+      "checklist_line": "Mating gears have different module or pressure angle",
+      "condition": "it.get('meshes_with') is not None and it['meshes_with'].get('module') != it.get('module')",
+      "feature_type": "gear",
+      "suggestion": "Add match the module and pressure angle of the mating pair"
+    },
+    {
+      "id": "MED-GEA-005",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "CRITICAL",
+      "requirement": "A right-hand helix of a helical gear shall engage with a left-hand helix, and the hand of the helix shall be correctly stated on the drawing.",
+      "checklist_line": "Helix hand missing from drawing or mating hands not opposite",
+      "condition": "bool(it['gear_type'] in ['helical','double_helical'] and not it['hand_stated_on_drawing'])",
+      "feature_type": "gear",
+      "suggestion": "Add state the hand of the helix on the drawing; right-hand engages with left-hand"
+    },
+    {
+      "id": "MED-GEA-006",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "The helix angle of both gears on parallel shafts shall be the same.",
+      "checklist_line": "Helix angles of the mating pair differ",
+      "condition": "it.get('meshes_with') is not None and it.get('helix_angle') != it.get('meshes_with').get('helix_angle')",
+      "feature_type": "gear",
+      "suggestion": "Add match the helix angle on both gears"
+    },
+    {
+      "id": "MED-GEA-007",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "Thrust bearings shall be provided to absorb the side or end thrust which arises from the angled helical teeth; the position of the thrust bearings shall be shown on the drawing.",
+      "checklist_line": "Helical gear end thrust not accommodated with thrust bearings",
+      "condition": "bool(it['gear_type'] in ['helical','double_helical'] and not it['thrust_bearings_shown'])",
+      "feature_type": "gear",
+      "suggestion": "Add the thrust bearings on the drawing to absorb the end thrust"
+    },
+    {
+      "id": "MED-GEA-008",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "For shafts at 90° to each other, both helical gears shall have the same hand of helix.",
+      "checklist_line": "Same hand of helix not used for gears on 90° shafts",
+      "condition": "it.get('shaft_angle') == 90 and it.get('helix_hand') != it.get('meshes_with').get('helix_hand')",
+      "feature_type": "gear",
+      "suggestion": "Add make both helix hands the same for 90° shaft angle"
+    },
+    {
+      "id": "MED-GEA-009",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "A bevel gear's addendum and dedendum shall be measured radially from the pitch circle, parallel to the pitch-cone generator.",
+      "checklist_line": "Bevel gear addendum/dedendum not measured parallel to pitch-cone generator",
+      "condition": "bool(it['gear_type'] == 'bevel' and not it.get('addendum_measured_parallel_to_cone_generator'))",
+      "feature_type": "gear",
+      "suggestion": "Add measure the addendum and dedendum parallel to the pitch-cone generator"
+    },
+    {
+      "id": "MED-GEA-010",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MINOR",
+      "requirement": "The pitch angle, root-cone angle, face angle, addendum angle, dedendum angle, outside diameter, cone distance, and face width of a bevel gear shall be shown on the detail drawing.",
+      "checklist_line": "Verify The pitch angle, root-cone angle, face angle, addendum angle, dedendum angle, outside diameter, cone",
+      "condition": "bool(it['gear_type'] == 'bevel' and not it['data_in_tabular_form'])",
+      "feature_type": "gear",
+      "suggestion": "Add show the full bevel gear data set on the drawing, preferably in tabular form"
+    },
+    {
+      "id": "MED-GEA-011",
+      "standard": "MED",
+      "family": "GEA",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.24",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "requirement": "All gear data (module, number of teeth, pitch-circle diameter, pressure angle, helix hand and angle, etc.) shall be shown on the gear detail drawing, preferably in tabular form.",
+      "checklist_line": "Gear data not shown in tabular form",
+      "condition": "bool(not it['data_in_tabular_form'])",
+      "feature_type": "gear",
+      "suggestion": "Add a gear data table to the drawing"
+    }
+  ]
+}

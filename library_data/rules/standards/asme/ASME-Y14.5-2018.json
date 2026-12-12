@@ -1,0 +1,1894 @@
+{
+  "standard": "ASME",
+  "family": "Y14.5",
+  "edition": "2018",
+  "rules": [
+    {
+      "id": "ASME-Y14.5-2018-001",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "Datum feature identifying letters I, O, and Q shall not be used.",
+      "checklist_line": "Datum letter I, O, or Q is forbidden",
+      "condition": "bool(it['label'] in ['I', 'O', 'Q'])",
+      "feature_type": "datum",
+      "suggestion": "Replace the datum letter with one of the permitted letters (A-H, J-N, P, R-Z)"
+    },
+    {
+      "id": "ASME-Y14.5-2018-002",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "Each datum feature requiring identification shall be assigned a different letter.",
+      "checklist_line": "Two datum features share the same letter",
+      "condition": "any((g['label'] == it['label'] and g['id'] != it['id'] for g in m['datums']))",
+      "feature_type": "datum",
+      "suggestion": "Add a unique letter to each datum feature"
+    },
+    {
+      "id": "ASME-Y14.5-2018-003",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The datum feature symbol shall not be applied to center lines, center planes, or axes.",
+      "checklist_line": "Datum symbol attached to a center line, plane, or axis",
+      "condition": "bool(it['attached_to'] in ['center_line', 'center_plane', 'axis'])",
+      "feature_type": "datum",
+      "suggestion": "Add the datum feature symbol to a feature surface, surface outline, extension line, dimension line, or feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-004",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The datum feature symbol shall include a triangle at the termination of its leader line.",
+      "checklist_line": "Datum feature symbol missing triangle terminator",
+      "condition": "bool(not it['has_triangle'])",
+      "feature_type": "datum",
+      "suggestion": "Add the triangle terminator to the datum feature symbol (filled or unfilled)"
+    },
+    {
+      "id": "ASME-Y14.5-2018-005",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.4.1",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "Every feature control frame shall contain one of the 12 geometric characteristic symbols and a tolerance value.",
+      "checklist_line": "Feature control frame missing symbol or tolerance value",
+      "condition": "bool(it['symbol'] not in ['straightness', 'flatness', 'circularity', 'cylindricity', 'profile_of_line', 'profile_of_surface', 'angularity', 'perpendicularity', 'parallelism', 'position', 'circular_runout', 'total_runout'] or it['value'] is None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete the feature control frame with a valid geometric characteristic symbol and a tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-006",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.4.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A composite feature control frame shall contain a single position or profile geometric characteristic symbol followed by two or more segments.",
+      "checklist_line": "Composite FCF must use position or profile and have two or more segments",
+      "condition": "bool(it['is_composite'] and (it['symbol'] not in ['position', 'profile_of_surface', 'profile_of_line'] or (it['segment_count'] is not None and it['segment_count'] < 2)))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a position or profile symbol and provide at least two stacked tolerance segments, or convert to multiple single-segment frames"
+    },
+    {
+      "id": "ASME-Y14.5-2018-007",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.9.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Circular runout, total runout, profile of a line, profile of a surface, circularity, and cylindricity cannot be modified to apply at MMC or LMC.",
+      "checklist_line": "Runout, profile, circularity, or cylindricity cannot use MMC or LMC",
+      "condition": "bool(it['symbol'] in ['circular_runout', 'total_runout', 'profile_of_line', 'profile_of_surface', 'circularity', 'cylindricity'] and it['material_condition'] in ['MMC', 'LMC'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also Note; Remove the MMC or LMC modifier; these characteristics apply RFS"
+    },
+    {
+      "id": "ASME-Y14.5-2018-008",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.6",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the tolerance zone is other than cylindrical or spherical, the diameter or spherical diameter symbol shall be omitted.",
+      "checklist_line": "Non-round feature tolerance must omit diameter symbol",
+      "condition": "bool(it['applies_to'] == 'non_round' and ('diameter' in it['modifiers'] or 'spherical_diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the tolerance zone is planar, not cylindrical"
+    },
+    {
+      "id": "ASME-Y14.5-2018-009",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.6",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the tolerance zone is cylindrical, the diameter symbol shall precede the tolerance value.",
+      "checklist_line": "Cylindrical tolerance zone requires diameter symbol",
+      "condition": "bool(it['applies_to'] == 'round' and 'diameter' not in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the diameter symbol before the tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-010",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.6",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the tolerance zone is spherical, the spherical diameter symbol shall precede the tolerance value.",
+      "checklist_line": "Spherical tolerance zone requires spherical diameter symbol",
+      "condition": "bool(it['applies_to'] == 'spherical' and 'spherical_diameter' not in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the spherical diameter symbol before the tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-011",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.4.7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A projected tolerance zone shall be accompanied by the minimum projected height.",
+      "checklist_line": "Projected tolerance zone missing minimum height dimension",
+      "condition": "bool(it['projected_zone'] and it['projected_zone_height'] is None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the minimum projected height to the feature control frame following the projected zone symbol"
+    },
+    {
+      "id": "ASME-Y14.5-2018-012",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.4.7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A projected tolerance zone symbol shall only be applied to a position or orientation tolerance.",
+      "checklist_line": "Projected zone is only valid with position or orientation tolerances",
+      "condition": "bool(it['projected_zone'] and it['symbol'] not in ['position', 'angularity', 'perpendicularity', 'parallelism'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the projected tolerance zone symbol; it applies only to position and orientation tolerances"
+    },
+    {
+      "id": "ASME-Y14.5-2018-013",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.25",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The All Over symbol shall only apply to a profile tolerance.",
+      "checklist_line": "All Over symbol only valid with profile tolerance",
+      "condition": "bool(it['all_over'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the All Over symbol, or change the tolerance to profile of a line or profile of a surface"
+    },
+    {
+      "id": "ASME-Y14.5-2018-014",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.19",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The All Around symbol shall only apply to a profile tolerance.",
+      "checklist_line": "All Around symbol only valid with profile tolerance",
+      "condition": "bool(it['all_around'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the All Around symbol, or change the tolerance to profile"
+    },
+    {
+      "id": "ASME-Y14.5-2018-015",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.31",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The Dynamic Profile Tolerance Zone Modifier shall only apply to a profile tolerance.",
+      "checklist_line": "Dynamic profile modifier only valid with profile tolerance",
+      "condition": "bool(it['dynamic_profile'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the dynamic profile modifier, or change the tolerance to profile"
+    },
+    {
+      "id": "ASME-Y14.5-2018-016",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.5",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "On a geometric tolerance value, the material condition shall be MMC, LMC, or RFS; on a datum feature reference, it shall be MMB, LMB, or RMB.",
+      "checklist_line": "Tolerance value uses boundary modifier, or datum uses material-condition modifier",
+      "condition": "bool(it['material_condition'] in ['MMB', 'LMB', 'RMB'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add MMC, LMC, or RFS for a geometric tolerance value; MMB, LMB, or RMB belongs on a datum feature reference"
+    },
+    {
+      "id": "ASME-Y14.5-2018-017",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3.5",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A datum feature reference shall use MMB, LMB, or RMB; MMC and LMC apply only to tolerance values.",
+      "checklist_line": "Datum reference uses MMC or LMC instead of MMB or LMB",
+      "condition": "bool(it['material_condition'] in ['MMC', 'LMC'])",
+      "feature_type": "datum",
+      "suggestion": "Add MMB or LMB on a datum feature reference; MMC and LMC belong on a geometric tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-018",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.1.1.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "When a general note such as UNTOLERANCED DIMENSIONS ARE BASIC is used, a plus/minus general tolerance shall not apply.",
+      "checklist_line": "Basic-default note and general tolerance block cannot coexist",
+      "condition": "bool(m['sheet']['basic_default_note_present'] and m['sheet']['general_tolerance_block'])",
+      "feature_type": "sheet",
+      "suggestion": "See also Note; Remove the general tolerance block or the UNTOLERANCED DIMENSIONS ARE BASIC note; the two are mutually exclusive"
+    },
+    {
+      "id": "ASME-Y14.5-2018-019",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.4.1",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Where a part is to be plated or coated, the drawing shall specify whether dimensions apply before or after plating.",
+      "checklist_line": "Plated part missing before/after plating note",
+      "condition": "bool(m['sheet']['plating_present'] and m['sheet']['plating_note'] == 'none')",
+      "feature_type": "sheet",
+      "suggestion": "Add a note stating DIMENSIONAL LIMITS APPLY BEFORE PLATING or DIMENSIONAL LIMITS APPLY AFTER PLATING"
+    },
+    {
+      "id": "ASME-Y14.5-2018-020",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.1",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Where metric bilateral tolerancing is used, the plus and minus values shall have the same number of decimal places.",
+      "checklist_line": "Metric bilateral tolerance plus and minus decimal places must match",
+      "condition": "bool(m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'bilateral' and (it['tol_plus_decimal_places'] is not None) and (it['tol_minus_decimal_places'] is not None) and (it['tol_plus_decimal_places'] != it['tol_minus_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (b); Add zeros to the shorter value so plus and minus have the same number of decimal places"
+    },
+    {
+      "id": "ASME-Y14.5-2018-021",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.1",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Where metric limit dimensioning is used and either value has digits after the decimal point, the other value shall have zeros added for uniformity.",
+      "checklist_line": "Metric limit dimension max and min decimal places must match",
+      "condition": "bool(m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'limits' and (it['limit_max_decimal_places'] is not None) and (it['limit_min_decimal_places'] is not None) and (it['limit_max_decimal_places'] != it['limit_min_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (c); Add zeros to the shorter limit value so both limits have the same number of decimal places"
+    },
+    {
+      "id": "ASME-Y14.5-2018-022",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Where inch bilateral tolerancing is used, the dimension, plus value, and minus value shall have the same number of decimal places.",
+      "checklist_line": "Inch bilateral tolerance dimension, plus, and minus decimal places must all match",
+      "condition": "bool(m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'bilateral' and (it['tol_plus_decimal_places'] is not None) and (it['tol_minus_decimal_places'] is not None) and (it['decimal_places'] != it['tol_plus_decimal_places'] or it['decimal_places'] != it['tol_minus_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (b); Add zeros so the dimension, plus, and minus values all have the same number of decimal places"
+    },
+    {
+      "id": "ASME-Y14.5-2018-023",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Where inch limit dimensioning is used and either value has digits after the decimal point, the other value shall have zeros added for uniformity.",
+      "checklist_line": "Inch limit dimension max and min decimal places must match",
+      "condition": "bool(m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'limits' and (it['limit_max_decimal_places'] is not None) and (it['limit_min_decimal_places'] is not None) and (it['limit_max_decimal_places'] != it['limit_min_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (c); Add zeros to the shorter limit value so both limits have the same number of decimal places"
+    },
+    {
+      "id": "ASME-Y14.5-2018-024",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.3",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Where angle dimensions are used, the plus and minus tolerance values and the angle value shall have the same number of decimal places.",
+      "checklist_line": "Angle, plus tolerance, and minus tolerance decimal places must match",
+      "condition": "bool(it['is_angle'] and it['angle_decimal_places'] is not None and (it['angle_tol_decimal_places'] is not None) and (it['angle_decimal_places'] != it['angle_tol_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "Add zeros so the angle value and its tolerance share the same number of decimal places"
+    },
+    {
+      "id": "ASME-Y14.5-2018-025",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3.3",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Angle values less than one degree shall include a leading zero.",
+      "checklist_line": "Angle below one degree missing leading zero",
+      "condition": "bool(it['is_angle'] and it['angle_degrees'] is not None and (it['angle_degrees'] < 1.0) and (it['angle_degrees'] > 0.0) and (it['leading_zero_present'] is False))",
+      "feature_type": "dimension",
+      "suggestion": "Add the leading zero (for example, 0.5 degrees rather than .5 degrees)"
+    },
+    {
+      "id": "ASME-Y14.5-2018-026",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.18",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When the statistical tolerancing symbol is used, a note stating that statistically toleranced features shall be produced with statistical process controls shall be placed on the drawing.",
+      "checklist_line": "Statistical tolerance symbol used without required note",
+      "condition": "bool((it['is_statistical'] or 'statistical' in it['modifiers']) and (not m['sheet']['statistical_note_present']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (a); Add the required statistical process control note to the drawing, or remove the statistical tolerancing symbol"
+    },
+    {
+      "id": "ASME-Y14.5-2018-027",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.18",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When a size dimension uses the statistical tolerancing symbol, a note stating that statistically toleranced features shall be produced with statistical process controls shall be placed on the drawing.",
+      "checklist_line": "Statistical symbol on size dimension requires a statistical process control note",
+      "condition": "bool(it['is_statistical'] and (not m['sheet']['statistical_note_present']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (a); Add the required statistical process control note to the drawing, or remove the statistical tolerancing symbol"
+    },
+    {
+      "id": "ASME-Y14.5-2018-028",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Every non-reference dimension must either carry a directly applied tolerance or be covered by a general tolerance block on the drawing.",
+      "checklist_line": "Every non-reference dimension must be toleranced or covered",
+      "condition": "bool(it['is_reference'] == False and it['tolerance'] is None and (not m['sheet']['general_tolerance_block']))",
+      "feature_type": "dimension",
+      "suggestion": "See also (a); Add a plus/minus or limit tolerance to the dimension, or add a general tolerance block to the drawing"
+    },
+    {
+      "id": "ASME-Y14.5-2018-029",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.2.3",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "A drawing whose linear dimensions are all in a single unit system must include a note declaring the unit as millimeters or inches.",
+      "checklist_line": "Drawing must declare millimeter or inch units note",
+      "condition": "bool(m['sheet']['units_indicated'] == 'none')",
+      "feature_type": "sheet",
+      "suggestion": "Add a note 'UNLESS OTHERWISE SPECIFIED, ALL DIMENSIONS ARE IN MILLIMETERS' or 'IN INCHES' as applicable"
+    },
+    {
+      "id": "ASME-Y14.5-2018-030",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When multiple patterns of features are located relative to common datum features at MMB or LMB and separate requirements are desired, a notation such as SEP REQT shall be placed adjacent to each fe...",
+      "checklist_line": "MMB/LMB patterns with separate requirements need SEP REQT",
+      "condition": "bool(it['symbol'] == 'position' and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values())) and (not m['sheet']['sep_reqt_notation']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add SEP REQT adjacent to each feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-031",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a single feature control frame locates all coaxial features at the same positional tolerance, the frame shall be placed under the specified feature size requirements.",
+      "checklist_line": "Single coaxial FCF must sit under the size dimension",
+      "condition": "bool(it['symbol'] == 'position' and it.get('is_coaxial_single_fcf') and (it['attached_to'] not in ['size_dimension', 'dimension_line']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (a); Move the feature control frame directly beneath the coaxial size dimensions"
+    },
+    {
+      "id": "ASME-Y14.5-2018-032",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When positional tolerances are used to control individual coaxial relationships relative to different datum features, a note shall be placed under the datum feature symbol of one coaxial feature an...",
+      "checklist_line": "Different datum coaxial features require place-count notes",
+      "condition": "bool(it['symbol'] == 'position' and it.get('is_coaxial_multi_datum') and (not it.get('has_place_count_note')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (c); Add a note such as 2X or 4X beneath each datum feature symbol and its associated feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-033",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A bilateral profile tolerance feature control frame shall be attached to the surface or an extension line of the surface, not to the basic dimension.",
+      "checklist_line": "Bilateral profile FCF must not attach to a basic dimension",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['attached_to'] == 'basic_dimension')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the profile feature control frame to the surface or extension line, not the basic dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-034",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A unilateral or unequally disposed profile tolerance shall include the unequally disposed symbol followed by the value in the direction that adds material to the true profile.",
+      "checklist_line": "Unilateral/unequal profile requires the U symbol and second value",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it.get('is_unilateral_or_unequal') and (not it['has_u_symbol']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the unequally disposed symbol followed by the value in the direction that adds material"
+    },
+    {
+      "id": "ASME-Y14.5-2018-035",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "For a unilateral profile tolerance in the direction that removes material, the value following the unequally disposed symbol shall be 0.",
+      "checklist_line": "Unilateral-outside profile requires U symbol followed by 0",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['has_u_symbol'] and (it.get('disposition') == 'removes_material') and (it['unequally_disposed_value'] != 0))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (b); Add the value after the unequally disposed symbol to 0 for unilateral tolerance in the material-removing direction"
+    },
+    {
+      "id": "ASME-Y14.5-2018-036",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The All Around symbol shall not be applied in an axonometric view on a two-dimensional drawing.",
+      "checklist_line": "All Around symbol prohibited in axonometric view",
+      "condition": "bool(it['all_around'] and it['view_type'] == 'axonometric')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the All Around symbol from the axonometric view; apply it in an orthographic view instead"
+    },
+    {
+      "id": "ASME-Y14.5-2018-037",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When portions of a surface have different profile tolerances, the extent of each profile tolerance shall be indicated with reference letters and the between symbol.",
+      "checklist_line": "Segmented profile tolerances need between-symbol extents",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it.get('is_part_of_segmented_profile') and (not it['has_between_symbol']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add reference letters identifying the extent, and the between symbol to the feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-038",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.1.5",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A profile tolerance applied all over shall be specified by the All Over symbol on the leader, the term ALL OVER beneath the feature control frame, or inclusion in the general tolerance block or gen...",
+      "checklist_line": "All Over profile must use one of three accepted notations",
+      "condition": "bool(it['all_over'] and it['all_over_method'] == 'none')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the All Over symbol to the leader, or place ALL OVER beneath the frame, or list it in the general tolerance block"
+    },
+    {
+      "id": "ASME-Y14.5-2018-039",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.3.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A nonuniform profile tolerance zone shall state the beginning and ending widths of the zone, related to the specified locations on the feature by letters separated by an arrow.",
+      "checklist_line": "Nonuniform profile requires start and end widths with location letters",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_nonuniform'] and (it['nonuniform_values']['start'] is None or it['nonuniform_values']['end'] is None))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the beginning and ending widths, with reference letters identifying the corresponding locations on the feature"
+    },
+    {
+      "id": "ASME-Y14.5-2018-040",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.5",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "MMC and LMC modifiers shall not be applied to a profile tolerance value; only the datum feature references may use MMB or LMB.",
+      "checklist_line": "Profile tolerance value must not use MMC or LMC",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['material_condition'] in ['MMC', 'LMC'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the MMC or LMC modifier from the profile tolerance value; those apply only to datum feature references as MMB or LMB"
+    },
+    {
+      "id": "ASME-Y14.5-2018-041",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.5",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A profile datum feature reference shall use MMB, LMB, or RMB; MMC and LMC apply only to tolerance values.",
+      "checklist_line": "Profile datum reference must use MMB, LMB, or RMB",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and any((v in ['MMC', 'LMC'] for v in it['datum_modifiers'].values())))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add MMB, LMB, or RMB on profile datum feature references"
+    },
+    {
+      "id": "ASME-Y14.5-2018-042",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.6.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In a composite profile tolerance, the profile symbol shall be entered once and applies to all horizontal segments.",
+      "checklist_line": "Composite profile requires a single symbol across all segments",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('symbol_repeated_per_segment'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the profile symbol once in the first segment only; subsequent segments carry only tolerance and datum references"
+    },
+    {
+      "id": "ASME-Y14.5-2018-043",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.6.1.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When design requires different datums, different datum modifiers, or the same datums in a different order of precedence, multiple single-segment feature control frames shall be used instead of comp...",
+      "checklist_line": "Differing datum frames require separate single-segment FCFs",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('segments_have_differing_datums'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (c); Convert the composite profile to multiple single-segment feature control frames"
+    },
+    {
+      "id": "ASME-Y14.5-2018-044",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.6.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The tolerance on the INDIVIDUALLY segment shall be less than the tolerance in the lower segment (FRTZF) of the composite profile control.",
+      "checklist_line": "INDIVIDUALLY tolerance must be smaller than the composite FRTZF",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['has_individually_notation'] and (it['value'] is not None) and (it.get('composite_frtzf_value') is not None) and (it['value'] >= it['composite_frtzf_value']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Shorten the INDIVIDUALLY segment's tolerance below the composite's lower-segment value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-045",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.10",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The dynamic profile tolerance modifier shall be applied only to a lower segment of a composite profile tolerance or to a refining profile tolerance, to control form independent of size.",
+      "checklist_line": "Dynamic profile modifier only valid on lower/refining segments",
+      "condition": "bool(it['is_dynamic_profile'] and (not (it.get('is_lower_segment') or it['is_refinement_of'] is not None)))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the dynamic profile modifier to a lower segment of a composite tolerance, or apply it to a profile refinement"
+    },
+    {
+      "id": "ASME-Y14.5-2018-046",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.9",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a profile of a line tolerance refines a profile of a surface tolerance, datum feature references in the refining line tolerance shall constrain only rotational degrees of freedom.",
+      "checklist_line": "Profile-of-line refinement datums constrain only rotation",
+      "condition": "bool(it['symbol'] == 'profile_of_line' and it['is_refinement_of'] is not None and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values())))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add only RMB or rotational datums on a profile-of-line refinement; boundary modifiers belong on the surface control"
+    },
+    {
+      "id": "ASME-Y14.5-2018-047",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A conical surface controlled by a composite profile tolerance shall refine the form of the surface as a smaller zone within the larger size-and-location control.",
+      "checklist_line": "Conical composite profile - lower segment refines form",
+      "condition": "bool(it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('feature_is_conical') and (it['segment_index'] is not None) and (it['segment_index'] > 1) and it.get('lower_segment_has_datum_refs'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the lower segment repeats the applicable datums in the same order, or omit them to allow translation"
+    },
+    {
+      "id": "ASME-Y14.5-2018-048",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When bidirectional positional tolerancing is applied to a round hole, the diameter symbol must be omitted from the feature control frame.",
+      "checklist_line": "Bidirectional positional tolerance must omit diameter symbol",
+      "condition": "bool(it['symbol'] == 'position' and 'diameter' in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol from the feature control frame for bidirectional positional tolerancing of round holes"
+    },
+    {
+      "id": "ASME-Y14.5-2018-049",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.5",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "For noncircular features of size located by positional tolerancing, the diameter symbol must be omitted from the feature control frame.",
+      "checklist_line": "Noncircular positional tolerance must omit diameter symbol",
+      "condition": "bool(it['symbol'] == 'position' and 'diameter' in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol from the positional tolerance feature control frame for noncircular features"
+    },
+    {
+      "id": "ASME-Y14.5-2018-050",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.5.1",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "The term BOUNDARY may be placed beneath the feature control frame but is not required.",
+      "checklist_line": "BOUNDARY notation optional beneath feature control frame",
+      "condition": "bool(it['symbol'] == 'position' and 'BOUNDARY' not in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (c); Mark the BOUNDARY notation as optional with no required action"
+    },
+    {
+      "id": "ASME-Y14.5-2018-051",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.6",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a spherical feature is located by positional tolerancing, the symbol for spherical diameter must precede the positional tolerance value to indicate a spherical tolerance zone.",
+      "checklist_line": "Spherical positional tolerance must include spherical diameter symbol",
+      "condition": "bool(it['symbol'] == 'position' and 'spherical_diameter' not in it['modifiers'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the spherical diameter symbol before the positional tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-052",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.8",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When positional tolerances locate patterns of features relative to repetitive datums, the same note indicating the number of places must appear beneath or adjacent to both the datum feature symbol ...",
+      "checklist_line": "Repetitive pattern must show count note on datum and FCF",
+      "condition": "bool(it['symbol'] == 'position' and any((('INDIVIDUALLY' in n or 'X' in n) and n for n in m['notes'])) == False)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the required notation (e.g., '6X INDIVIDUALLY') beneath or adjacent to both the datum feature symbol and the feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-053",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When datum feature references are specified in a lower segment of a composite feature control frame, one or more datum references from the upper segment must be repeated in the same order of preced...",
+      "checklist_line": "Lower segment datums must repeat upper segment in order",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any((m['gdt_frames'] and d in it['datum_refs'] for d in m['gdt_frames'][0]['datum_refs']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (b)(3); Add the applicable datum feature references from the upper segment in the same order of precedence in the lower segment"
+    },
+    {
+      "id": "ASME-Y14.5-2018-054",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.1.7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a projected tolerance zone is used for composite positional tolerancing, the projected tolerance zone symbol must be placed in all segments of the composite feature control frame.",
+      "checklist_line": "Projected tolerance zone symbol must appear in all segments",
+      "condition": "bool(it['symbol'] == 'position' and 'projected' in it['modifiers'] and any((g['symbol'] == 'position' and 'projected' not in g['modifiers'] for g in m['gdt_frames'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the projected tolerance zone symbol to every segment of the composite feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-055",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.3.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When holes of different sizes in a pattern have the same positional tolerance requirements, a single feature control symbol supplemented by a notation such as '2X' must be used.",
+      "checklist_line": "Different size holes with same tolerance need single FCF with count",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('X' in n or 'x' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a notation such as '2X' to the feature control frame to indicate the number of holes"
+    },
+    {
+      "id": "ASME-Y14.5-2018-056",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.4.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When multiple patterns of features are located relative to common datum features not subject to size tolerances or specified RMB, they are considered a single pattern and the actual centers of all ...",
+      "checklist_line": "Common datum patterns must be verified as single pattern",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and any((g['symbol'] == 'position' and (len(g['datum_refs']) > 0 and g != it) for g in m['gdt_frames'])) and (not any(('SEP REQT' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification of all pattern features simultaneously from the common datum reference frame, or add 'SEP REQT' if separate requirements are intended"
+    },
+    {
+      "id": "ASME-Y14.5-2018-057",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When multiple patterns of features are located relative to common datum features at MMB or LMB and separate requirements are desired, a notation such as 'SEP REQT' must be placed adjacent to each f...",
+      "checklist_line": "Separate patterns at MMB/LMB require SEP REQT notation",
+      "condition": "bool(it['symbol'] == 'position' and 'MMB' in it['modifiers'] and (not any(('SEP REQT' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add 'SEP REQT' adjacent to each feature control frame to permit separate pattern requirements"
+    },
+    {
+      "id": "ASME-Y14.5-2018-058",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.6.2",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "When surfaces of revolution are cylindrical and control of axes can be applied on a material condition basis, positional tolerancing should be used.",
+      "checklist_line": "Cylindrical features with material condition should use position",
+      "condition": "bool(it['symbol'] == 'runout' and any(('CYLINDRICAL' in n or 'Cylindrical' in n or 'cylindrical' in n for n in m['notes'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add using positional tolerancing instead of runout for cylindrical features with material condition modifiers"
+    },
+    {
+      "id": "ASME-Y14.5-2018-059",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.6.2.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When features of different sizes are specified with a coaxial positional tolerance without datum references, a single feature control frame supplemented by a notation such as '2X' must be used.",
+      "checklist_line": "Coaxial no-datum different sizes need single FCF with count",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) == 0 and (not any(('X' in n or 'x' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a notation such as '2X' to the feature control frame to indicate the number of coaxial features"
+    },
+    {
+      "id": "ASME-Y14.5-2018-060",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.7.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When zero positional tolerancing at MMC is specified for symmetrical relationships, the tolerance establishes symmetrical boundaries of perfect form and variations in position are permitted only wh...",
+      "checklist_line": "Zero position at MMC for symmetry requires departure from MMC",
+      "condition": "bool(it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (it['value'] == 0.0) and (not any(('DEPARTURE' in n or 'Departure' in n or 'departure' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the zero positional tolerance at MMC is intended and that variations are permitted only with departure from MMC"
+    },
+    {
+      "id": "ASME-Y14.5-2018-061",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.7.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When positional tolerancing RFS is applied to a symmetrical relationship, the specified positional tolerance applies regardless of feature size and the datum reference must be applied RMB.",
+      "checklist_line": "Symmetry RFS position requires RMB datum reference",
+      "condition": "bool(it['symbol'] == 'position' and 'RFS' in it['modifiers'] and any(((g['symbol'] == 'position' and g != it) and 'RMB' not in g['modifiers'] for g in m['gdt_frames'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the datum reference is applied RMB when positional tolerancing RFS is used for symmetrical relationships"
+    },
+    {
+      "id": "ASME-Y14.5-2018-062",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.4.2",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "For bidirectional positional tolerancing using the polar coordinate method, one dimension line must be applied in a radial direction and the other perpendicular to the line-of-centers.",
+      "checklist_line": "Polar bidirectional position needs radial and perpendicular dims",
+      "condition": "bool(it['symbol'] == 'position' and 'diameter' not in it['modifiers'] and (not any((('RADIAL' in n or 'Radial' in n or 'radial' in n) or ('POLAR' in n or 'Polar' in n or 'polar' in n) for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add one dimension line in the radial direction and the other perpendicular to the line-of-centers for polar bidirectional positional tolerancing"
+    },
+    {
+      "id": "ASME-Y14.5-2018-063",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.5.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a positional tolerance of a noncircular feature of size applies at MMC, no surface element of an internal feature shall be inside the theoretical boundary and no surface element of an external...",
+      "checklist_line": "Noncircular MMC position must respect theoretical boundary",
+      "condition": "bool(it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (not any(('BOUNDARY' in n or 'Boundary' in n or 'boundary' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the positional tolerance at MMC for the noncircular feature respects the theoretical boundary at true position"
+    },
+    {
+      "id": "ASME-Y14.5-2018-064",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the primary datum is repeated in the lower segment of a composite feature control frame, the axes of both the PLTZF and FRTZF cylinders must be perpendicular to the primary datum plane and par...",
+      "checklist_line": "Repeated primary datum in lower segment must keep axes parallel",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (it['datum_refs'][0] == m['gdt_frames'][0]['datum_refs'][0]) and (not any(('PERPENDICULAR' in n or 'Perpendicular' in n or 'perpendicular' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the axes of both tolerance zones are perpendicular to the primary datum plane and parallel to each other"
+    },
+    {
+      "id": "ASME-Y14.5-2018-065",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When primary and secondary datums are repeated in the lower segment of a composite feature control frame, the FRTZF tolerance cylinders may be translated as a group but must be constrained in rotat...",
+      "checklist_line": "Repeated primary and secondary datums constrain FRTZF rotation",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) >= 2 and (len(m['gdt_frames'][0]['datum_refs']) >= 2) and (it['datum_refs'][0] == m['gdt_frames'][0]['datum_refs'][0]) and (it['datum_refs'][1] == m['gdt_frames'][0]['datum_refs'][1]) and (not any(('ROTATION' in n or 'Rotation' in n or 'rotation' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the FRTZF is constrained in rotation to the repeated datum planes and may only translate as a group"
+    },
+    {
+      "id": "ASME-Y14.5-2018-066",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.1.8",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In composite positional tolerancing with multiple segments, datum references in the first segment establish all applicable rotational and translational constraints, while datum references in subseq...",
+      "checklist_line": "Composite position first segment controls all, lower only rotation",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (len(m['gdt_frames']) > 1) and (it != m['gdt_frames'][0]) and (len(it['datum_refs']) > len(m['gdt_frames'][0]['datum_refs'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add datum references in lower segments only establish rotational constraints and do not exceed the upper segment datum references"
+    },
+    {
+      "id": "ASME-Y14.5-2018-067",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.5.3.1",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "A composite positional tolerance may be used to control the alignment of two or more coaxial features of size without excessively restricting the pattern-locating tolerance.",
+      "checklist_line": "Coaxial features may use composite position for alignment",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('COAXIAL' in n or 'Coaxial' in n or 'coaxial' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add using composite positional tolerancing to control coaxial features while maintaining pattern-locating tolerance"
+    },
+    {
+      "id": "ASME-Y14.5-2018-068",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.6.2.1",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "A coaxial relationship may be controlled by specifying a positional tolerance at MMC, RFS, or LMC, with the datum feature specified on MMB, LMB, or RMB basis depending on design requirements.",
+      "checklist_line": "Coaxial position may use MMC, RFS, or LMC with datum modifiers",
+      "condition": "bool(it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('COAXIAL' in n or 'Coaxial' in n or 'coaxial' in n for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the positional tolerance and datum feature modifiers are appropriate for the coaxial relationship design requirements"
+    },
+    {
+      "id": "ASME-Y14.5-2018-069",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.6.2.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When zero positional tolerance at MMC is specified for coaxial features, the datum feature is normally specified on an MMB basis and the tolerance establishes coaxial boundaries of perfect form.",
+      "checklist_line": "Zero coaxial position at MMC normally uses MMB datum",
+      "condition": "bool(it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (it['value'] == 0.0) and (len(it['datum_refs']) > 0) and ('MMB' not in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add specifying the datum feature on an MMB basis when using zero positional tolerance at MMC for coaxial features"
+    },
+    {
+      "id": "ASME-Y14.5-2018-070",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.7",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "Symmetrical relationships may be controlled using either positional or profile tolerances, but these two controls establish significantly different requirements.",
+      "checklist_line": "Symmetry may use position or profile, requirements differ",
+      "condition": "bool(it['symbol'] == 'position' and (not any((('SYMMETRY' in n or 'Symmetry' in n or 'symmetry' in n) or ('SYMMETRICAL' in n or 'Symmetrical' in n or 'symmetrical' in n) for n in m['notes']))))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete verification that the chosen tolerance control (positional or profile) is appropriate for the symmetrical relationship requirements"
+    },
+    {
+      "id": "ASME-Y14.5-2018-071",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.10",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The dynamic profile tolerance modifier shall only be applied to a lower segment of a composite profile feature control frame or to a refining profile tolerance; it controls form independent of size.",
+      "checklist_line": "Dynamic profile modifier must be on a lower or refining segment",
+      "condition": "bool(it['is_dynamic_profile'] and (not it['dynamic_profile_is_lower_segment']) and (it['is_refinement_of'] is None))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the dynamic profile modifier to a lower segment of the composite tolerance, or apply it to a refinement profile control"
+    },
+    {
+      "id": "ASME-Y14.5-2018-072",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§11.10.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the dynamic profile modifier is applied to a lower segment with datum references, those references shall constrain rotation only (not translation).",
+      "checklist_line": "Dynamic profile lower segment datums constrain rotation only",
+      "condition": "bool(it['is_dynamic_profile'] and it['dynamic_profile_is_lower_segment'] and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values())))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add RMB or no modifier on the dynamic profile lower segment; translational constraints belong on the upper segment"
+    },
+    {
+      "id": "ASME-Y14.5-2018-073",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.2",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "Runout tolerances shall be referenced to a datum axis RMB.",
+      "checklist_line": "Runout must reference a datum axis at RMB",
+      "condition": "bool(it['is_runout'] and len(it['datum_refs']) == 0)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a datum axis reference; runout has no meaning without one"
+    },
+    {
+      "id": "ASME-Y14.5-2018-074",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Runout tolerances shall not modify the datum reference with MMB or LMB; the datum axis is established RMB.",
+      "checklist_line": "Runout datum must be RMB, not MMB or LMB",
+      "condition": "bool(it['is_runout'] and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values())))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the MMB or LMB modifier from the datum reference; runout is inherently RMB"
+    },
+    {
+      "id": "ASME-Y14.5-2018-075",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.9.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Circular runout and total runout shall not be modified to apply at MMC or LMC.",
+      "checklist_line": "Runout tolerance cannot use MMC or LMC",
+      "condition": "bool(it['is_runout'] and it['material_condition'] in ['MMC', 'LMC'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also Note; Remove the MMC or LMC modifier; runout applies RFS; see also §12.2"
+    },
+    {
+      "id": "ASME-Y14.5-2018-076",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.4.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A circular runout tolerance applied to a nonplanar surface shall not use the diameter symbol; the tolerance zone is bounded by two coaxial circles separated by a radial distance.",
+      "checklist_line": "Circular runout on a surface of revolution must omit diameter symbol",
+      "condition": "bool(it['is_runout'] and it['runout_type'] == 'circular' and (it['applies_to'] in ['cylindrical_surface', 'surface_of_revolution']) and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the circular runout zone is radial, not cylindrical"
+    },
+    {
+      "id": "ASME-Y14.5-2018-077",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.4.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A circular runout tolerance applied to a planar surface perpendicular to the datum axis shall not use the diameter symbol; the zone is bounded by two equal-diameter circles axially separated.",
+      "checklist_line": "Circular runout on a planar face must omit diameter symbol",
+      "condition": "bool(it['is_runout'] and it['runout_type'] == 'circular' and (it['applies_to'] == 'planar_surface') and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the zone is an axial separation, not a diameter"
+    },
+    {
+      "id": "ASME-Y14.5-2018-078",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.4.2.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A total runout tolerance applied to a cylindrical feature shall not use the diameter symbol; the zone is two coaxial cylinders with radial separation equal to the tolerance.",
+      "checklist_line": "Total runout on a cylinder must omit diameter symbol",
+      "condition": "bool(it['is_runout'] and it['runout_type'] == 'total' and (it['applies_to'] in ['cylindrical_surface', 'surface_of_revolution']) and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the total runout zone is a radial separation between two coaxial cylinders"
+    },
+    {
+      "id": "ASME-Y14.5-2018-079",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.4.2.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A total runout tolerance applied to a planar surface shall not use the diameter symbol; the zone is two parallel planes separated by the tolerance and constrained normal to the datum axis.",
+      "checklist_line": "Total runout on a planar face must omit diameter symbol",
+      "condition": "bool(it['is_runout'] and it['runout_type'] == 'total' and (it['applies_to'] == 'planar_surface') and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the total runout zone is a planar separation"
+    },
+    {
+      "id": "ASME-Y14.5-2018-080",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.3.1",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The datum axis for a runout tolerance shall be established by a cylindrical datum feature of sufficient length, two or more cylindrical datum features with sufficient axial separation, or a cylindr...",
+      "checklist_line": "Runout datum must be cylindrical or cylinder-plus-face",
+      "condition": "bool(it['is_runout'] and any((q['label'] in it['datum_refs'] and q['feature_kind'] not in ['cylinder', 'face', 'cylindrical_and_face'] for q in m['datums'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a cylindrical datum feature, two separated cylindrical features, or a cylinder in combination with a perpendicular face"
+    },
+    {
+      "id": "ASME-Y14.5-2018-081",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.4.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a runout tolerance applies to a partial portion of a surface, the extent shall be defined by a chain line with basic dimensions, or by the between symbol.",
+      "checklist_line": "Partial runout requires chain line + basic dims or between symbol",
+      "condition": "bool(it['is_runout'] and it.get('is_partial_extent') and (it['runout_partial_extent'] == 'none'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a chain line with basic dimensions defining the extent, or use the between symbol with reference letters"
+    },
+    {
+      "id": "ASME-Y14.5-2018-082",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.6.7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a runout tolerance is applied to a tangent plane on coplanar feature faces perpendicular to an axis of rotation, the extent of the tangent plane is circular with a radius equal to the distance...",
+      "checklist_line": "Runout on a tangent plane - circular extent from axis",
+      "condition": "bool(it['is_runout'] and it['runout_on_tangent_plane'] and (not it.get('tangent_plane_extent_defined')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the tangent plane extent as a basic dimension from the datum axis to the furthest tolerated point"
+    },
+    {
+      "id": "ASME-Y14.5-2018-083",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§12.7",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "In orthographic views, multiple leaders may be used to direct a single runout feature control frame to two or more surfaces that share the same runout tolerance.",
+      "checklist_line": "Common runout may use multiple leaders to grouped surfaces",
+      "condition": "bool(it['is_runout'] and it.get('surfaces_count') is not None and (it['surfaces_count'] > 1) and (not it.get('uses_multiple_leaders')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add multiple leaders from the single feature control frame to each grouped surface, or specify individual runout tolerances"
+    },
+    {
+      "id": "ASME-Y14.5-2018-084",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "D-4",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The concentricity symbol and the symmetry symbol were removed in ASME Y14.5-2018; they shall not appear on new drawings.",
+      "checklist_line": "Concentricity and symmetry symbols are obsolete",
+      "condition": "bool(it['symbol'] in ['concentricity', 'symmetry'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace with a position or profile tolerance; concentricity and symmetry were removed because their meaning is not verifiable with a fixed-tolerance zone"
+    },
+    {
+      "id": "ASME-Y14.5-2018-085",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "I-2.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A tolerance directly applied to a location dimension between surfaces is an ambiguous alternative practice; the preferred practice is a basic location dimension with a profile tolerance.",
+      "checklist_line": "Directly toleranced location dimension is ambiguous",
+      "condition": "bool(it['locates_true_position'] and (not it['is_basic']) and it.get('is_location_between_surfaces'))",
+      "feature_type": "dimension",
+      "suggestion": "Convert to a basic dimension with a profile tolerance referencing datum features"
+    },
+    {
+      "id": "ASME-Y14.5-2018-086",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.4",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A tertiary datum plane established by datum targets shall be defined by at least one datum target.",
+      "checklist_line": "Tertiary datum needs at least one target",
+      "condition": "not any((t['datum_label'] == it['label'] for t in m['datum_targets']))",
+      "feature_type": "datum",
+      "suggestion": "Add at least one datum target to establish the tertiary datum plane"
+    },
+    {
+      "id": "ASME-Y14.5-2018-087",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.3",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The location and size of datum targets shall be defined with either basic dimensions or directly toleranced dimensions.",
+      "checklist_line": "Datum target location or size undefined",
+      "condition": "bool(not (it['location_basic'] or it['size_basic']))",
+      "feature_type": "datum_target",
+      "suggestion": "Add a basic dimension or a directly toleranced dimension to define the datum target's location and size"
+    },
+    {
+      "id": "ASME-Y14.5-2018-088",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.3",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A datum target area's size and shape shall be defined either by direct dimensions, in the upper half of the target symbol, in a note, or by the model.",
+      "checklist_line": "Datum target area missing size or shape definition",
+      "condition": "bool(it['shape'] == 'area' and it['size'] is None)",
+      "feature_type": "datum_target",
+      "suggestion": "Add the datum target area's size and shape to the upper half of the symbol, to a note, or to the model"
+    },
+    {
+      "id": "ASME-Y14.5-2018-089",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "Where the true geometric counterpart of a movable datum target is not normal to the true profile, the movable datum target symbol shall be used and the direction of movement shall be defined.",
+      "checklist_line": "Movable datum target off-normal must define movement direction",
+      "condition": "bool(it['has_movable_symbol'] and (not it['movement_direction_defined']))",
+      "feature_type": "datum_target",
+      "suggestion": "Add a line element with a basic angle, a unit vector designation in brackets, or a represented line element to define the movement direction"
+    },
+    {
+      "id": "ASME-Y14.5-2018-090",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A line element defining the movement direction of a movable datum target shall be specified with one or more basic angles.",
+      "checklist_line": "Movable target line element missing a basic angle",
+      "condition": "bool(it['has_movable_symbol'] and it['movement_direction_defined'] and (not it['has_basic_angle']) and (not it['has_vector_notation']))",
+      "feature_type": "datum_target",
+      "suggestion": "See also (a); Add the movement line element with a basic angle, or use the bracket unit-vector notation instead"
+    },
+    {
+      "id": "ASME-Y14.5-2018-091",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.10",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "When datum features defined by datum targets are used with fewer than three mutually perpendicular planes, a note shall be placed stating which targets invoke which datums.",
+      "checklist_line": "Fewer than three datum planes requires an invoking note",
+      "condition": "len(m['datums']) < 3 and len(m['datum_targets']) > 0 and (not any((('INVOKED' in n or 'Invoked' in n or 'invoked' in n) or ('WHERE ONLY' in n or 'Where only' in n or 'where only' in n) for n in m['notes'])))",
+      "feature_type": "sheet",
+      "suggestion": "Add a note such as WHERE ONLY DATUM FEATURE A IS REFERENCED, DATUM FEATURES B AND C ARE INVOKED ONLY TO RELATE THE TARGETS THAT ESTABLISH DATUM A"
+    },
+    {
+      "id": "ASME-Y14.5-2018-092",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Form tolerances (straightness, flatness, circularity, cylindricity) shall not reference datums.",
+      "checklist_line": "Form tolerance must not reference a datum",
+      "condition": "bool(it['symbol'] in ['straightness', 'flatness', 'circularity', 'cylindricity'] and len(it['datum_refs']) > 0)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the datum references; form tolerances apply to individual features only"
+    },
+    {
+      "id": "ASME-Y14.5-2018-093",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.1.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A straightness tolerance applied to a surface's line elements shall be less than the size tolerance unless the free state or independency symbol applies.",
+      "checklist_line": "Surface straightness value must be less than size tolerance",
+      "condition": "bool(it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'surface' and ('free_state' not in it['modifiers']) and ('independency' not in it['modifiers']) and (it['value'] is not None) and (it.get('associated_size_tolerance') is not None) and (it['value'] >= it['associated_size_tolerance']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Shorten the straightness value below the size tolerance, or apply the free state or independency symbol to override Rule #1"
+    },
+    {
+      "id": "ASME-Y14.5-2018-094",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.1.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A straightness tolerance applied to a cylindrical feature's derived median line (feature control frame attached to the size dimension) shall be preceded by the diameter symbol.",
+      "checklist_line": "Derived-median-line straightness on a cylinder needs diameter symbol",
+      "condition": "bool(it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'derived_median_line' and ('diameter' not in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the diameter symbol before the tolerance value; the tolerance zone is cylindrical"
+    },
+    {
+      "id": "ASME-Y14.5-2018-095",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A flatness tolerance applied to a surface shall be attached to a leader directed to the surface or to an extension line of the surface, not to a size dimension.",
+      "checklist_line": "Surface flatness must not attach to a size dimension",
+      "condition": "bool(it['symbol'] == 'flatness' and it['attached_to'] == 'size_dimension' and (it['applies_to_feature_kind'] == 'surface'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the flatness feature control frame to the surface or its extension line; attaching to a size dimension makes it apply to the derived median plane instead"
+    },
+    {
+      "id": "ASME-Y14.5-2018-096",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.2.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A flatness tolerance applied to a width feature's derived median plane shall not use the diameter symbol.",
+      "checklist_line": "Width flatness must not use diameter symbol",
+      "condition": "bool(it['symbol'] == 'flatness' and it['applies_to_feature_kind'] == 'derived_median_plane' and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the diameter symbol; the tolerance zone is a width bounded by two parallel planes"
+    },
+    {
+      "id": "ASME-Y14.5-2018-097",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A circularity callout shall be specified on a surface and not to a size dimension.",
+      "checklist_line": "Circularity must attach to a surface, not a size dimension",
+      "condition": "bool(it['symbol'] == 'circularity' and it['attached_to'] == 'size_dimension')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the circularity feature control frame to the surface; circularity is a surface control"
+    },
+    {
+      "id": "ASME-Y14.5-2018-098",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A cylindricity callout shall be specified on a surface and not to a size dimension.",
+      "checklist_line": "Cylindricity must attach to a surface, not a size dimension",
+      "condition": "bool(it['symbol'] == 'cylindricity' and it['attached_to'] == 'size_dimension')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the cylindricity feature control frame to the surface; cylindricity is a surface control"
+    },
+    {
+      "id": "ASME-Y14.5-2018-099",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.4.3",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "A circularity tolerance shall be less than the size tolerance except when Rule #1 is overridden by free state, average diameter, or independency.",
+      "checklist_line": "Circularity value must be less than size tolerance",
+      "condition": "bool(it['symbol'] == 'circularity' and 'free_state' not in it['modifiers'] and ('independency' not in it['modifiers']) and ('avg' not in it['modifiers']) and (it['value'] is not None) and (it.get('associated_size_tolerance') is not None) and (it['value'] >= it['associated_size_tolerance']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Shorten the circularity value below the size tolerance, or apply free state, average diameter, or independency"
+    },
+    {
+      "id": "ASME-Y14.5-2018-100",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.5",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Where an average diameter is specified, the diameter value shall be qualified with the abbreviation AVG.",
+      "checklist_line": "Average diameter requires the AVG qualifier",
+      "condition": "bool(it['average_diameter'] and (not it['avg_qualifier']))",
+      "feature_type": "dimension",
+      "suggestion": "Add the abbreviation AVG after the diameter value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-101",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An orientation tolerance (angularity, parallelism, perpendicularity) shall be related to one or more datums.",
+      "checklist_line": "Orientation tolerance must reference at least one datum",
+      "condition": "bool(it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and len(it['datum_refs']) == 0)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add at least one datum reference; orientation tolerances are meaningless without one"
+    },
+    {
+      "id": "ASME-Y14.5-2018-102",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.3.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When an orientation tolerance is applied to a plane surface, the tolerance zone is two parallel planes; the diameter symbol shall be omitted.",
+      "checklist_line": "Planar orientation must omit the diameter symbol",
+      "condition": "bool(it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and it['applies_to_feature_kind'] in ['surface', 'center_plane'] and ('diameter' in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (a); Remove the diameter symbol; the tolerance zone is bounded by two parallel planes"
+    },
+    {
+      "id": "ASME-Y14.5-2018-103",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.3.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When an orientation tolerance is applied to a feature's axis, the tolerance zone is cylindrical; the diameter symbol shall precede the tolerance value.",
+      "checklist_line": "Axis orientation must include the diameter symbol",
+      "condition": "bool(it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and it['applies_to_feature_kind'] == 'axis' and ('diameter' not in it['modifiers']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (b); Add the diameter symbol before the tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-104",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.3.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The notation EACH RADIAL ELEMENT shall not be used with an orientation tolerance; profile of a surface shall be used to control radial elements.",
+      "checklist_line": "EACH RADIAL ELEMENT requires profile, not orientation",
+      "condition": "bool(it['has_each_radial_element_notation'] and it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the orientation tolerance with profile of a surface; orientation tolerances cannot constrain translation"
+    },
+    {
+      "id": "ASME-Y14.5-2018-105",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The tangent plane symbol shall be placed in the feature control frame after the stated tolerance value.",
+      "checklist_line": "Tangent plane symbol must follow the tolerance value",
+      "condition": "bool(it['tangent_plane'] and it['value'] is None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a tolerance value and place the tangent plane symbol immediately after it"
+    },
+    {
+      "id": "ASME-Y14.5-2018-106",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.2.1.1",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "Dimensions used to locate true position shall be basic.",
+      "checklist_line": "True position dimensions must be basic",
+      "condition": "bool(it['locates_true_position'] and (not it['is_basic']))",
+      "feature_type": "dimension",
+      "suggestion": "Add the dimension value in a rectangle to make it basic"
+    },
+    {
+      "id": "ASME-Y14.5-2018-107",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.3.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A positional tolerance shall be applied on an MMC, RFS, or LMC basis; when RFS applies, no material condition modifier is shown.",
+      "checklist_line": "Position tolerance material condition must be MMC, LMC, or RFS (blank)",
+      "condition": "bool(it['symbol'] == 'position' and it['material_condition'] not in ['MMC', 'LMC', 'RFS', None, ''])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add MMC, LMC, or no modifier (RFS default) on the positional tolerance value"
+    },
+    {
+      "id": "ASME-Y14.5-2018-108",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A projected tolerance zone shall be used where the variation in orientation of threaded or press-fit holes could cause fasteners to interfere with mating parts.",
+      "checklist_line": "Threaded or press-fit holes should use a projected tolerance zone",
+      "condition": "bool(it['symbol'] == 'position' and it['applies_to_feature_kind'] == 'axis' and it.get('feature_is_threaded') and (not it['projected_zone']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the projected tolerance zone symbol and the minimum projected height to the feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-109",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§10.4.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Where multiple single-segment feature control frames are used and a projected tolerance zone applies, the projected tolerance zone symbol shall be shown in all applicable segments.",
+      "checklist_line": "Projected zone symbol must repeat in all single-segment FCFs",
+      "condition": "bool(it['projected_zone'] and it['segment_count'] is not None and (it['segment_count'] > 1) and any(((g['symbol'] == it['symbol'] and g['segment_index'] is not None) and (not g['projected_zone']) for g in m['gdt_frames'])))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the projected tolerance zone symbol to every applicable single-segment feature control frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-110",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.24.7",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A spherical datum target's true geometric counterpart shall be indicated by the spherical diameter symbol SØ or the spherical radius symbol SR.",
+      "checklist_line": "Spherical datum target requires SØ or SR prefix",
+      "condition": "bool(it['shape'] == 'sphere' and it['prefix_symbol'] not in ['S', 'SR'])",
+      "feature_type": "datum_target",
+      "suggestion": "Add the spherical diameter symbol (SØ) or spherical radius symbol (SR) before the target size"
+    },
+    {
+      "id": "ASME-Y14.5-2018-111",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.3.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The notation EACH ELEMENT, when used with an orientation tolerance, restricts the tolerance to individual line elements; a note shall state the notation adjacent to the feature control frame.",
+      "checklist_line": "EACH ELEMENT notation must accompany the FCF for per-element orientation control",
+      "condition": "bool(it['has_each_element_notation'] and it['symbol'] not in ['angularity', 'parallelism', 'perpendicularity', 'profile_of_line'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also Fig 9-16; Add EACH ELEMENT only with orientation tolerances or profile of a line; remove the notation otherwise"
+    }
+  ]
+}

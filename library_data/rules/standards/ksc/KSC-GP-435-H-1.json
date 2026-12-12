@@ -1,0 +1,619 @@
+{
+  "standard": "KSC",
+  "family": "GP-435",
+  "edition": "H-1",
+  "rules": [
+    {
+      "id": "KSC-GP-435-001",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.2.",
+      "category": "Projection",
+      "severity": "CRITICAL",
+      "requirement": "Third-angle projection shall be used on all KSC drawings.",
+      "checklist_line": "Use third-angle projection on every drawing sheet",
+      "condition": "it.get('third_angle_projection') is False or it.get('projection_symbol') == 'first'",
+      "feature_type": "sheet",
+      "suggestion": "See also q; Convert the projection to third-angle since first-angle is not permitted at KSC"
+    },
+    {
+      "id": "KSC-GP-435-002",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.2.",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Drawings or data sets shall contain a note or reference stating the drawing shall be interpreted in accordance with ASME Y14.100.",
+      "checklist_line": "Add ASME Y14.100 interpretation note to drawing",
+      "condition": "bool(not it['asme_y14_100_note_present'])",
+      "feature_type": "sheet",
+      "suggestion": "See also j; Add the note: THIS DRAWING SHALL BE INTERPRETED IN ACCORDANCE WITH ASME Y14.100; see also §2.3.j"
+    },
+    {
+      "id": "KSC-GP-435-003",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "The CAD model set used to generate drawing views and annotations shall be identified by filename, including extension, and as appropriate, the software application and version.",
+      "checklist_line": "CAD model source file and software not identified",
+      "condition": "not it.get('model_set_filename_shown')",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Add the CAD source filename and software version to the drawing"
+    },
+    {
+      "id": "KSC-GP-435-004",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Views and dimensions shall not extend into or outside the borders of the drawing.",
+      "checklist_line": "View or dimension extends past the drawing border",
+      "condition": "any(v.get('extends_outside_border') for v in m['views']) or any(d.get('extends_outside_border') for d in m['dimensions'])",
+      "feature_type": "sheet",
+      "suggestion": "See also c; Move views and dimensions inside the drawing borders"
+    },
+    {
+      "id": "KSC-GP-435-005",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Reference parts shown in views shall be shown in phantom.",
+      "checklist_line": "Reference part drawn with solid lines instead of phantom",
+      "condition": "any(v.get('shows_reference_part') and not v.get('reference_part_phantom') for v in m['views'])",
+      "feature_type": "sheet",
+      "suggestion": "See also f; Redraw reference parts using phantom lines"
+    },
+    {
+      "id": "KSC-GP-435-006",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "requirement": "The scale under a drawing view shall take precedence over the drawing sheet scale, regardless of how views are arranged on the sheet.",
+      "checklist_line": "View scale conflicts with sheet scale precedence rule",
+      "condition": "any(v.get('scale') is not None and v['scale'] != m['drawing'].get('sheet_scale') and not v.get('scale_precedence_indicated') for v in m['views'])",
+      "feature_type": "sheet",
+      "suggestion": "See also k; Mark the view scale under each view so it clearly overrides the sheet scale"
+    },
+    {
+      "id": "KSC-GP-435-007",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Machined parts and assemblies shall be dimensioned and toleranced using decimals per ASME Y14.5 using positional tolerances for all features of size.",
+      "checklist_line": "Machined part uses non-decimal or non-positional tolerancing",
+      "condition": "m['drawing'].get('part_class') in ['machined','machined_assembly'] and any(not d.get('uses_decimal') or (d.get('is_feature_of_size') and not d.get('uses_positional_tolerance')) for d in m['dimensions'])",
+      "feature_type": "sheet",
+      "suggestion": "See also n.4; Convert machined features to decimal dimensioning with positional tolerances per ASME Y14.5 for all features of size"
+    },
+    {
+      "id": "KSC-GP-435-008",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "Symmetric parts should use centerline datums defined from features of size, typically at MMC.",
+      "checklist_line": "Symmetric part missing centerline datum at MMC",
+      "condition": "bool(m['drawing'].get('is_symmetric_part') and any(d.get('datum_kind') != 'centerline_feature_of_size' for d in m['datums']))",
+      "feature_type": "sheet",
+      "suggestion": "See also n.4; Add symmetric part datums from centerline features of size, typically at MMC"
+    },
+    {
+      "id": "KSC-GP-435-009",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "Positional tolerances and runout should be used to avoid circularity, concentricity, and cylindricity tolerancing.",
+      "checklist_line": "Uses circularity, concentricity, or cylindricity instead of position/runout",
+      "condition": "any(g['symbol'] in ['circularity','concentricity','cylindricity'] for g in m['gdt_frames'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also n.4; Replace with positional tolerance or runout where functionally equivalent"
+    },
+    {
+      "id": "KSC-GP-435-010",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Sheet metal parts shall be dimensioned in the formed condition, with a dimensionless flat pattern included on the drawing for reference.",
+      "checklist_line": "Sheet metal part dimensioned in flat rather than formed condition, or missing flat pattern",
+      "condition": "m['drawing'].get('part_class') == 'sheet_metal' and (not m['drawing'].get('dimensioned_in_formed_condition') or not m['drawing'].get('has_dimensionless_flat_pattern'))",
+      "feature_type": "sheet",
+      "suggestion": "See also n.5; Redraw the sheet metal part dimensioned in the formed condition and add a dimensionless flat pattern for reference"
+    },
+    {
+      "id": "KSC-GP-435-011",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Welding",
+      "severity": "MINOR",
+      "requirement": "Mechanical/structural weldments shall be dimensioned and toleranced per ASME Y14.5, with positional tolerancing and datums typically not applicable.",
+      "checklist_line": "Weldment uses positional tolerancing that may not apply",
+      "condition": "m['drawing'].get('part_class') == 'weldment' and any(g['symbol'] == 'position' for g in m['gdt_frames']) and not m['drawing'].get('positional_tolerancing_justified')",
+      "feature_type": "sheet",
+      "suggestion": "See also n.6; Remove positional tolerancing from typical weldments and dimension per ASME Y14.5 without it unless required"
+    },
+    {
+      "id": "KSC-GP-435-012",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Where post-weld machining is required, datums should be defined, typically using datum targets, and positional tolerancing should be used.",
+      "checklist_line": "Post-weld machined weldment missing datums or positional tolerances",
+      "condition": "bool(m['drawing'].get('requires_post_weld_machining') and (not any(d.get('is_datum_target') for d in m['datums']) or not any(g['symbol'] == 'position' for g in m['gdt_frames'])))",
+      "feature_type": "sheet",
+      "suggestion": "See also n.7; Add datum targets and positional tolerances for post-weld machined features"
+    },
+    {
+      "id": "KSC-GP-435-013",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "requirement": "For facilities-type structures, nominal fractional inch dimensioning may be used, and AISC code of standard practice may control tolerances; large piping and ECS duct weldments or assemblies can us...",
+      "checklist_line": "Facility drawing uses decimal inch rather than fractional inch per convention",
+      "condition": "m['drawing'].get('part_class') == 'facility' and any(d.get('uses_decimal_inch') for d in m['dimensions'])",
+      "feature_type": "sheet",
+      "suggestion": "See also n.8; Convert facility drawings to nominal fractional inch dimensioning per KSC-GP-435 section 2.3.n.8"
+    },
+    {
+      "id": "KSC-GP-435-014",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "requirement": "Useful reference dimensions should be included on all drawings to preclude the need to perform calculations or measure during fabrication or inspection.",
+      "checklist_line": "Add useful reference dimensions throughout the drawing",
+      "condition": "not m['drawing'].get('has_reference_dimensions') and any(d.get('would_be_useful_as_reference') for d in m['dimensions'])",
+      "feature_type": "sheet",
+      "suggestion": "See also n.9; Add reference dimensions where they clarify fabrication or inspection intent"
+    },
+    {
+      "id": "KSC-GP-435-015",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "Assembly or detail part weight shall be entered on the drawing with the number of significant figures per Table 2 (e.g., less than 0.05 lbs no entry; 0.05 to 0.15 one sig fig; 0.15 to 10 one decima...",
+      "checklist_line": "Weight missing or significant figures not per Table 2",
+      "condition": "it.get('weight_value') is not None and not it.get('weight_sigfigs_match_table2')",
+      "feature_type": "sheet",
+      "suggestion": "See also n.10; Add the weight using the number of significant figures required by Table 2 for the calculated weight range; see also Table 2"
+    },
+    {
+      "id": "KSC-GP-435-016",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.7.",
+      "category": "Views",
+      "severity": "MAJOR",
+      "requirement": "Multiviews and sectional views shall be in accordance with ASME Y14.3.",
+      "checklist_line": "Multiview or section does not conform to ASME Y14.3",
+      "condition": "any(v['view_kind'] in ['section','view'] and not v.get('conforms_asme_y14_3') for v in m['views'])",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Redraw the view to conform to ASME Y14.3"
+    },
+    {
+      "id": "KSC-GP-435-017",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.7.",
+      "category": "Views",
+      "severity": "MAJOR",
+      "requirement": "Linear dimensions may be shown in an isometric view only if along or parallel to one of the three axes of the isometric view.",
+      "checklist_line": "Isometric view dimension not parallel to an isometric axis",
+      "condition": "any(d['is_in_isometric_view'] and not d['is_axis_parallel_in_iso'] for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "See also d; Remove the non-axis-parallel dimension from the isometric view or move it to an orthographic view"
+    },
+    {
+      "id": "KSC-GP-435-018",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.7.",
+      "category": "Views",
+      "severity": "MAJOR",
+      "requirement": "Cross-reference zoning shall be used to indicate the location of an indicated section, view, or detail, and views located on different sheets shall include the sheet number as well as the zone.",
+      "checklist_line": "View or section missing cross-reference zone or sheet number",
+      "condition": "any(not v.get('cross_reference_zone') or (v.get('is_on_other_sheet') and not v.get('sheet_number')) for v in m['views'])",
+      "feature_type": "sheet",
+      "suggestion": "See also f; Add cross-reference zone and, when applicable, sheet number to each section, view, or detail; see also §2.7.g"
+    },
+    {
+      "id": "KSC-GP-435-019",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.7.",
+      "category": "Views",
+      "severity": "MAJOR",
+      "requirement": "An identifying letter shall only be used for one section, view, or detail on the same drawing.",
+      "checklist_line": "Duplicate view/section/detail letter on same drawing",
+      "condition": "any(a['label'] == b['label'] and a['id'] != b['id'] for a in m['views'] for b in m['views'])",
+      "feature_type": "sheet",
+      "suggestion": "See also h; Mark each section, view, or detail with a unique letter"
+    },
+    {
+      "id": "KSC-GP-435-020",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.8.",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "Drawing title first part shall be the item name consisting of a basic name (noun or noun phrase) and modifiers as required.",
+      "checklist_line": "Drawing title missing basic noun item name",
+      "condition": "not it.get('title_basic_noun')",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Replace the title opening with a basic noun or noun phrase such as CABINET or PUMP"
+    },
+    {
+      "id": "KSC-GP-435-021",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.8.",
+      "category": "TitleBlock",
+      "severity": "MINOR",
+      "requirement": "Non-part drawings such as schematic diagrams shall include the drawing type as part of the title.",
+      "checklist_line": "Non-part drawing title missing drawing type",
+      "condition": "bool(m['drawing'].get('is_non_part_drawing') and not it.get('title_includes_drawing_type'))",
+      "feature_type": "sheet",
+      "suggestion": "See also e; Add the drawing type to the title, for example TRANSFORMER ASSY - SCHEMATIC DIAGRAM"
+    },
+    {
+      "id": "KSC-GP-435-022",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.1.",
+      "category": "TitleBlock",
+      "severity": "CRITICAL",
+      "requirement": "Government design activity data shall use 22264 for the KSC CAGE Code.",
+      "checklist_line": "CAGE Code is not 22264 on a government design activity drawing",
+      "condition": "bool(m['drawing'].get('is_government_design_activity') and m['drawing'].get('cage_code') != '22264')",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Replace the CAGE Code with 22264 in the title block"
+    },
+    {
+      "id": "KSC-GP-435-023",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.1.",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "Government design activity data shall use \"John F. Kennedy Space Center\" for the name and \"NASA Kennedy Space Center, Florida\" for the address.",
+      "checklist_line": "Title block name or address incorrect for KSC government design activity",
+      "condition": "bool(m['drawing'].get('is_government_design_activity') and (it.get('design_activity_name') != 'John F. Kennedy Space Center' or it.get('design_activity_address') != 'NASA Kennedy Space Center, Florida'))",
+      "feature_type": "sheet",
+      "suggestion": "See also b; Replace the design activity name and address with the values matching KSC requirements"
+    },
+    {
+      "id": "KSC-GP-435-024",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.1.",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "Government design activity data shall not contain specific contractor identification such as names or logos.",
+      "checklist_line": "Contractor name or logo present on government design activity drawing",
+      "condition": "bool(m['drawing'].get('is_government_design_activity') and (it.get('contains_contractor_logo') or it.get('contains_contractor_name')))",
+      "feature_type": "sheet",
+      "suggestion": "See also c; Remove contractor names and logos from the title block"
+    },
+    {
+      "id": "KSC-GP-435-025",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.2.",
+      "category": "Security",
+      "severity": "CRITICAL",
+      "requirement": "The Export Control Notice shall appear on the front sheet, and each subsequent sheet shall be marked with the export jurisdiction and category in the top and bottom borders or near the border.",
+      "checklist_line": "Export control notice missing on front sheet or subsequent sheets",
+      "condition": "bool(not it['export_control_notice_on_front'] or not it['each_sheet_has_jurisdiction_marking'])",
+      "feature_type": "sheet",
+      "suggestion": "See also c; Add the Export Control Notice to the front sheet and mark every subsequent sheet with the export jurisdiction and category; see also §3.2.d"
+    },
+    {
+      "id": "KSC-GP-435-026",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.2.",
+      "category": "Security",
+      "severity": "MAJOR",
+      "requirement": "Digital product Security Notation and Data Sensitivity Notation shall be updated to the newest notation at time of revision.",
+      "checklist_line": "Security or data sensitivity notation not updated at revision",
+      "condition": "bool(it.get('is_under_revision') and (not it.get('security_notation_current') or not it.get('data_sensitivity_notation_current')))",
+      "feature_type": "sheet",
+      "suggestion": "See also e; Replace outdated security and sensitivity notations with the current version; see also §3.3.b"
+    },
+    {
+      "id": "KSC-GP-435-027",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§3.4",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "requirement": "The Notice statement shall appear in the upper left corner of all sheets or views of government design activity digital definition product data.",
+      "checklist_line": "Notice statement missing or not in upper left corner",
+      "condition": "bool(m['drawing'].get('is_government_design_activity') and not it.get('notice_in_upper_left_corner'))",
+      "feature_type": "sheet",
+      "suggestion": "Move the Notice statement to the upper left corner of every sheet or view"
+    },
+    {
+      "id": "KSC-GP-435-028",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.6.",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Note numbers of deleted notes shall not be reused; do not delete the identifying number/letter or renumber/alphabetize the notes.",
+      "checklist_line": "Deleted note number reused or renumbered",
+      "condition": "any(n.get('is_renumbered_after_delete') for n in m['notes'])",
+      "feature_type": "sheet",
+      "suggestion": "See also i; Reorder notes to the original numbering and mark deleted notes as deleted without reusing numbers"
+    },
+    {
+      "id": "KSC-GP-435-029",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.6.",
+      "category": "Notes",
+      "severity": "MINOR",
+      "requirement": "Notes should not duplicate information specified elsewhere on the drawing or in referenced documents.",
+      "checklist_line": "Remove duplicated note text from the drawing",
+      "condition": "any(n['is_duplicate'] for n in m['notes'])",
+      "feature_type": "sheet",
+      "suggestion": "See also o; Remove duplicated note text"
+    },
+    {
+      "id": "KSC-GP-435-030",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.6.",
+      "category": "Notes",
+      "severity": "MINOR",
+      "requirement": "Notes should not include references to specific manufacturing or machining methods or references to intermediate steps in the production process.",
+      "checklist_line": "Note references a specific manufacturing method or intermediate production step",
+      "condition": "any(n.get('references_manufacturing_method') or n.get('references_intermediate_step') for n in m['notes'])",
+      "feature_type": "sheet",
+      "suggestion": "See also t; Replace process-based note wording with a statement of the requirement"
+    },
+    {
+      "id": "KSC-GP-435-031",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.11.",
+      "category": "Notes",
+      "severity": "MINOR",
+      "requirement": "Assemblies should use identification plates and labels in accordance with 75M50393 where practical.",
+      "checklist_line": "Assembly lacks identification plate note per 75M50393",
+      "condition": "bool(m['drawing'].get('is_assembly') and not any('75M50393' in (n.get('text') or '') for n in m['notes']))",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Add a note referencing 75M50393 for identification plates and labels"
+    },
+    {
+      "id": "KSC-GP-435-032",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§7.",
+      "category": "Configuration",
+      "severity": "MAJOR",
+      "requirement": "Each end item shall be identified with a nameplate per Figure 8 with the specified information, and a note shall be associated to the configuration identifying engineering explaining when to apply,...",
+      "checklist_line": "End item lacks nameplate note per Figure 8",
+      "condition": "bool(m['drawing'].get('is_end_item') and (not any('NAMEPLATE' in (n.get('text') or '') for n in m['notes']) or not any('75M50393' in (n.get('text') or '') for n in m['notes'])))",
+      "feature_type": "sheet",
+      "suggestion": "See also b; Add a nameplate note referencing 75M50393 and the associated configuration identification note; see also §7.c"
+    },
+    {
+      "id": "KSC-GP-435-033",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§2.3.",
+      "category": "DigitalData",
+      "severity": "MAJOR",
+      "requirement": "The CAD model set used to generate drawing views and annotations shall be identified on the drawing by filename including extension and, as appropriate, the software application including version.",
+      "checklist_line": "CAD source filename or software not shown",
+      "condition": "bool(m['drawing'].get('uses_cad_model') and not it.get('model_set_filename_shown'))",
+      "feature_type": "sheet",
+      "suggestion": "See also a; Add the CAD source filename with extension and the software application version"
+    },
+    {
+      "id": "KSC-GP-435-034",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§6.5.",
+      "category": "Configuration",
+      "severity": "CRITICAL",
+      "requirement": "The part number shall be changed whenever safety, performance, or durability is affected to such an extent that superseded items must be discarded for reasons of safety, malfunctioning, or reliabil...",
+      "checklist_line": "Part number not changed despite safety/performance impact",
+      "condition": "bool(it.get('change_affects_safety_or_performance') and it.get('part_number_changed') == False)",
+      "feature_type": "sheet",
+      "suggestion": "See also a.1; Replace the part number since a change affecting safety, performance, or durability requires re-identification"
+    },
+    {
+      "id": "KSC-GP-435-035",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§6.5.",
+      "category": "Configuration",
+      "severity": "CRITICAL",
+      "requirement": "The part number shall be changed whenever parts are changed to such an extent that superseded and superseding items are not directly and completely interchangeable with respect to installation and ...",
+      "checklist_line": "Part number not changed despite non-interchangeability",
+      "condition": "it.get('is_interchangeable') == False and it.get('part_number_changed') == False",
+      "feature_type": "sheet",
+      "suggestion": "See also a.2; Replace the part number since non-interchangeable changes require re-identification"
+    },
+    {
+      "id": "KSC-GP-435-036",
+      "standard": "KSC",
+      "family": "GP-435",
+      "edition": "H-1",
+      "editions": [
+        "H-1"
+      ],
+      "clause": "§6.6.",
+      "category": "Configuration",
+      "severity": "MAJOR",
+      "requirement": "The part number shall not be changed when a new usage is found for an existing part.",
+      "checklist_line": "Part number changed when only new usage found",
+      "condition": "bool(it.get('change_is_new_usage_only') and it.get('part_number_changed') == True)",
+      "feature_type": "sheet",
+      "suggestion": "See also a.1; Mark the existing part number as retained since finding new usage for a part does not require re-identification"
+    }
+  ]
+}

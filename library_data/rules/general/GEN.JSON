@@ -1,0 +1,564 @@
+{
+  "rules": [
+    {
+      "rule_id": "GEN-001",
+      "name": "Missing Material Specification",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "meta_material",
+      "description": "Drawing does not specify material grade or type.",
+      "logic": { "type": "EXISTENCE", "condition": "value == 0.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "With no material grade on the drawing, the shop can't pick speeds, feeds, or tooling, and can't quote the job.",
+        "details": "Manufacturers cannot quote or program toolpaths without knowing raw material hardness, weight, and machinability.",
+        "reference": "Xometry DFM Guide"
+      },
+      "suggestion": "Add material grade to title block (e.g., EN8, SS304, Al 6061).",
+      "source": "Xometry DFM Guide",
+      "confidence": 0.95,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-002",
+      "name": "Missing Linear Units",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "Drawing does not specify the unit of measurement.",
+      "logic": { "type": "EXISTENCE", "condition": "units == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "No unit on the drawing means a 25 mm bore can be cut as 25 inch, a 25.4x error.",
+        "details": "Omitting units introduces a severe risk of 25.4x scaling errors during programming and inspection.",
+        "reference": "ASME Y14.5-2018 / ISO 129-1"
+      },
+      "suggestion": "State units explicitly in title block (e.g., 'DIMENSIONS ARE IN MILLIMETERS').",
+      "source": "ASME Y14.5",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-004",
+      "name": "Missing Revision Control Identifier",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "Drawing lacks revision number or date.",
+      "logic": { "type": "EXISTENCE", "condition": "revision == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "With no revision code, the shop can machine an old drawing and never know it was superseded.",
+        "details": "Without revision control, the shop floor may manufacture obsolete iterations.",
+        "reference": "ASME Y14.35M"
+      },
+      "suggestion": "Add revision code (e.g., 'Rev A') and populate revision history block.",
+      "source": "ASME Y14.35M",
+      "confidence": 0.90,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-005",
+      "name": "Missing General Tolerances Block",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "No general tolerance block specified.",
+      "logic": { "type": "EXISTENCE", "condition": "general_tolerance == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Untoleranced dimensions have no defined limit, so the shop picks one and it may not be the one you wanted.",
+        "details": "Without this block, the drawing is legally un‑inspectable.",
+        "reference": "ISO 2768-1 / ASME Y14.1"
+      },
+      "suggestion": "Add general tolerance block (e.g., ISO 2768‑m or X.X = ±0.1).",
+      "source": "ISO 2768-1",
+      "confidence": 0.90,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-006",
+      "name": "Missing Part Number or Unique Identifier",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "Drawing lacks a unique part number or identifier.",
+      "logic": { "type": "EXISTENCE", "condition": "part_number == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "No part number means the job can't be booked, tracked, or reordered in the shop's system.",
+        "details": "Without a unique identifier, parts cannot be tracked through manufacturing.",
+        "reference": "Protolabs DFM Drawing Essentials"
+      },
+      "suggestion": "Add part number or drawing identifier to title block.",
+      "source": "Protolabs DFM Guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-007",
+      "name": "Missing Sheet Count Indicator",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "Multi‑sheet drawing missing sheet count.",
+      "logic": { "type": "EXISTENCE", "condition": "sheet_count == null" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Missing sheets can lead to missed operations.",
+        "details": "Multi‑sheet packages must denote total sheet counts.",
+        "reference": "ASME Y14.1M"
+      },
+      "suggestion": "Format sheet metadata as 'Sheet 1 of 2'.",
+      "source": "ASME Y14.1M",
+      "confidence": 0.85,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-008",
+      "name": "Closed‑Loop Over‑Dimensioning",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Fully constrained geometric feature has redundant explicit dimensions.",
+      "logic": { "type": "EXISTENCE", "condition": "dimension_loop_closed == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Redundant dimensions create conflicting tolerance stack‑ups.",
+        "details": "Machinists are unsure which boundary to prioritize.",
+        "reference": "ASME Y14.5 / ISO 129-1"
+      },
+      "suggestion": "Convert one redundant dimension to a reference (use parentheses).",
+      "source": "ASME Y14.5",
+      "confidence": 0.70,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-009",
+      "name": "Under‑Dimensioned Feature",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Feature missing critical size, depth, or location parameters.",
+      "logic": { "type": "EXISTENCE", "condition": "feature_visible && dimension == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Machinists cannot machine an undefined feature.",
+        "details": "Visible geometry without dimensions requires guesswork.",
+        "reference": "Xometry DFM Rules"
+      },
+      "suggestion": "Apply location and size dimensions relative to established datums.",
+      "source": "Xometry DFM Guide",
+      "confidence": 0.80,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-010",
+      "name": "Conflicting Dimension Values Across Views",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Same geometric span has different values in different views.",
+      "logic": { "type": "EXISTENCE", "condition": "conflicting_value == true" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Two views giving different values for the same dimension means one is wrong, and the shop may cut to the wrong one.",
+        "details": "Halts CAM programming and can produce scrap parts.",
+        "reference": "Academic Paper: Automated Interpretation of Engineering Drawings"
+      },
+      "suggestion": "Verify the parametric link to the 3D model and unify callouts.",
+      "source": "Academic Research",
+      "confidence": 0.75,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-011",
+      "name": "Dimensioning to Hidden Lines",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Dimension anchored to hidden line.",
+      "logic": { "type": "EXISTENCE", "condition": "anchored_to_hidden == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "When a dimension is tied to hidden lines, the inspector has no visible feature to measure on the finished part.",
+        "details": "Dimensioning to dashed features increases misinterpretation risk.",
+        "reference": "Machinery's Handbook"
+      },
+      "suggestion": "Create a cross‑section or detail view to expose internal geometry.",
+      "source": "Machinery's Handbook",
+      "confidence": 0.65,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-012",
+      "name": "Missing Global Envelope Dimensions",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Overall L/W/H envelope dimensions absent.",
+      "logic": { "type": "EXISTENCE", "condition": "envelope_dimensions_present == false" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Procurement needs bounding box for raw stock pricing.",
+        "details": "Without envelope dimensions, material costs cannot be estimated.",
+        "reference": "Hubs DFM Checklist"
+      },
+      "suggestion": "Add overall reference dimensions marking outer boundaries.",
+      "source": "Hubs DFM Guide",
+      "confidence": 0.60,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-013",
+      "name": "Dangling Dimension Geometry",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Dimension not bound to valid geometric vertices.",
+      "logic": { "type": "EXISTENCE", "condition": "dangling_dimension == true" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A dangling extension line points at nothing, so the shop can't tell which feature the dimension was meant to locate.",
+        "details": "Results in meaningless, arbitrary values.",
+        "reference": "Protolabs DFM Guide"
+      },
+      "suggestion": "Re‑anchor dimension lines to intended geometry.",
+      "source": "Protolabs DFM Guide",
+      "confidence": 0.70,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-014",
+      "name": "Ambiguous Radius vs. Diameter Callouts",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Circle designated with 'R' instead of 'Ø' (or vice versa).",
+      "logic": { "type": "EXISTENCE", "condition": "radius_diameter_mismatch == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Mixing R and dia. callouts makes the shop guess whether a feature is a radius or a diameter.",
+        "details": "Confuses tooling selection (end mills vs. drills).",
+        "reference": "ASME Y14.5"
+      },
+      "suggestion": "Use 'Ø' for full circles, 'R' for partial arcs/fillets.",
+      "source": "ASME Y14.5",
+      "confidence": 0.75,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-015",
+      "name": "Duplicate Values Without Quantity Multiplier",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Identical dimensions on arrayed features without a count prefix.",
+      "logic": { "type": "EXISTENCE", "condition": "duplicate_no_multiplier == true" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Repeating the same dimension instead of writing a count clutters the sheet and invites a miscount.",
+        "details": "Should use '4x' or similar quantity prefix.",
+        "reference": "ISO 129-1"
+      },
+      "suggestion": "Consolidate repeated dimensions with '4x Ø10.0' prefix.",
+      "source": "ISO 129-1",
+      "confidence": 0.55,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-016",
+      "name": "Missing Datum Feature Symbol for GD&T",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "gdt_callout",
+      "description": "GD&T callout requires datum but has none.",
+      "logic": { "type": "EXISTENCE", "condition": "datum is None or datum == ''" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Position and profile tolerances cannot be validated without an anchor.",
+        "details": "Inspection cannot proceed without a datum reference.",
+        "reference": "ASME Y14.5 / ISO 1101"
+      },
+      "suggestion": "Establish primary, secondary, or tertiary datum symbols.",
+      "source": "ASME Y14.5",
+      "confidence": 0.90,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-018",
+      "name": "Geometric Tolerance Without Specified Value",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "gdt_callout",
+      "description": "Feature control frame has blank tolerance zone.",
+      "logic": { "type": "EXISTENCE", "condition": "gdt_value == null" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A geometric tolerance with no value can't be checked, so the shop can't tell whether the feature passes.",
+        "details": "Quality control has no pass/fail criteria.",
+        "reference": "ISO 1101"
+      },
+      "suggestion": "Populate the control frame with a numerical limit.",
+      "source": "ISO 1101",
+      "confidence": 0.90,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-019",
+      "name": "Missing General Angular Tolerance",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "No default angular tolerance defined for implied 90° relationships.",
+      "logic": { "type": "EXISTENCE", "condition": "angular_tolerance == null" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Perpendicular or parallel features need fallback limits.",
+        "details": "Angular accuracy defaults must be defined.",
+        "reference": "ASME Y14.5"
+      },
+      "suggestion": "Add angular rule: 'ANGULAR ACCURACY = ±0.5°'.",
+      "source": "ASME Y14.5",
+      "confidence": 0.80,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-022",
+      "name": "Datum Applied to Non‑Physical Feature",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "gdt_callout",
+      "description": "Datum symbol attached to imaginary centerline, not physical feature.",
+      "logic": { "type": "EXISTENCE", "condition": "datum_on_centerline == true" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Inspection probes cannot locate an imaginary line.",
+        "details": "Datum must anchor to a real surface or feature of size.",
+        "reference": "ASME Y14.5"
+      },
+      "suggestion": "Align datum triangle with a real feature surface.",
+      "source": "ASME Y14.5",
+      "confidence": 0.85,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-024",
+      "name": "Missing Burr/Sharp Edge Removal Instruction",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "No edge breaking/deburring specification.",
+      "logic": { "type": "EXISTENCE", "condition": "deburr_note_present == false" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Raw machined edges can pose handling hazards.",
+        "details": "Sharp edges may interfere with assembly or injure operators.",
+        "reference": "Machinery's Handbook / Xometry Guidelines"
+      },
+      "suggestion": "Add standard note: 'REMOVE ALL BURRS AND SHARP EDGES, MAX BREAK 0.3MM.'",
+      "source": "Xometry DFM Guide",
+      "confidence": 0.65,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-025",
+      "name": "Incomplete Thread Specification",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "thread",
+      "description": "Thread callout missing pitch, fit class, or depth.",
+      "logic": { "type": "EXISTENCE", "condition": "thread_complete == false" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "'M6' doesn't define pitch details.",
+        "details": "Coarse vs. fine pitch ambiguity leads to wrong tapping.",
+        "reference": "ASME Y14.6 / Machinery's Handbook"
+      },
+      "suggestion": "Use complete thread config: 'M6 x 1.0 - 6H, 12MM DEPTH'.",
+      "source": "Machinery's Handbook",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-026",
+      "name": "Conflicting Material Designation Standards",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "meta_material",
+      "description": "Material references conflicting standards without equivalence note.",
+      "logic": { "type": "EXISTENCE", "condition": "material_standards_conflict == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Confuses purchasing regarding acceptable substitutes.",
+        "details": "Mixing ASTM and EN without equivalence notes causes supply delays.",
+        "reference": "Industry Standard Procurement Guidelines"
+      },
+      "suggestion": "Denote acceptable equivalents (e.g., '304SS / EN 1.4301').",
+      "source": "Industry Standard",
+      "confidence": 0.70,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-027",
+      "name": "Drawing Text Overlapping Geometry",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Dimension text overlaps object linework.",
+      "logic": { "type": "EXISTENCE", "condition": "text_geometry_overlap == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "When text sits on top of the geometry, the shop misreads or misses the dimension underneath.",
+        "details": "Digits may be misread (e.g., 8 mistaken for 3).",
+        "reference": "Academic Research: OCR and Engineering Drawing Interpretation"
+      },
+      "suggestion": "Move annotations clear of geometry using leaders.",
+      "source": "Academic Research",
+      "confidence": 0.60,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-028",
+      "name": "Out‑of‑Scale View Without Local Scale Notation",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "View scaled differently than sheet without local scale text.",
+      "logic": { "type": "EXISTENCE", "condition": "view_scale_mismatch == true && local_scale_text_missing == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "An off-scale view with no note looks right but measures wrong, a direct route to scrap.",
+        "details": "Modified views must explicitly state their scale.",
+        "reference": "ASME Y14.1"
+      },
+      "suggestion": "Add label: 'DETAIL B, SCALE 4:1'.",
+      "source": "ASME Y14.1",
+      "confidence": 0.65,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-029",
+      "name": "Missing Surface Finish Specification for Corrosive Materials",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "surface_finish",
+      "description": "Corrosive metal lacks roughness specification.",
+      "logic": { "type": "EXISTENCE", "condition": "surface_finish == null && material_corrosive == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Rough surfaces can catch contaminants or oxidize rapidly.",
+        "details": "Maximum Ra must be defined for corrosive materials.",
+        "reference": "ISO 1302 / Protolabs Surface Finish Options"
+      },
+      "suggestion": "Add: 'ALL SURFACES 3.2 µm Ra MAX'.",
+      "source": "ISO 1302",
+      "confidence": 0.70,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-030",
+      "name": "Missing Inspection Marker References",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "FAI requested but no critical dimensions marked.",
+      "logic": { "type": "EXISTENCE", "condition": "fai_requested == true && critical_dim_markers == 0" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Quality lab cannot identify functionally critical features.",
+        "details": "Critical features should be enclosed in inspection frames.",
+        "reference": "Industry Quality Inspection Best Practices"
+      },
+      "suggestion": "Enclose high‑priority inspection values in stadium frames.",
+      "source": "Industry Best Practice",
+      "confidence": 0.55,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-031",
+      "name": "Reference Dimensions Missing Parentheses",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Reference dimension missing proper parentheses syntax.",
+      "logic": { "type": "EXISTENCE", "condition": "reference_dim_missing_parentheses == true" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Without brackets, manufacturers may treat as binding.",
+        "details": "Reference values should be clearly distinguished.",
+        "reference": "ASME Y14.5"
+      },
+      "suggestion": "Enclose reference value in parentheses: (50.0).",
+      "source": "ASME Y14.5",
+      "confidence": 0.60,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-032",
+      "name": "Basic Dimensions Missing Frames",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "GD&T-governed dimension lacks basic dimension bounding box.",
+      "logic": { "type": "EXISTENCE", "condition": "basic_dim_missing_frame == true" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Basic dimensions have zero coordinate tolerance.",
+        "details": "Missing box incorrectly falls back on title block tolerances.",
+        "reference": "ISO 1101 / ASME Y14.5"
+      },
+      "suggestion": "Format basic dimensions inside standard rectangular frames.",
+      "source": "ASME Y14.5",
+      "confidence": 0.85,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "GEN-033",
+      "name": "Missing CAD Model Alignment Reference Note",
+      "category": "GENERAL",
+      "process": ["ALL"],
+      "feature_type": "document",
+      "description": "MBD dataset missing coordinate reference note.",
+      "logic": { "type": "EXISTENCE", "condition": "mbd_coordinate_note_missing == true" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "CAM software requires matching coordinates.",
+        "details": "Mismatched origins can result in inverted toolpaths.",
+        "reference": "ASME Y14.41"
+      },
+      "suggestion": "Add note: 'DIGITAL CAD MODEL STAYS THE MASTER FILE FOR SOURCE COORDINATE ORIGINS.'",
+      "source": "ASME Y14.41",
+      "confidence": 0.65,
+      "enabled": false,
+      "feedback_weight": 1.0
+    }
+  ]
+}

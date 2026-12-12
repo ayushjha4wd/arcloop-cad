@@ -1,0 +1,891 @@
+{
+  "standard": "ISO",
+  "family": "129-1",
+  "edition": "2018",
+  "rules": [
+    {
+      "id": "ISO-129-1-001",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Each dimension shall be presented only once on the drawing; auxiliary dimensions may repeat a value for information only.",
+      "checklist_line": "Duplicate non-auxiliary dimensions of the same feature",
+      "condition": "bool(not it['is_auxiliary'] and any(g['feature_ref'] == it['feature_ref'] and g['id'] != it['id'] and not g['is_auxiliary'] for g in m['dimensions']))",
+      "feature_type": "dimension",
+      "suggestion": "Remove the duplicate dimension; if the value must be repeated for clarity, mark it as an auxiliary dimension in parentheses"
+    },
+    {
+      "id": "ISO-129-1-002",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensional values in decimal notation shall use a comma as the decimal marker.",
+      "checklist_line": "Decimal marker must be a comma, not a point",
+      "condition": "bool(it['decimal_marker'] == 'point')",
+      "feature_type": "dimension",
+      "suggestion": "Replace the decimal point with a comma; ISO uses a comma as the decimal marker"
+    },
+    {
+      "id": "ISO-129-1-003",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensions shall be indicated for the finished state of the dimensioned feature unless otherwise specified.",
+      "checklist_line": "Add finished-state note on plated or coated drawing",
+      "condition": "bool(m['drawing'].get('plating_present') and m['drawing'].get('finished_state_note') != True)",
+      "feature_type": "sheet",
+      "suggestion": "Add a note stating whether dimensions apply before or after plating/coating"
+    },
+    {
+      "id": "ISO-129-1-004",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.3",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "An out-of-scale dimension value shall be marked by underlining the dimensional value with a narrow line.",
+      "checklist_line": "Underline each out-of-scale dimension value consistently",
+      "condition": "bool(it['is_out_of_scale'] and not it.get('is_underlined'))",
+      "feature_type": "dimension",
+      "suggestion": "Mark the out-of-scale dimension value with an underline of narrow line"
+    },
+    {
+      "id": "ISO-129-1-005",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.3",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Out-of-scale dimensions shall not be used in 3D models.",
+      "checklist_line": "Out-of-scale dimension used in 3D model",
+      "condition": "bool(it['is_out_of_scale'] and m['drawing'].get('is_3d_model'))",
+      "feature_type": "dimension",
+      "suggestion": "Remove the out-of-scale dimension; 3D models must use accurate geometry"
+    },
+    {
+      "id": "ISO-129-1-006",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.4",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "An auxiliary dimension shall be placed in parentheses.",
+      "checklist_line": "Auxiliary dimension must be in parentheses",
+      "condition": "bool(it['is_auxiliary'] and not it.get('is_in_parentheses'))",
+      "feature_type": "dimension",
+      "suggestion": "Add parentheses around the auxiliary dimension value"
+    },
+    {
+      "id": "ISO-129-1-007",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.5",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "A theoretically exact dimension (TED) shall be enclosed in a rectangular frame.",
+      "checklist_line": "TED must be enclosed in a rectangle",
+      "condition": "bool(it['is_ted'] and not it.get('is_in_rectangular_frame'))",
+      "feature_type": "dimension",
+      "suggestion": "Add a rectangular frame around the theoretically exact dimension"
+    },
+    {
+      "id": "ISO-129-1-008",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.5",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "A theoretically exact dimension shall never be toleranced, individually or by general tolerancing.",
+      "checklist_line": "TED must not carry a tolerance",
+      "condition": "bool(it['is_ted'] and (it['upper_deviation'] is not None or it['lower_deviation'] is not None or it['tolerance_style'] != 'none'))",
+      "feature_type": "dimension",
+      "suggestion": "Remove the tolerance from the theoretically exact dimension; TEDs are untoleranced by definition; see also §7.13"
+    },
+    {
+      "id": "ISO-129-1-009",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.7",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Deviations shall always be presented with a + or - sign, except when the value is zero, in which case no sign shall be presented.",
+      "checklist_line": "Zero deviation shown with a sign, or non-zero deviation missing sign",
+      "condition": "bool(it['tolerance_style'] == 'unilateral' and ((it['upper_deviation'] == 0 and it['upper_deviation_sign_shown']) or (it['lower_deviation'] == 0 and it['lower_deviation_sign_shown']) or (it['upper_deviation'] is not None and it['upper_deviation'] != 0 and not it['upper_deviation_sign_shown']) or (it['lower_deviation'] is not None and it['lower_deviation'] != 0 and not it['lower_deviation_sign_shown'])))",
+      "feature_type": "dimension",
+      "suggestion": "Add a plus or minus sign to every non-zero deviation and omit the sign when the value is zero"
+    },
+    {
+      "id": "ISO-129-1-010",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.7",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When upper and lower tolerance limits are presented on two separate lines, the decimal markers of the upper and lower limits shall be vertically aligned.",
+      "checklist_line": "Two-line tolerance limits not aligned at the decimal marker",
+      "condition": "bool(it['tolerance_style'] in ['limits','bilateral'] and it.get('two_line_tolerance') and not it.get('decimal_markers_aligned'))",
+      "feature_type": "dimension",
+      "suggestion": "Move the upper and lower limits so their decimal markers align vertically"
+    },
+    {
+      "id": "ISO-129-1-011",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.1.7",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "For tolerances attached to a dimension displayed per ISO 286-1, the deviation values need not be expressed unless needed.",
+      "checklist_line": "ISO 286-1 tolerance should not duplicate deviation values",
+      "condition": "bool(it.get('uses_iso_286_code') and (it['upper_deviation'] is not None or it['lower_deviation'] is not None))",
+      "feature_type": "dimension",
+      "suggestion": "Remove the deviation values; ISO 286-1 codes carry the tolerance implicitly"
+    },
+    {
+      "id": "ISO-129-1-012",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.3",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "For angular dimensions, the unit shall always be specified with the individual dimensions.",
+      "checklist_line": "Add unit to every angular dimension value",
+      "condition": "bool(it['is_angle'] and not it['has_unit_specified'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the angular unit (degrees or degrees/minutes/seconds) to the dimension"
+    },
+    {
+      "id": "ISO-129-1-013",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§4.3",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Any dimension expressed in a unit other than the predominant unit shall indicate that unit of measure.",
+      "checklist_line": "Non-predominant unit not marked on dimension",
+      "condition": "it.get('unit') is not None and m['drawing'].get('predominant_linear_unit') is not None and it['unit'] != m['drawing']['predominant_linear_unit'] and not it['has_unit_specified']",
+      "feature_type": "dimension",
+      "suggestion": "Add the unit of measure to the dimension; only the predominant unit may be omitted"
+    },
+    {
+      "id": "ISO-129-1-014",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Centre lines and the outlines of a feature shall not be used as dimension lines.",
+      "checklist_line": "Centre line or outline used as a dimension line",
+      "condition": "bool(it.get('uses_center_line_as_dimension_line') or it.get('uses_outline_as_dimension_line'))",
+      "feature_type": "dimension",
+      "suggestion": "Add a separate dimension line since centre lines and outlines shall never serve as dimension lines"
+    },
+    {
+      "id": "ISO-129-1-015",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.3",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Where a dimension line intersects any other line, the dimension line shall be shown unbroken.",
+      "checklist_line": "Dimension line broken at an intersection",
+      "condition": "bool(it.get('intersects_other_line') and it.get('is_broken_at_intersection'))",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the dimension line unbroken at the intersection"
+    },
+    {
+      "id": "ISO-129-1-016",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.4.1",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Open 30-degree and open 90-degree terminators shall not be used for mechanical engineering drawings.",
+      "checklist_line": "Open arrowhead terminator is prohibited for mechanical drawings",
+      "condition": "m['drawing'].get('domain') == 'mechanical' and m['drawing'].get('terminator_type') in ['open_30','open_90']",
+      "feature_type": "sheet",
+      "suggestion": "Replace with a closed or oblique stroke terminator; open arrowheads are not permitted for mechanical engineering"
+    },
+    {
+      "id": "ISO-129-1-017",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Extension lines shall not be drawn parallel to the direction of hatching.",
+      "checklist_line": "Redraw extension line not parallel to hatching",
+      "condition": "bool(it.get('extension_line_parallel_to_hatching'))",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the extension line so it is not parallel to the hatching direction"
+    },
+    {
+      "id": "ISO-129-1-018",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Extension lines shall extend approximately eight times the line width beyond their associated dimension line.",
+      "checklist_line": "Extension line overshoot is not approximately 8× line width",
+      "condition": "it.get('extension_overshoot_line_widths') is not None and (it['extension_overshoot_line_widths'] < 6 or it['extension_overshoot_line_widths'] > 10)",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the extension line with overshoot of approximately eight times the line width"
+    },
+    {
+      "id": "ISO-129-1-019",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Extension lines for circular features shall be drawn as a continuation of the feature shape.",
+      "checklist_line": "Circular-feature extension line not drawn as feature continuation",
+      "condition": "it.get('feature_kind') == 'circular' and it.get('extension_line_kind') != 'feature_continuation'",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the extension line as a continuation of the circular feature shape"
+    },
+    {
+      "id": "ISO-129-1-020",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.7.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensional values shall be placed so that they are not crossed by any line.",
+      "checklist_line": "Dimension value crossed by a line",
+      "condition": "bool(it.get('value_crossed_by_line'))",
+      "feature_type": "dimension",
+      "suggestion": "Move the dimension value or use interrupted extension lines so no line crosses the value"
+    },
+    {
+      "id": "ISO-129-1-021",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.7.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensional values shall be placed parallel to their dimension line.",
+      "checklist_line": "Dimension value not parallel to its dimension line",
+      "condition": "not it.get('value_parallel_to_dimension_line')",
+      "feature_type": "dimension",
+      "suggestion": "Move the dimension value to lie parallel to its dimension line"
+    },
+    {
+      "id": "ISO-129-1-022",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.8.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The letters I, O, Q, q, X, Z shall not be used as dimension letters to avoid conflicts.",
+      "checklist_line": "Reserved letter I, O, Q, q, X, or Z used as a dimension letter",
+      "condition": "bool(it.get('is_letter_dimension') and it.get('letter') in ['I','O','Q','q','X','Z'])",
+      "feature_type": "dimension",
+      "suggestion": "Replace the reserved letter since I, O, Q, q, X and Z conflict with standard symbols"
+    },
+    {
+      "id": "ISO-129-1-023",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§5.8.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Only one method of assigning symbols to dimensional values (either to the value or to the letter) shall be used on a given drawing.",
+      "checklist_line": "Symbols assigned inconsistently — some to values, some to letters",
+      "condition": "any(a.get('symbol_attached_to') is not None and b.get('symbol_attached_to') is not None and a['symbol_attached_to'] != b['symbol_attached_to'] for a in m['dimensions'] for b in m['dimensions'])",
+      "feature_type": "sheet",
+      "suggestion": "Convert all symbols to one convention by attaching them either to the value or to the letter consistently"
+    },
+    {
+      "id": "ISO-129-1-024",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "A space shall separate the dimensional value from the tolerance presentation.",
+      "checklist_line": "No space between dimension value and tolerance",
+      "condition": "it.get('tolerance_style') not in [None, 'none'] and not it.get('space_before_tolerance')",
+      "feature_type": "dimension",
+      "suggestion": "Add a space between the dimensional value and the tolerance"
+    },
+    {
+      "id": "ISO-129-1-025",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When one of the two limit deviations is zero, it shall be expressed explicitly as digit 0 without a sign.",
+      "checklist_line": "Zero limit deviation omitted or shown with a sign",
+      "condition": "bool(it['tolerance_style'] in ['unilateral','bilateral'] and ((it['upper_deviation'] == 0 and not it.get('zero_shown_explicitly')) or (it['lower_deviation'] == 0 and not it.get('zero_shown_explicitly'))))",
+      "feature_type": "dimension",
+      "suggestion": "Mark the zero limit deviation as 0 with no sign instead of omitting it"
+    },
+    {
+      "id": "ISO-129-1-026",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When the tolerance is symmetrical with respect to the dimensional value, the limit deviation shall be indicated only once preceded by the plus-minus sign.",
+      "checklist_line": "Symmetric tolerance should use ± sign once, not two values",
+      "condition": "bool(it['is_symmetric_tolerance'] and not it.get('uses_plus_minus_sign'))",
+      "feature_type": "dimension",
+      "suggestion": "Replace the two-value symmetric tolerance with a single value preceded by the plus-minus sign"
+    },
+    {
+      "id": "ISO-129-1-027",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "For angular dimensions, if the value or limit deviation is expressed in minutes or seconds, it shall be preceded by 0° or 0°0'.",
+      "checklist_line": "Angular tolerance in minutes/seconds missing the 0° or 0°0' prefix",
+      "condition": "bool(it['is_angle'] and it.get('uses_minutes_or_seconds') and not it.get('has_degree_prefix'))",
+      "feature_type": "dimension",
+      "suggestion": "Add the 0° or 0°0' prefix to the angular value or deviation"
+    },
+    {
+      "id": "ISO-129-1-028",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§6.3",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "To limit a dimension in one direction, only the word min. or max. shall be added after the dimensional value.",
+      "checklist_line": "One-directional limit uses wrong notation; only min. or max. allowed",
+      "condition": "bool(it['limit_marker'] is not None and it['limit_marker'] not in ['min','max'])",
+      "feature_type": "dimension",
+      "suggestion": "Add a lowercase min or max marker with trailing period after the dimensional value"
+    },
+    {
+      "id": "ISO-129-1-029",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.2",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "The diameter symbol shall precede the dimensional value for a circular feature.",
+      "checklist_line": "Diameter value missing the ⌀ symbol",
+      "condition": "bool(it['feature_kind'] == 'circular' and it.get('dimension_kind') == 'diameter' and it['property_indicator'] != 'diameter')",
+      "feature_type": "dimension",
+      "suggestion": "Add the ⌀ symbol immediately before the dimensional value, with no space"
+    },
+    {
+      "id": "ISO-129-1-030",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A diameter dimension shall be used when the arc to be dimensioned is greater than 180 degrees.",
+      "checklist_line": "Arc greater than 180° should use diameter dimension",
+      "condition": "it.get('arc_degrees') is not None and it['arc_degrees'] > 180 and it.get('dimension_kind') == 'radius'",
+      "feature_type": "dimension",
+      "suggestion": "Convert the radius dimension to a diameter dimension; arcs larger than 180° should be diameters"
+    },
+    {
+      "id": "ISO-129-1-031",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "When a diameter is illustrated by one arrowhead, the dimension line shall exceed the centre.",
+      "checklist_line": "Single-arrowhead diameter dimension line does not exceed the centre",
+      "condition": "it.get('dimension_kind') == 'diameter' and it.get('uses_single_arrowhead') and not it.get('exceeds_centre')",
+      "feature_type": "dimension",
+      "suggestion": "Extend the diameter dimension line past the centre of the feature"
+    },
+    {
+      "id": "ISO-129-1-032",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.3.1",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "The radius symbol R shall precede the dimensional value for a radius dimension.",
+      "checklist_line": "Radius value missing the R prefix",
+      "condition": "it.get('dimension_kind') == 'radius' and it['property_indicator'] != 'radius'",
+      "feature_type": "dimension",
+      "suggestion": "Add the letter R immediately before the dimensional value, with no space"
+    },
+    {
+      "id": "ISO-129-1-033",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.3.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A radius dimension shall use only one terminator, placed at the intersection of the dimension line and the arc.",
+      "checklist_line": "Use single terminator on each radius dimension",
+      "condition": "it.get('dimension_kind') == 'radius' and it.get('terminator_count') != 1",
+      "feature_type": "dimension",
+      "suggestion": "Remove extra terminators so the radius dimension keeps a single terminator at the arc intersection"
+    },
+    {
+      "id": "ISO-129-1-034",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.3.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A radius dimension shall be used when the arc to be dimensioned is less than 180 degrees.",
+      "checklist_line": "Arc less than 180° should use radius dimension",
+      "condition": "it.get('arc_degrees') is not None and it['arc_degrees'] < 180 and it.get('dimension_kind') == 'diameter'",
+      "feature_type": "dimension",
+      "suggestion": "Convert the diameter dimension to a radius dimension"
+    },
+    {
+      "id": "ISO-129-1-035",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.3.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "When the centre of a radius is not defined by geometry of adjacent features, the dimensions required to define its location shall be indicated.",
+      "checklist_line": "Radius centre location undefined and not dimensioned",
+      "condition": "it.get('dimension_kind') == 'radius' and not it.get('centre_located_by_adjacent_geometry') and not it.get('centre_dimensions_present')",
+      "feature_type": "dimension",
+      "suggestion": "Add dimensions locating the radius centre"
+    },
+    {
+      "id": "ISO-129-1-036",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.4",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A spherical diameter shall be indicated by the symbol S∅ preceding the dimensional value.",
+      "checklist_line": "Spherical diameter missing the S∅ prefix",
+      "condition": "it.get('feature_kind') == 'spherical' and it.get('dimension_kind') == 'diameter' and it['property_indicator'] != 'spherical_diameter'",
+      "feature_type": "dimension",
+      "suggestion": "Add the S∅ prefix to the spherical diameter value"
+    },
+    {
+      "id": "ISO-129-1-037",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.4",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A spherical radius shall be indicated by the symbol SR preceding the dimensional value.",
+      "checklist_line": "Spherical radius missing the SR prefix",
+      "condition": "it.get('feature_kind') == 'spherical' and it.get('dimension_kind') == 'radius' and it['property_indicator'] != 'spherical_radius'",
+      "feature_type": "dimension",
+      "suggestion": "Add the SR prefix to the spherical radius value"
+    },
+    {
+      "id": "ISO-129-1-038",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.7",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The square symbol shall precede the dimensional value of a square feature.",
+      "checklist_line": "Square feature missing the □ symbol",
+      "condition": "it.get('feature_kind') == 'square' and it['property_indicator'] != 'square'",
+      "feature_type": "dimension",
+      "suggestion": "Add the □ symbol immediately before the dimensional value"
+    },
+    {
+      "id": "ISO-129-1-039",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.8.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The number of spacings shall directly precede the multiplication symbol × without a space; the dimensional value shall be preceded by a space after the × symbol.",
+      "checklist_line": "Repeated-spacing notation has incorrect spacing around ×",
+      "condition": "it.get('spacing_count') is not None and not it.get('spacing_format_correct')",
+      "feature_type": "dimension",
+      "suggestion": "Add the count directly before the multiplication sign with no space, then a space, then the value as in 5x 10"
+    },
+    {
+      "id": "ISO-129-1-040",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.9",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The dimensions of symmetrically arranged features shall be indicated once only, with the total number of repeated dimensions using the n× format.",
+      "checklist_line": "Symmetrical features dimensioned more than once",
+      "condition": "it.get('feature_kind') == 'symmetrical' and it.get('dimensioned_more_than_once')",
+      "feature_type": "dimension",
+      "suggestion": "Remove extra dimensions so the symmetrical feature is dimensioned only once with the total number in n-x format"
+    },
+    {
+      "id": "ISO-129-1-041",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.9",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The line of symmetry of features shall not be dimensioned.",
+      "checklist_line": "Line of symmetry carries a dimension",
+      "condition": "bool(it.get('dimensions_a_symmetry_axis'))",
+      "feature_type": "dimension",
+      "suggestion": "Remove the dimension; the line of symmetry itself is never dimensioned"
+    },
+    {
+      "id": "ISO-129-1-042",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.15",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Where the initial outline of a formed workpiece is shown, it shall be drawn with long dashed double-dotted narrow lines and dimensioned as auxiliary dimensions.",
+      "checklist_line": "Developed-length initial outline uses wrong line type or lacks auxiliary parentheses",
+      "condition": "bool(it.get('shows_initial_outline') and (it.get('line_type') != 'long_dashed_double_dotted' or not it['is_auxiliary']))",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the initial outline with long dashed double-dotted narrow lines and place the value in parentheses as an auxiliary dimension"
+    },
+    {
+      "id": "ISO-129-1-043",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.16.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The thickness of a thin part shall be indicated by t= followed by the thickness dimension attached to one surface with a leader terminated with a point.",
+      "checklist_line": "Thickness indication missing t= prefix or point terminator",
+      "condition": "it.get('dimension_kind') == 'thickness' and (not it.get('has_t_equals_prefix') or it.get('terminator_type') != 'point')",
+      "feature_type": "dimension",
+      "suggestion": "Add the t-equals prefix and terminate the leader with a point"
+    },
+    {
+      "id": "ISO-129-1-044",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.17.1",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "A restricted area of a surface shall be presented as a long dashed dotted wide line.",
+      "checklist_line": "Restricted area not marked with the correct line type",
+      "condition": "bool(it.get('marks_restricted_area') and it.get('line_type') != 'long_dashed_dotted_wide')",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the restricted area marking with a long dashed dotted wide line"
+    },
+    {
+      "id": "ISO-129-1-045",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§7.17.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "When a requirement applies to the entire circumference of a surface of revolution, only the length of the area needs to be indicated and shown once.",
+      "checklist_line": "Full-circumference area dimensioned more than once",
+      "condition": "it.get('restricted_area_kind') == 'full_circumference' and it.get('dimensioned_more_than_once')",
+      "feature_type": "dimension",
+      "suggestion": "Remove extra dimensions so the full-circumference area length appears only once"
+    },
+    {
+      "id": "ISO-129-1-046",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.5.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "For coordinate dimensioning, the origin shall be indicated, and negative direction values shall carry negative signs.",
+      "checklist_line": "Coordinate dimensioning missing origin marker or negative signs",
+      "condition": "bool(m['drawing'].get('uses_coordinate_dimensioning') and (not m['drawing'].get('coordinate_origin_marked') or any(d.get('is_negative_direction') and not d.get('has_negative_sign') for d in m['dimensions'])))",
+      "feature_type": "sheet",
+      "suggestion": "Mark the coordinate origin and add a negative sign to every value in a negative direction"
+    },
+    {
+      "id": "ISO-129-1-047",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.5.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Polar coordinates shall always be indicated counter-clockwise relative to the polar axis.",
+      "checklist_line": "Draw polar coordinates counter-clockwise from polar axis",
+      "condition": "bool(m['drawing'].get('uses_polar_dimensioning') and any(d.get('polar_direction') == 'clockwise' for d in m['dimensions']))",
+      "feature_type": "sheet",
+      "suggestion": "Redraw the polar coordinate counter-clockwise from the polar axis"
+    },
+    {
+      "id": "ISO-129-1-048",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§8.5.2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A polar coordinate origin shall be marked with 90-degree crossed narrow lines at least 20 times the line width.",
+      "checklist_line": "Polar origin marking does not use 90° crosses or 20× line width",
+      "condition": "bool(m['drawing'].get('uses_polar_dimensioning') and (not m['drawing'].get('origin_uses_crossed_lines') or m['drawing']['origin_cross_line_widths'] < 20))",
+      "feature_type": "sheet",
+      "suggestion": "Mark the polar origin with 90° crossed narrow lines at least 20× the line width"
+    },
+    {
+      "id": "ISO-129-1-049",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.1",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Each flag note indicator shall be attached to each entity of application by a leader line or positioned adjacent to the relevant indication.",
+      "checklist_line": "Flag note indicator not attached by leader or placed adjacent",
+      "condition": "any(not (f['attached_by_leader'] or f.get('placed_adjacent')) for f in m['flag_notes'])",
+      "feature_type": "sheet",
+      "suggestion": "Add a leader line attaching the flag note indicator or place it adjacent to the feature it applies to"
+    },
+    {
+      "id": "ISO-129-1-050",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.1",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Each flag note indicator shall be placed around the note number in the note area, preferably near the title block.",
+      "checklist_line": "Flag note indicator missing from the note area",
+      "condition": "any(not f['in_note_area'] for f in m['flag_notes'])",
+      "feature_type": "sheet",
+      "suggestion": "Move the flag note number into the note area close to the title block"
+    },
+    {
+      "id": "ISO-129-1-051",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.2",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Textual instructions attached to leader lines shall be placed above the reference line, centrally behind the leader or reference line, or around, within or behind graphical symbols.",
+      "checklist_line": "Textual instruction placed incorrectly relative to reference line",
+      "condition": "bool(it.get('has_textual_instruction') and it.get('instruction_placement') not in ['above_reference_line','behind_leader','behind_reference_line','around_symbol','within_symbol','behind_symbol'])",
+      "feature_type": "note",
+      "suggestion": "Move the textual instruction to one of the ISO 129-1 permitted locations"
+    },
+    {
+      "id": "ISO-129-1-052",
+      "standard": "ISO",
+      "family": "129-1",
+      "edition": "2018",
+      "editions": [
+        "2018"
+      ],
+      "clause": "§9.2",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Textual instructions shall be written at a distance of 2× the line width above or below the reference line, and shall not be drawn within the reference line or touch it.",
+      "checklist_line": "Textual instruction touches or is drawn within the reference line",
+      "condition": "bool(it.get('has_textual_instruction') and (it.get('touches_reference_line') or it['instruction_line_widths_from_ref'] < 2))",
+      "feature_type": "note",
+      "suggestion": "Move the textual instruction so it sits at least 2× the line width above or below the reference line and does not touch it"
+    }
+  ]
+}

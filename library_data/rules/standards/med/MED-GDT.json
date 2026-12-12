@@ -1,0 +1,245 @@
+{
+  "standard": "MED",
+  "family": "GDT",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-GDT-001",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "Geometrical tolerances shall be indicated in a rectangular frame divided into compartments: symbol, tolerance value (preceded by ⌀ or S⌀ if applicable), and datum reference letters.",
+      "checklist_line": "Tolerance frame missing required compartment or mis-ordered",
+      "condition": "it.get('characteristic') is None or it.get('tolerance_value') is None",
+      "feature_type": "gdt_frame",
+      "suggestion": "Complete the frame with the characteristic symbol, tolerance value, and datums (as required)"
+    },
+    {
+      "id": "MED-GDT-002",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The maximum material condition shall be denoted by the symbol Ⓜ; the least material condition by Ⓛ.",
+      "checklist_line": "MMC or LMC symbol missing where material condition is specified",
+      "condition": "bool((it.get('has_modifier_at_tolerance') and not it.get('has_mmc_symbol') and not it.get('has_lmc_symbol')) or (it.get('has_modifier_at_datum') and not it.get('has_mmc_symbol') and not it.get('has_lmc_symbol')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the Ⓜ or Ⓛ symbol after the tolerance value or datum letter as applicable"
+    },
+    {
+      "id": "MED-GDT-003",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Theoretically exact dimensions shall be enclosed in a rectangular box; they shall never be individually toleranced and shall always be accompanied by a positional or zone tolerance.",
+      "checklist_line": "TED not boxed or is individually toleranced",
+      "condition": "bool(it.get('is_ted') and (not it.get('is_in_rectangular_frame') or it.get('has_individual_tolerance')))",
+      "feature_type": "dimension",
+      "suggestion": "Add enclose the TED in a rectangle and remove any individual tolerance"
+    },
+    {
+      "id": "MED-GDT-004",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The width of the tolerance zone is in the direction of the leader line arrow joining the symbol frame to the toleranced feature, unless preceded by the symbol ⌀.",
+      "checklist_line": "Tolerance zone direction ambiguous or missing ⌀ where cylindrical",
+      "condition": "it.get('tolerance_zone_shape') == 'cylinder' and not it.get('has_diameter_prefix')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the ⌀ prefix if the tolerance zone is cylindrical"
+    },
+    {
+      "id": "MED-GDT-005",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When two tolerances are given for a feature, they shall be considered to be perpendicular to each other, unless otherwise stated.",
+      "checklist_line": "Two tolerances given without clarifying perpendicular relationship",
+      "condition": "bool(it.get('has_two_tolerances') and not it.get('perpendicularity_relationship_stated'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a note or use two separate frames to clarify the relationship"
+    },
+    {
+      "id": "MED-GDT-006",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a single tolerance zone applies to several separate features, the symbol CZ (common zone) shall be added to the tolerance frame.",
+      "checklist_line": "Common zone tolerance missing CZ symbol",
+      "condition": "bool(it.get('applies_to_multiple_features') and not it.get('has_cz_symbol'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the CZ symbol to the tolerance frame"
+    },
+    {
+      "id": "MED-GDT-007",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A projected tolerance zone shall be indicated by the symbol Ⓟ following the tolerance value and the depth of the projected zone shall be specified.",
+      "checklist_line": "Projected tolerance zone symbol Ⓟ missing or depth unspecified",
+      "condition": "bool(it.get('projected_zone_symbol') and not it.get('projected_zone_depth'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the projected zone depth after the Ⓟ symbol"
+    },
+    {
+      "id": "MED-GDT-008",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance applies to a restricted length of a feature, the tolerance frame shall show the tolerance value and the applicable length separated by a slash, e.g. 0.05/180.",
+      "checklist_line": "Restricted-length tolerance value and length not separated correctly",
+      "condition": "bool(it.get('restricted_length') and not it.get('restricted_length_value'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the restricted length after a slash, e.g"
+    },
+    {
+      "id": "MED-GDT-009",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The free state condition for non-rigid parts shall be indicated by the symbol Ⓕ following the tolerance value.",
+      "checklist_line": "Free state symbol Ⓕ missing for non-rigid part tolerance",
+      "condition": "bool(m['drawing'].get('is_non_rigid_part') and not it.get('has_free_state_symbol'))",
+      "feature_type": "sheet",
+      "suggestion": "Add the Ⓕ symbol after the tolerance value"
+    },
+    {
+      "id": "MED-GDT-010",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "Datums",
+      "severity": "CRITICAL",
+      "requirement": "A datum shall be designated by a capital letter enclosed in a datum box connected to a solid or blank datum triangle.",
+      "checklist_line": "Datum not designated by a letter in a box with a triangle",
+      "condition": "it.get('designated_by') != 'both'",
+      "feature_type": "datum",
+      "suggestion": "Add the datum box and triangle"
+    },
+    {
+      "id": "MED-GDT-011",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "When the datum is an axis or median plane or a point, the datum box shall be placed on an extension of the dimension line.",
+      "checklist_line": "Axis or median plane datum not placed on extension of dimension line",
+      "condition": "bool(it.get('is_axis_or_median_plane') and not it.get('is_extension_of_dimension_line'))",
+      "feature_type": "datum",
+      "suggestion": "Add place the datum box on an extension of the dimension line"
+    },
+    {
+      "id": "MED-GDT-012",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "When two datum features are of equal status, their reference letters shall be placed in the third compartment of the tolerance frame separated by a hyphen, e.g. X-Y.",
+      "checklist_line": "Multiple datum features not separated by hyphen",
+      "condition": "bool(it.get('has_multiple_datums') and not it.get('has_hyphen_separator'))",
+      "feature_type": "datum",
+      "suggestion": "Add separate the multiple datum letters with a hyphen"
+    },
+    {
+      "id": "MED-GDT-013",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A datum target shall be indicated by a circle divided by a horizontal line; the lower part identifies the datum target (letter + number), the upper part may be used for information relating to the ...",
+      "checklist_line": "Datum target symbol missing or its compartments not filled correctly",
+      "condition": "bool(it.get('has_datum_target_symbol') and (not it.get('datum_target_has_size_in_upper') or not it.get('datum_target_has_id_in_lower')))",
+      "feature_type": "datum",
+      "suggestion": "Add place the target size in the upper half and the letter+number in the lower half of the target symbol"
+    },
+    {
+      "id": "MED-GDT-014",
+      "standard": "MED",
+      "family": "GDT",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.20",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A point datum target shall be indicated by a cross; a line datum target by two crosses connected by a thin line; an area datum target by a hatched area surrounded by a thin double-dashed chain line.",
+      "checklist_line": "Datum target kind not indicated with the correct symbol",
+      "condition": "it.get('datum_target_kind') == 'point' and not it.get('has_cross_symbol') or it.get('datum_target_kind') == 'line' and not it.get('has_two_crosses_and_line') or it.get('datum_target_kind') == 'area' and not it.get('has_hatched_area_with_chain')",
+      "feature_type": "datum",
+      "suggestion": "Add use the correct datum target symbol for point, line, or area"
+    }
+  ]
+}

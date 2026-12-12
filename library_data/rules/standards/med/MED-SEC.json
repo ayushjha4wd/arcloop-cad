@@ -1,0 +1,211 @@
+{
+  "standard": "MED",
+  "family": "SEC",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-SEC-001",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "Cutting planes shall be indicated by a long chain line 0.35 mm thick, thickened at both ends to 0.7 mm, and lettered with arrows indicating the direction of viewing.",
+      "checklist_line": "Cutting plane not shown with correct line style or missing labels/arrows",
+      "condition": "any(v.get('has_section_plane') and (v.get('cutting_plane_thickness_mm') != 0.35 or v.get('end_thickness_mm') != 0.7 or not v.get('has_section_label') or not v.get('has_direction_arrows')) for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Sections); Redraw draw the cutting plane with a 0.35 mm chain line thickened to 0.7 mm at the ends, labelled, with direction arrows"
+    },
+    {
+      "id": "MED-SEC-002",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "The sectional view shall be labelled with the section-plane identifier (e.g., A-A) that matches the cutting plane.",
+      "checklist_line": "Sectional view label missing or does not match the cutting plane label",
+      "condition": "any(not v.get('section_label') or v['section_label'] != v.get('cutting_plane_label') for v in m['views'] if v.get('is_sectional'))",
+      "feature_type": "view",
+      "suggestion": "See also (Sections); Complete label the sectional view with the same identifier used on the cutting plane"
+    },
+    {
+      "id": "MED-SEC-003",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "Cross hatching shall be drawn at 45° to the centre lines, with continuous lines 0.35 mm thick.",
+      "checklist_line": "Hatching not at 45°, or not drawn with 0.35 mm continuous lines",
+      "condition": "any(h['angle_degrees'] != 45 or h['line_type'] != 'continuous_narrow' or h.get('line_width_mm') != 0.35 for h in m['hatching'])",
+      "feature_type": "section",
+      "suggestion": "See also (Cross hatching); Redraw hatching at 45° using 0.35 mm continuous narrow lines"
+    },
+    {
+      "id": "MED-SEC-004",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "Hatching lines on drawings subject to microfilming shall not be closer than 4 mm; on very small areas the spacing shall not be less than 1 mm.",
+      "checklist_line": "Hatch spacing below minimum Hatching lines on drawings subject to microfilming shall not be closer",
+      "condition": "any(h['line_spacing_mm'] < 4 and h.get('area_mm2', 0) > 100 for h in m['hatching']) or any(h['line_spacing_mm'] < 1 for h in m['hatching'])",
+      "feature_type": "section",
+      "suggestion": "See also (Cross hatching); Complete increase hatch spacing to at least 4 mm (or at least 1 mm for very small areas)"
+    },
+    {
+      "id": "MED-SEC-005",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MINOR",
+      "requirement": "In very large areas, cross hatching may be limited to a zone that follows the contour of the hatched area.",
+      "checklist_line": "Full hatching used on a very large section",
+      "condition": "any(h.get('is_very_large_area') and not h.get('is_contour_zone_limited') for h in m['hatching'])",
+      "feature_type": "section",
+      "suggestion": "See also (Cross hatching); Complete limit hatching to a contour-following zone for large areas"
+    },
+    {
+      "id": "MED-SEC-006",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "Dimensions added to a sectional drawing shall interrupt the cross hatching so that the letters and numbers are clearly visible.",
+      "checklist_line": "Dimension text on a section is obscured by hatching",
+      "condition": "any(d.get('on_section') and d.get('hatching_overlaps_text') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "See also (Sections); Complete break the hatching around the dimension text"
+    },
+    {
+      "id": "MED-SEC-007",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "Cross hatching shall never be applied between dotted (hidden) lines.",
+      "checklist_line": "Hatching bounded by dotted lines Cross hatching shall never be applied between dotted (hidden) lines",
+      "condition": "any(h.get('bounded_by_hidden_lines') for h in m['hatching'])",
+      "feature_type": "section",
+      "suggestion": "See also (Revolved section, thin web); Remove hatching between hidden lines; draw the boundary as a full line where appropriate"
+    },
+    {
+      "id": "MED-SEC-008",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MINOR",
+      "requirement": "Where the location of a single cutting plane is obvious, no indication of its position or identification is required.",
+      "checklist_line": "Unnecessary cutting-plane indication on obvious section",
+      "condition": "any(v.get('cutting_plane_position_indicated') and v.get('is_cutting_plane_obvious') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Hidden detail in section); Remove the redundant cutting-plane indication"
+    },
+    {
+      "id": "MED-SEC-009",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MINOR",
+      "requirement": "Half sections shall not use dotted lines for the holes and the recess on the unsectioned half; dimensioning to dotted lines is not recommended practice.",
+      "checklist_line": "Half section uses dotted lines on the unsectioned half",
+      "condition": "any(v.get('is_half_section') and v.get('has_hidden_lines_on_unsectioned_half') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Half sections); Mark show the unsectioned half in outside view without dotted lines"
+    },
+    {
+      "id": "MED-SEC-010",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "A revolved section shall show the true shape of the cross section on the view on which the section is taken, without adding background information.",
+      "checklist_line": "Revolved section includes extra background detail",
+      "condition": "any(v.get('is_revolved_section') and v.get('includes_background_detail') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Revolved sections); Complete strip the revolved section back to just the true-shape outline"
+    },
+    {
+      "id": "MED-SEC-011",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "requirement": "A local section shall be defined by a continuous narrow irregular (freehand) line; no section plane indication is required.",
+      "checklist_line": "Local section boundary line type incorrect",
+      "condition": "any(v.get('is_local_section') and v.get('boundary_line_type') != 'continuous_narrow_irregular' for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Local sections); Redraw draw the local section boundary with a continuous narrow irregular line"
+    },
+    {
+      "id": "MED-SEC-012",
+      "standard": "MED",
+      "family": "SEC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.8",
+      "category": "Sections",
+      "severity": "MINOR",
+      "requirement": "Where successive sections are drawn, each view shall only give the detail at that section plane and not additional background information.",
+      "checklist_line": "Successive section includes background information Where successive sections are drawn, each view shall only give",
+      "condition": "any(v.get('is_successive_section') and v.get('includes_background_detail') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Successive sections); Complete strip background information from the successive section"
+    }
+  ]
+}

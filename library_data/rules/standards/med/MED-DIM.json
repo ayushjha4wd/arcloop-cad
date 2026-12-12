@@ -1,0 +1,551 @@
+{
+  "standard": "MED",
+  "family": "DIM",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-DIM-001",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "requirement": "The drawing shall provide a complete specification so that the craftsman need not scale the drawing or deduce dimensions by addition or subtraction of other dimensions.",
+      "checklist_line": "Drawing cannot be interpreted without scaling or deduction",
+      "condition": "bool(m['drawing'].get('requires_scaling_to_read_dimensions') or m['drawing'].get('requires_deduction_to_read_dimensions'))",
+      "feature_type": "sheet",
+      "suggestion": "Add all dimensions required to define each feature directly"
+    },
+    {
+      "id": "MED-DIM-002",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensions specifying features of size, position, location, geometric control and surface texture shall appear on the drawing once only; double dimensioning is not acceptable.",
+      "checklist_line": "Duplicate or double dimensioning present on",
+      "condition": "any(d['is_double_dimension'] for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Remove the duplicate dimension; each dimension shall appear once only"
+    },
+    {
+      "id": "MED-DIM-003",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§1",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Dimension and projection lines shall be narrow continuous lines 0.35 mm thick, placed outside the outline of the drawing where possible.",
+      "checklist_line": "Dimension/projection lines not 0.35 mm or not placed outside outline",
+      "condition": "any(d.get('line_thickness_mm') != 0.35 or (d.get('placeable_outside') and not d.get('placed_outside')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add 0.35 mm narrow continuous lines and place dimensions outside the outline where space permits"
+    },
+    {
+      "id": "MED-DIM-004",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§2",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Projection lines shall not touch the drawing but shall leave a small gap of about 2 to 3 mm depending on the size of the drawing.",
+      "checklist_line": "Projection line touches outline or gap/overshoot incorrect",
+      "condition": "any(d.get('gap_from_outline_mm') is not None and (d['gap_from_outline_mm'] < 2 or d['gap_from_outline_mm'] > 3) or (d.get('overshoot_mm') is not None and d.get('gap_from_outline_mm') is not None and abs(d['overshoot_mm'] - d['gap_from_outline_mm']) > 0.5) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add a 2–3 mm gap and match the overshoot to the gap"
+    },
+    {
+      "id": "MED-DIM-005",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§3",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Arrowheads shall be approximately triangular, of uniform size and shape, and shall touch the dimension line to which they refer; manually drawn arrowheads shall be filled in.",
+      "checklist_line": "Arrowhead not touching line, not uniform, or not filled when hand-drawn",
+      "condition": "any(not d['arrowhead_touches_line'] or (m['drawing'].get('is_manual_drawing') and not d.get('arrowhead_filled')) or (d.get('arrowhead_length_mm') is not None and d['arrowhead_length_mm'] < 3) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Redraw uniform triangular arrowheads that touch the dimension line; fill them in on manual drawings"
+    },
+    {
+      "id": "MED-DIM-006",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§4",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "requirement": "Adequate space shall be left between rows of dimensions; a spacing of about 12 mm is recommended.",
+      "checklist_line": "Dimension row spacing below 12 mm",
+      "condition": "any(d.get('row_spacing_mm') is not None and d['row_spacing_mm'] < 12 for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Extend row spacing to about 12 mm"
+    },
+    {
+      "id": "MED-DIM-007",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§5",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Centre lines shall never be used as dimension lines but shall be left clear and distinct; they may be extended when used as projection lines.",
+      "checklist_line": "Centre line used as a dimension line",
+      "condition": "any(d.get('uses_center_line_as_dimension_line') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Redraw a separate dimension line; do not use a centre line"
+    },
+    {
+      "id": "MED-DIM-008",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§6",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensions shall be quoted in millimetres to the minimum number of significant figures; 19 shall be quoted, not 19.0.",
+      "checklist_line": "Dimension uses unnecessary decimal places on",
+      "condition": "any(d.get('is_mm') and not d.get('min_significant_figures') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add whole millimetre values without trailing zeros"
+    },
+    {
+      "id": "MED-DIM-009",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§6",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "For decimal dimensions a zero shall always be placed before the decimal marker; write 0,4 and not .4.",
+      "checklist_line": "Decimal dimension missing leading zero on",
+      "condition": "any(d.get('is_decimal') and not d['leading_zero_present'] for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the leading zero before the decimal marker"
+    },
+    {
+      "id": "MED-DIM-010",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§6",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "On metric drawings the decimal marker shall be a comma positioned on the base line between the figures; 5,2 and never 5.2.",
+      "checklist_line": "Decimal point used instead of comma on a metric drawing",
+      "condition": "bool(m['drawing'].get('uses_metric') and any(d.get('decimal_marker') == 'point' for d in m['dimensions']))",
+      "feature_type": "dimension",
+      "suggestion": "Replace the decimal point with a comma"
+    },
+    {
+      "id": "MED-DIM-011",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§7",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Figures shall be placed so they can be read from the bottom of the drawing or by turning the drawing clockwise to read from the right-hand side.",
+      "checklist_line": "Dimension figure not readable from bottom or right",
+      "condition": "any(not d['readable_from_bottom_or_right'] for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Move the dimension value so it reads from the bottom or right of the sheet"
+    },
+    {
+      "id": "MED-DIM-012",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "§8",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A leader line to a hole shall terminate at the circumference with an arrow; a leader line for a part number shall terminate in a dot within the outline of the component.",
+      "checklist_line": "Leader termination incorrect for hole or part number",
+      "condition": "any((l.get('target_kind') == 'hole' and l.get('termination') != 'arrow_at_circumference') or (l.get('target_kind') == 'part_number' and l.get('termination') != 'dot_within_outline') for l in m['leaders'])",
+      "feature_type": "dimension",
+      "suggestion": "Add hole leaders with an arrow at the circumference and part-number leaders with a dot inside the outline"
+    },
+    {
+      "id": "MED-DIM-013",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Chains of dimensions should only be used where the possible accumulation of tolerances does not endanger the function of the part.",
+      "checklist_line": "Chain dimensioning endangers part function through tolerance accumulation",
+      "condition": "bool(m['drawing'].get('uses_chain_dimensioning') and m['drawing'].get('tolerance_accumulation_critical'))",
+      "feature_type": "sheet",
+      "suggestion": "Convert to parallel dimensioning from a common datum to avoid tolerance accumulation"
+    },
+    {
+      "id": "MED-DIM-014",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "An auxiliary (reference) dimension shall be shown in parentheses, e.g. (157).",
+      "checklist_line": "Auxiliary dimension missing parentheses on the",
+      "condition": "any(d.get('is_auxiliary') and not d.get('is_in_parentheses') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the auxiliary dimension in parentheses"
+    },
+    {
+      "id": "MED-DIM-015",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "In running dimensioning the common origin shall be indicated with a narrow continuous circle and dimensions placed near the respective arrowheads.",
+      "checklist_line": "Running dimension origin not marked with a circle",
+      "condition": "bool(m['drawing'].get('uses_running_dimensioning') and not m['drawing'].get('running_origin_marked_with_circle'))",
+      "feature_type": "sheet",
+      "suggestion": "Mark the common origin with a narrow continuous circle"
+    },
+    {
+      "id": "MED-DIM-016",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The symbol ⌀ preceding the figure shall be used for specifying diameters and shall be written as large as the figures that establish the size, e.g. ⌀65.",
+      "checklist_line": "Diameter symbol missing or undersized on",
+      "condition": "any(d.get('is_diameter') and (not d.get('has_diameter_symbol') or d.get('diameter_symbol_smaller_than_figures')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the ⌀ symbol sized at least as large as the figure"
+    },
+    {
+      "id": "MED-DIM-017",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Where the position of the centre of a radius arc need not be located, the dimension line shall be drawn through the arc centre or in line with it for short distances, with the arrowhead touching the.",
+      "checklist_line": "Radius dimension line does not pass through or align with the arc centre",
+      "condition": "any(d.get('is_radius') and not d.get('line_through_arc_centre') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Redraw the radius dimension line through the arc centre or in line with it"
+    },
+    {
+      "id": "MED-DIM-018",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A spherical radius shall be indicated by SR preceding the value; a spherical diameter shall be indicated by S⌀ preceding the value.",
+      "checklist_line": "Spherical dimension missing SR or S⌀ prefix",
+      "condition": "any((d.get('is_spherical_radius') and not d.get('has_sr_prefix')) or (d.get('is_spherical_diameter') and not d.get('has_s_diameter_prefix')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the SR or S⌀ prefix to the spherical dimension"
+    },
+    {
+      "id": "MED-DIM-019",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A curve formed by the blending of several radii must have the radii with their centres of curvature clearly marked.",
+      "checklist_line": "Blended curve missing centre markers for radii",
+      "condition": "any(c.get('is_blended_curve') and not c.get('centres_marked') for c in m['curves'])",
+      "feature_type": "dimension",
+      "suggestion": "Mark the centres of curvature for every radius in the blend"
+    },
+    {
+      "id": "MED-DIM-020",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Where an irregular curve is shown as a half view about the centre line, two short thick parallel lines shall be drawn at each end of the profile at right angles to the centre line and the outline.",
+      "checklist_line": "Half irregular curve missing end marks or centre-line extension",
+      "condition": "any(c.get('is_irregular_half_curve') and (not c.get('has_parallel_end_marks') or not c.get('outline_extends_past_center')) for c in m['curves'])",
+      "feature_type": "view",
+      "suggestion": "Add the two short thick parallel lines at each profile end and extend the outline slightly past the centre line"
+    },
+    {
+      "id": "MED-DIM-021",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "For angular dimensions a full space shall be left between the degree symbol and the minute figure, and between the minute symbol and the second figure.",
+      "checklist_line": "Angular dimension missing spaces between degree/minute/second symbols",
+      "condition": "any(d.get('is_angle') and d.get('has_minutes_or_seconds') and not d.get('symbol_spacing_correct') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add a full space between each angular unit symbol"
+    },
+    {
+      "id": "MED-DIM-022",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "An angle less than one degree shall be preceded by 0°, e.g. 0° 25'.",
+      "checklist_line": "Angle less than one degree missing 0° prefix",
+      "condition": "any(d.get('is_angle') and d.get('angle_degrees') is not None and d['angle_degrees'] < 1 and not d.get('has_degree_prefix') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the 0° prefix"
+    },
+    {
+      "id": "MED-DIM-023",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A conical taper shall be indicated by the ISO taper symbol (a small triangle-with-arrow) alongside the rate of taper, e.g. ▶ 0.25:1, with the arrow showing the direction of taper.",
+      "checklist_line": "Taper missing ISO taper symbol or direction arrow",
+      "condition": "any(d.get('is_taper_rate') and (not d['taper_symbol_present'] or not d.get('taper_direction_indicated')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the ISO taper symbol and direction arrow alongside the rate of taper"
+    },
+    {
+      "id": "MED-DIM-024",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "requirement": "When a taper is required as a datum it shall be enclosed in a box.",
+      "checklist_line": "Taper datum not enclosed in a box",
+      "condition": "any(d.get('is_taper_datum') and not d.get('is_boxed') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the taper datum in a rectangular box"
+    },
+    {
+      "id": "MED-DIM-025",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "No more dimensions than are necessary shall be quoted on the drawing; reference dimensions shall be shown in brackets, e.g. (1:5 taper).",
+      "checklist_line": "Excess taper dimensions or reference not bracketed",
+      "condition": "any(d.get('is_taper_reference') and not d.get('is_in_parentheses') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add taper reference values in brackets, or remove them"
+    },
+    {
+      "id": "MED-DIM-026",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "When fit to a mating part or gauge is required, a note TO FIT PART NO. YYY or TO FIT GAUGE (PART NO. GG) shall be added to the feature.",
+      "checklist_line": "Mating taper missing the TO FIT note",
+      "condition": "any(d.get('is_mating_taper') and not d.get('is_mating_taper_note') for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the TO FIT PART NO"
+    },
+    {
+      "id": "MED-DIM-027",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A chamfer shall be dimensioned using the linear x angle notation, e.g. 3 × 45°, or by a linear dimension and an angle.",
+      "checklist_line": "Chamfer notation incorrect on the drawing",
+      "condition": "any(d.get('is_chamfer') and d.get('chamfer_notation') not in ['x_45deg','linear_angle'] for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the x × 45° notation or a linear dimension plus angle"
+    },
+    {
+      "id": "MED-DIM-028",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A square shall be dimensioned using the square symbol □ preceding the value; narrow diagonal lines shall be added on the flat surface to indicate it.",
+      "checklist_line": "Square missing □ symbol or diagonal indicator lines",
+      "condition": "any(d.get('is_square') and (not d['square_symbol_present'] or not d.get('has_diagonal_lines')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the □ symbol and the narrow diagonal lines to indicate the flat"
+    },
+    {
+      "id": "MED-DIM-029",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.14",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Where casting and machining are involved, separate drawings shall be provided for the finished casting and for the machining operation.",
+      "checklist_line": "Casting/machining dimensions mixed on one drawing",
+      "condition": "bool(m['drawing'].get('involves_casting_and_machining') and m['drawing'].get('has_single_drawing_for_both'))",
+      "feature_type": "sheet",
+      "suggestion": "Split the deliverable into two separate drawings: one for the patternmaker, one for the machinist"
+    },
+    {
+      "id": "MED-DIM-030",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Arrowhead points shall touch the projection line or surface, and be neat, readable, and normally not less than 3 mm in length.",
+      "checklist_line": "Arrowhead does not touch its line or is shorter than 3 mm",
+      "condition": "any(not d['arrowhead_touches_line'] or (d.get('arrowhead_length_mm') is not None and d['arrowhead_length_mm'] < 3) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "See also (Fig. 7.15 note 2); Redraw arrowheads to touch the line and be at least 3 mm long"
+    },
+    {
+      "id": "MED-DIM-031",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "A dimension line shall be a narrow continuous line placed outside the outline of the object if possible; the dimension value shall not touch the line but be placed centrally above it.",
+      "checklist_line": "Dimension value touches the dimension line or is placed within the outline when it could",
+      "condition": "any(d.get('value_touches_line') or (d.get('placeable_outside') and d.get('placed_inside_outline')) for d in m['dimensions'])",
+      "feature_type": "dimension",
+      "suggestion": "See also (Fig. 7.15 note 13); Move place the dimension value clearly above the dimension line, outside the outline if possible"
+    },
+    {
+      "id": "MED-DIM-032",
+      "standard": "MED",
+      "family": "DIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Leaders shall be drawn as narrow continuous lines terminating in arrowheads on a line or dots within the outline of the object.",
+      "checklist_line": "Leader terminates neither on a line nor with a dot within the outline",
+      "condition": "any(l.get('termination') not in ['arrowhead_on_line','dot_within_outline'] for l in m['leaders'])",
+      "feature_type": "dimension",
+      "suggestion": "See also (Fig. 7.15 note 21); Complete terminate the leader with an arrowhead on a line, or a dot within the outline"
+    }
+  ]
+}

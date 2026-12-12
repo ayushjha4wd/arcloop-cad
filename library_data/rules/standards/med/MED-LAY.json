@@ -1,0 +1,126 @@
+{
+  "standard": "MED",
+  "family": "LAY",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-LAY-001",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "requirement": "A drawing shall always state the scale used.",
+      "checklist_line": "Scale is not stated on the drawing",
+      "condition": "any(not s.get('value') for s in m['scales']) or not m.get('scales')",
+      "feature_type": "sheet",
+      "suggestion": "See also (Drawing scales); Add the scale to the title block or as a note"
+    },
+    {
+      "id": "MED-LAY-002",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "requirement": "Enlargement scales shall use the recommended multipliers 2, 5, and 10; enlargement scales expressed as 2:1, 5:1, 10:1, 20:1, 50:1, 100:1, 200:1, 500:1, 1000:1.",
+      "checklist_line": "Enlargement scale uses a multiplier that is not one of the recommended 2/5/10 series",
+      "condition": "any(s.get('is_enlargement') and s.get('value') not in ['2:1','5:1','10:1','20:1','50:1','100:1','200:1','500:1','1000:1'] for s in m['scales'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Drawing scales); Add use a recommended enlargement scale (2, 5, or 10 multiplied)"
+    },
+    {
+      "id": "MED-LAY-003",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "requirement": "Reduction scales shall use the recommended divisors 2, 5, and 10; reduction scales expressed as 1:2, 1:5, 1:10, 1:20, 1:50, 1:100, 1:200, 1:500, 1:1000.",
+      "checklist_line": "Reduction scale uses a divisor that is not one of the recommended 2/5/10 series",
+      "condition": "any(s.get('is_reduction') and s.get('value') not in ['1:2','1:5','1:10','1:20','1:50','1:100','1:200','1:500','1:1000'] for s in m['scales'])",
+      "feature_type": "sheet",
+      "suggestion": "See also (Drawing scales); Add use a recommended reduction scale (2, 5, or 10 divided)"
+    },
+    {
+      "id": "MED-LAY-004",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Content",
+      "severity": "MAJOR",
+      "requirement": "A single-part drawing shall contain the complete detailed information to enable the component to be manufactured without reference to other sources: shape or form, size, and specification.",
+      "checklist_line": "Single-part drawing is missing form, size, or specification",
+      "condition": "bool(m['drawing'].get('is_single_part_drawing') and (not m['drawing'].get('has_shape_definition') or not m['drawing'].get('has_size_definition') or not m['drawing'].get('has_specification')))",
+      "feature_type": "sheet",
+      "suggestion": "Complete the drawing to include shape, size, and specification"
+    },
+    {
+      "id": "MED-LAY-005",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "requirement": "Drawings shall not be scaled when used for manufacturing; warnings such as 'DO NOT SCALE' and 'IF IN DOUBT, ASK' shall be quoted on the drawing.",
+      "checklist_line": "Drawing missing the DO NOT SCALE note",
+      "condition": "bool(not it['do_not_scale_note_present'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the note 'DO NOT SCALE' (and optionally 'IF IN DOUBT, ASK')"
+    },
+    {
+      "id": "MED-LAY-006",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Content",
+      "severity": "MAJOR",
+      "requirement": "A drawing shall be adequately dimensioned or referenced so that all sizes required are obtainable without scaling.",
+      "checklist_line": "Drawing cannot be interpreted without scaling",
+      "condition": "bool(m['drawing'].get('requires_scaling_to_read_dimensions'))",
+      "feature_type": "sheet",
+      "suggestion": "Add all dimensions necessary for unambiguous interpretation"
+    },
+    {
+      "id": "MED-LAY-007",
+      "standard": "MED",
+      "family": "LAY",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.7",
+      "category": "Views",
+      "severity": "MINOR",
+      "requirement": "Where detail is very small or insufficient space exists for dimensions or notes, a partial view may be drawn to an increased size scale.",
+      "checklist_line": "Small detail lacks an enlarged detail view when space is insufficient",
+      "condition": "any(v.get('contains_small_detail') and v.get('has_insufficient_dimension_space') and not v.get('has_enlarged_detail_view') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "See also (Enlarged views); Add an enlarged detail view to make dimensions legible"
+    }
+  ]
+}

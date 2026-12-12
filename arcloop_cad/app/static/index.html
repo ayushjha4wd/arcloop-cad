@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arcloop CAD</title>
+<link rel="icon" href="/static/favicon.svg">
+<script type="importmap">{"imports":{"three":"/static/vendor/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:Satoshi;src:url(/static/vendor/satoshi-variable.woff2) format("woff2");font-weight:300 900}
+:root{--bg:#0f1218;--panel:#161b23;--panel2:#1c222c;--line:#2a3240;--txt:#d8dee9;--mut:#8a94a6;--acc:#4f8cff;--ok:#3ecf8e;--warn:#f5b545;--bad:#ff5d5d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.4 Satoshi,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+input,select,textarea{font:inherit;color:var(--txt);background:#0c0f14;border:1px solid var(--line);border-radius:5px;padding:5px 7px;width:100%}
+#app{display:grid;grid-template-rows:42px 74px 1fr 38px;grid-template-columns:250px 1fr 420px;height:100vh}
+header{grid-column:1/4;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header b{letter-spacing:.12em}header .sp{flex:1}.badge{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 8px}
+#ribbon{grid-column:1/4;background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+#rtabs{display:flex;gap:2px;padding:4px 8px 0}#rtabs button{border:0;border-radius:6px 6px 0 0;background:transparent;color:var(--mut);padding:4px 12px}
+#rtabs button.on{background:var(--panel2);color:var(--txt)}
+#rtools{display:flex;gap:6px;padding:6px 8px;overflow-x:auto;background:var(--panel2);flex:1;align-items:center}
+#rtools button{white-space:nowrap;font-size:12px}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px}
+aside h4,#right h4{margin:12px 0 6px;font-size:11px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.feat{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:5px;cursor:pointer}.feat:hover{background:var(--panel2)}
+.feat .t{flex:1}.feat .x{color:var(--mut);font-size:11px}.feat.sup{opacity:.45}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12px}.kv span:nth-child(odd){color:var(--mut)}
+#view{position:relative;overflow:hidden}#view canvas{display:block}
+#vbar{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}#vbar button{font-size:11px;padding:3px 8px;background:#1c222ccc}
+#legend{position:absolute;bottom:10px;left:10px;font-size:11px;color:var(--mut)}
+#right{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#ptabs{display:flex;border-bottom:1px solid var(--line)}#ptabs button{flex:1;border:0;border-radius:0;background:transparent;color:var(--mut);padding:8px 0}
+#ptabs button.on{color:var(--txt);box-shadow:inset 0 -2px var(--acc)}
+.pane{display:none;flex:1;overflow:auto;padding:10px;min-height:0}.pane.on{display:flex;flex-direction:column}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}.m.u{background:#21304d;align-self:flex-end;max-width:90%}
+.m.a{background:var(--panel2);border:1px solid var(--line)}.m .ver{font-size:11px;margin-top:6px}
+.m code{background:#0c0f14;padding:0 4px;border-radius:3px}
+.call{font-size:11.5px;padding:3px 6px;border-left:2px solid var(--ok);margin:2px 0;color:var(--mut)}.call.f{border-color:var(--bad)}
+#chatin{display:flex;gap:6px;margin-top:8px}#chatin textarea{height:64px;resize:vertical}
+.arts a{display:inline-block;margin:3px 6px 0 0;color:var(--acc);font-size:12px}
+#drawing svg{width:100%;height:auto;background:#fff;border-radius:4px}
+pre{white-space:pre-wrap;font-size:11.5px;background:#0c0f14;padding:8px;border-radius:6px;margin:0}
+footer{grid-column:1/4;display:flex;align-items:center;gap:8px;padding:0 10px;border-top:1px solid var(--line);background:var(--panel)}
+footer input{font-family:ui-monospace,Consolas,monospace}#cmdhint{color:var(--mut);font-size:11px;white-space:nowrap}
+#modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:9}
+#modal .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;width:440px;max-height:85vh;overflow:auto;padding:16px}
+#modal label{display:block;margin:8px 0 3px;color:var(--mut);font-size:12px}#modal .d{color:var(--mut);font-size:12px}
+.flag{padding:6px;border-radius:5px;margin:4px 0;background:var(--panel2);font-size:12px}.flag.RED{border-left:3px solid var(--bad)}.flag.YELLOW{border-left:3px solid var(--warn)}
+#toast{position:fixed;bottom:50px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:8px 14px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <img src="/static/favicon.svg" width="20"><b>ARCLOOP CAD</b>
+    <button id="bNew">New</button><button id="bOpen">Open</button><button id="bSave">Save</button>
+    <button data-x="step">STEP</button><button data-x="stl">STL</button><button id="bDxf">DXF</button>
+    <input type="file" id="fOpen" accept=".json" hidden>
+    <span class="sp"></span><span class="badge" id="kern">kernel …</span><span class="badge" id="rt">agent …</span>
+  </header>
+  <div id="ribbon"><div id="rtabs"></div><div id="rtools"></div></div>
+  <aside>
+    <h4>Feature tree</h4><div id="tree"><div class="x" style="color:var(--mut)">Empty. Use the ribbon, the command line, or ask the agent.</div></div>
+    <h4>Properties</h4><div class="kv" id="props"></div>
+    <h4>Design data</h4><div class="kv" id="meta"></div>
+  </aside>
+  <main id="view">
+    <div id="vbar">
+      <button data-v="iso">Iso</button><button data-v="front">Front</button><button data-v="top">Top</button><button data-v="right">Right</button>
+      <button id="bWire">Wireframe</button><button id="bEdges">Edges</button><button id="bField">Field: off</button><button id="bFit">Fit</button>
+    </div>
+    <div id="legend"></div>
+  </main>
+  <section id="right">
+    <div id="ptabs"><button data-p="agent" class="on">Agent</button><button data-p="drawing">Drawing</button><button data-p="results">Results</button><button data-p="gcode">G-code</button><button data-p="log">Log</button></div>
+    <div class="pane on" id="p-agent">
+      <div id="chat"><div class="m a">Hi — I'm the Arcloop CAD agent. I can call every tool in this application: model, simulate (FEA, thermal, rotordynamics, fatigue), check DFM against Arcloop's 253 rules and ASME/ISO standards, draft GD&amp;T drawings, plan routes and write G-code.
+Try: <code>Develop a shaft which can handle 27000 rpm, 7.5 kW, 1.5 kg impeller, 4140 steel</code></div></div>
+      <div id="chatin"><textarea id="q" placeholder="Describe what to design, analyse or manufacture…"></textarea><button class="pri" id="send">Send</button></div>
+    </div>
+    <div class="pane" id="p-drawing"><div id="drawing" style="color:var(--mut)">No drawing yet — Draft ▸ make_drawing.</div></div>
+    <div class="pane" id="p-results"><div id="results" style="color:var(--mut)">Run a simulation or DFM check.</div></div>
+    <div class="pane" id="p-gcode"><div id="arts"></div><pre id="gcode" style="margin-top:8px">No programs yet — CAM ▸ generate_gcode.</pre></div>
+    <div class="pane" id="p-log"><pre id="log"></pre></div>
+  </section>
+  <footer><span style="color:var(--acc)">›</span><input id="cmd" list="cmdlist" placeholder="command:  box 100 60 20   |  hole 30 0 8 15 through=true  |  shaft 20x15 40x20  |  fit 25 H7 k6  |  /dfm  |  help" autocomplete="off"><datalist id="cmdlist"></datalist><span id="cmdhint"></span></footer>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "/static/vendor/OrbitControls.js";
+const $ = s => document.querySelector(s), api = async (u, b) => {
+  const r = await fetch(u, b ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)} : {});
+  if (!r.ok) throw new Error(await r.text()); return r.json(); };
+const toast = t => { const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = "none", 2600); };
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+
+// ---------------------------------------------------------------- viewport
+const view = $("#view"), renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(devicePixelRatio); view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x12161d);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100000); camera.up.set(0, 0, 1); camera.position.set(200, -260, 180);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdde8ff, 0x202530, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(1, -1.5, 2); scene.add(dl);
+const grid = new THREE.GridHelper(400, 40, 0x334055, 0x222a36); grid.rotation.x = Math.PI / 2; scene.add(grid); scene.add(new THREE.AxesHelper(30));
+let part = null, edges = null, cloud = null, wire = false, showEdges = true, fieldIdx = -1, fields = [], lastBox = null;
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+function setMesh(m) {
+  [part, edges].forEach(o => o && scene.remove(o)); part = edges = null;
+  if (!m) return;
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(m.vertices, 3)); g.setIndex(m.faces); g.computeVertexNormals();
+  part = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: 0x9fb4cf, metalness: .55, roughness: .38, wireframe: wire, side: THREE.DoubleSide, transparent: true, opacity: 1}));
+  edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({color: 0x0b0e13})); edges.visible = showEdges;
+  scene.add(part, edges); g.computeBoundingBox(); const b = g.boundingBox;
+  const first = !lastBox; lastBox = b; if (first) fit("iso");
+}
+function fit(dir = "iso") {
+  if (!lastBox) return; const c = new THREE.Vector3(); lastBox.getCenter(c); const s = lastBox.getSize(new THREE.Vector3()).length() || 100;
+  const d = {iso: [1, -1.3, .9], front: [0, -1, 0], top: [0, -0.0001, 1], right: [1, 0, 0]}[dir];
+  camera.position.set(c.x + d[0] * s * .75, c.y + d[1] * s * .75, c.z + d[2] * s * .75); controls.target.copy(c); grid.position.set(c.x, c.y, lastBox.min.z - .01);
+}
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => fit(b.dataset.v));
+$("#bFit").onclick = () => fit("iso");
+$("#bWire").onclick = () => { wire = !wire; if (part) part.material.wireframe = wire; };
+$("#bEdges").onclick = () => { showEdges = !showEdges; if (edges) edges.visible = showEdges; };
+$("#bField").onclick = async () => {
+  if (cloud) { scene.remove(cloud); cloud = null; }
+  fieldIdx = fields.length ? (fieldIdx + 1) % (fields.length + 1) : -1;
+  if (fieldIdx < 0 || fieldIdx === fields.length) { fieldIdx = -1; $("#bField").textContent = "Field: off"; $("#legend").textContent = ""; if (part) part.material.opacity = 1; return; }
+  const name = fields[fieldIdx], f = await api("/api/field/" + name);
+  const lo = Math.min(...f.vals), hi = Math.max(...f.vals), pos = [], col = [];
+  f.pts.forEach((p, i) => { pos.push(...p); const t = (f.vals[i] - lo) / ((hi - lo) || 1); const c = new THREE.Color().setHSL(.66 * (1 - t), 1, .5); col.push(c.r, c.g, c.b); });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  cloud = new THREE.Points(g, new THREE.PointsMaterial({size: 2.2, vertexColors: true, sizeAttenuation: false})); scene.add(cloud); if (part) part.material.opacity = .18;
+  $("#bField").textContent = "Field: " + name; $("#legend").innerHTML = `<b>${name}</b> &nbsp; <span style="color:#36f">${lo.toFixed(2)}</span> → <span style="color:#f33">${hi.toFixed(2)}</span>`;
+};
+
+// ---------------------------------------------------------------- state
+let TOOLS = [];
+function render(st) {
+  if (!st) return;
+  $("#kern").textContent = "kernel: " + st.kernel; $("#rt").textContent = "agent: " + st.runtime;
+  const d = st.document; setMesh(st.mesh); fields = st.fields || [];
+  $("#tree").innerHTML = d && d.features.length ? d.features.map(f => `<div class="feat ${f.suppressed ? "sup" : ""}" data-f="${f.id}"><span class="t">${esc(f.name)}</span><span class="x">${f.type}</span>
+      <button data-s="${f.id}" title="suppress" style="padding:0 5px">◐</button><button data-d="${f.id}" title="delete" style="padding:0 5px">✕</button></div>`).join("")
+    : `<div style="color:var(--mut)">Empty. Use the ribbon, the command line, or ask the agent.</div>`;
+  document.querySelectorAll(".feat").forEach(e => e.onclick = ev => { if (ev.target.tagName !== "BUTTON") editFeature(d.features.find(f => f.id === e.dataset.f)); });
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => runTool("suppress_feature", {feature: b.dataset.s, on: !d.features.find(f => f.id === b.dataset.s).suppressed}));
+  document.querySelectorAll("[data-d]").forEach(b => b.onclick = () => runTool("delete_feature", {feature: b.dataset.d}));
+  const p = st.properties || {};
+  $("#props").innerHTML = d ? [["Part", d.name], ["Material", d.material], ["Mass", p.mass_kg != null ? p.mass_kg + " kg" : "–"], ["Volume", p.volume_mm3 != null ? Math.round(p.volume_mm3) + " mm³" : "–"],
+    ["BBox", (p.bbox || []).join(" × ")], ["Faces", p.faces ?? "–"]].map(([k, v]) => `<span>${k}</span><span>${esc(v)}</span>`).join("") : "";
+  const m = (d && d.meta) || {}, rows = [];
+  if (m.requirements) for (const [k, v] of Object.entries(m.requirements)) rows.push([k, v]);
+  if (m.fits) for (const [k, v] of Object.entries(m.fits)) rows.push([k + " fit", `Ø${v.nominal} ${v.shaft}`]);
+  if (m.bearings) rows.push(["bearings", m.bearings.join(", ")]);
+  if (m.analysis) rows.push(["sim", m.analysis.pass ? "PASS" : "FAIL"]);
+  $("#meta").innerHTML = rows.map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
+  if (st.drawing_svg) $("#drawing").innerHTML = st.drawing_svg;
+}
+async function refresh() { render(await api("/api/state")); }
+
+// ---------------------------------------------------------------- results panes
+function showResult(r) {
+  if (!r || !r.ok) return;
+  const d = r.data, el = $("#results");
+  if (r.tool === "run_dfm") {
+    el.innerHTML = `<h4>DFM — score ${d.manufacturability_score}/100</h4><div class="d">${d.rules_evaluated} rule evaluations on ${d.features_checked} features · ${d.red} red · ${d.yellow} yellow</div>` +
+      d.flags.map(f => `<div class="flag ${f.severity}"><b>${esc(f.rule_id)}</b> ${esc(f.name)} <span style="color:var(--mut)">(${esc((f.features || [f.feature]).join(", "))})</span><br>${esc(f.description || "")}<br><i>${esc(f.suggestion || "")}</i></div>`).join("");
+  } else if (["shaft_analysis", "synthesize_shaft", "fea_static", "thermal_fea", "modal_shaft", "plan_route", "iso_fit", "bearing_select", "beam_fem", "bolt_check", "check_standards", "model_design_intent", "interpret_intent", "tolerance_advisor", "unbalance", "material_lookup", "thermal_plate_2d", "standard_search", "feeds_speeds"].includes(r.tool)) {
+    const clean = JSON.parse(JSON.stringify(d, (k, v) => k.startsWith("_") ? undefined : v));
+    el.innerHTML = `<h4>${esc(r.tool)} <span style="color:var(--mut)">[[CALC:${r.call_id}]]</span></h4><div>${esc(r.summary)}</div><pre style="margin-top:8px">${esc(JSON.stringify(clean, null, 1))}</pre>`;
+  }
+}
+async function showArtifacts(arts) {
+  if (!arts || !arts.length) return;
+  const all = await api("/api/artifacts");
+  $("#arts").innerHTML = all.map(a => `<a href="/api/artifact/${a.id}" target="_blank">${esc(a.title)}</a>`).join(" · ");
+  const nc = arts.filter(a => a.kind === "gcode").pop();
+  if (nc) $("#gcode").textContent = await (await fetch(`/api/artifact/${nc.id}/text`)).text();
+}
+
+// ---------------------------------------------------------------- tools & forms
+async function runTool(name, args) {
+  try {
+    const out = await api("/api/tool", {name, args}); const r = out.result;
+    toast(r.ok ? `${r.tool}: ${r.summary || "ok"}` : `${r.tool} failed: ${r.error.message}`);
+    render(out.state); showResult(r); if (r.artifact) showArtifacts([r.artifact]); logLine(r);
+    if (r.tool === "make_drawing") tab("drawing"); if (r.tool === "generate_gcode") tab("gcode");
+    if (["run_dfm", "shaft_analysis", "fea_static", "thermal_fea"].includes(r.tool)) tab("results");
+    return r;
+  } catch (e) { toast(e.message); }
+}
+function field(name, sch, val) {
+  const t = sch.type || (sch.anyOf ? (sch.anyOf.find(x => x.type !== "null") || {}).type : "string");
+  const v = val ?? sch.default ?? "";
+  if (t === "boolean") return `<label><input type="checkbox" data-k="${name}" data-t="boolean" ${v ? "checked" : ""} style="width:auto"> ${name}</label>`;
+  const isObj = t === "array" || t === "object";
+  return `<label>${name}${sch.default === undefined && !sch.anyOf ? " *" : ""}</label><input data-k="${name}" data-t="${t}" value='${isObj ? JSON.stringify(v === "" ? (t === "array" ? [] : {}) : v) : esc(v)}'>`;
+}
+function openForm(tool, preset = {}, onRun) {
+  const props = tool.input_schema.properties || {};
+  $("#mbox").innerHTML = `<h3 style="margin:0 0 4px">${tool.name}</h3><div class="d">${esc(tool.description)}</div>` +
+    Object.entries(props).map(([k, s]) => field(k, s, preset[k])).join("") +
+    `<div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end"><button id="mx">Cancel</button><button class="pri" id="mr">Run</button></div>`;
+  $("#modal").style.display = "flex"; $("#mx").onclick = () => $("#modal").style.display = "none";
+  $("#mr").onclick = async () => {
+    const args = {};
+    document.querySelectorAll("#mbox [data-k]").forEach(i => {
+      const t = i.dataset.t, k = i.dataset.k; if (t === "boolean") { args[k] = i.checked; return; }
+      if (i.value === "") return;
+      args[k] = (t === "number" || t === "integer") ? Number(i.value) : (t === "array" || t === "object") ? JSON.parse(i.value) : i.value; });
+    $("#modal").style.display = "none"; onRun ? onRun(args) : runTool(tool.name, args);
+  };
+}
+function editFeature(f) {
+  const tool = {name: "edit " + f.id, description: `Edit parameters of ${f.name} (${f.type}). The model regenerates parametrically.`,
+    input_schema: {properties: Object.fromEntries(Object.entries(f.params).map(([k, v]) => [k, {type: typeof v === "number" ? "number" : typeof v === "boolean" ? "boolean" : Array.isArray(v) ? "array" : typeof v === "object" && v ? "object" : "string", default: v}]))}};
+  openForm(tool, f.params, args => runTool("edit_parameter", {feature: f.id, params: args}));
+}
+const CATS = [["model", "Model"], ["library", "Library"], ["intent", "Intent"], ["simulate", "Simulate"], ["dfm", "DFM"], ["draft", "Draft"], ["cam", "CAM"], ["workflow", "Workflows"]];
+function ribbon(cat) {
+  document.querySelectorAll("#rtabs button").forEach(b => b.classList.toggle("on", b.dataset.c === cat));
+  const ts = TOOLS.filter(t => t.category === cat);
+  $("#rtools").innerHTML = ts.map(t => `<button data-t="${t.name}" title="${esc(t.description)}">${t.name.replaceAll("_", " ")}</button>`).join("") +
+    (cat === "workflow" ? `<button data-w="design_shaft_e2e">▶ shaft: brief → model → sim → DFM → drawing → G-code</button><button data-w="analyze_and_manufacture">▶ analyse & manufacture current part</button>` : "");
+  document.querySelectorAll("#rtools [data-t]").forEach(b => b.onclick = () => { const t = TOOLS.find(x => x.name === b.dataset.t);
+    Object.keys(t.input_schema.properties || {}).length ? openForm(t) : runTool(t.name, {}); });
+  document.querySelectorAll("#rtools [data-w]").forEach(b => b.onclick = () => { const p = b.dataset.w === "design_shaft_e2e" ? prompt("Design brief", "Develop a shaft which can handle 27000 rpm, 7.5 kW, 1.5 kg impeller, 4140 steel") : "";
+    if (p !== null) ask(`run ${b.dataset.w} ${p}`); });
+}
+
+// ---------------------------------------------------------------- agent chat
+function md(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\[\[(\w+):([\w.\-]+)\]\]/g, '<span style="color:var(--acc);font-size:11px">[$1:$2]</span>'); }
+async function ask(text) {
+  if (!text.trim()) return; const chat = $("#chat"); tab("agent");
+  chat.insertAdjacentHTML("beforeend", `<div class="m u">${esc(text)}</div><div class="m a" id="pending">Working… (routing → planning → tools)</div>`); chat.scrollTop = 1e9;
+  try {
+    const r = await api("/api/agent", {message: text}); $("#pending").remove();
+    const v = r.verification || {};
+    const arts = (r.artifacts || []).map(a => `<a href="/api/artifact/${a.id}" target="_blank">${esc(a.title)}</a>`).join("");
+    chat.insertAdjacentHTML("beforeend", `<div class="m a">${md(r.answer)}${arts ? `<div class="arts">${arts}</div>` : ""}<div class="ver" style="color:${v.ok ? "var(--ok)" : "var(--warn)"}">verifier: ${v.ok ? "✓ grounded" : "⚠ " + JSON.stringify({ungrounded: v.ungrounded_numbers, missing: v.missing_checks, bad_refs: v.bad_refs})} · route: ${r.route} · ${v.tool_calls ?? 0} tool calls</div></div>`);
+    chat.scrollTop = 1e9; render(r.state); showArtifacts(r.artifacts);
+    const calls = r.calls || []; const last = [...calls].reverse().find(c => ["run_dfm", "shaft_analysis", "fea_static", "thermal_fea"].includes(c.tool));
+    if (last) showResult((await api("/api/result/" + last.call_id)));
+    loadLog();
+  } catch (e) { $("#pending").textContent = "Error: " + e.message; }
+}
+$("#send").onclick = () => { ask($("#q").value); $("#q").value = ""; };
+$("#q").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#send").click(); };
+
+// ---------------------------------------------------------------- command line
+const hist = []; let hi = 0;
+$("#cmd").onkeydown = async e => {
+  if (e.key === "ArrowUp") { hi = Math.max(0, hi - 1); $("#cmd").value = hist[hi] || ""; return; }
+  if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); $("#cmd").value = hist[hi] || ""; return; }
+  if (e.key !== "Enter") return; const v = $("#cmd").value.trim(); if (!v) return; hist.push(v); hi = hist.length; $("#cmd").value = "";
+  const r = await api("/api/agent", {message: v}); render(r.state); toast(r.answer.split("\n")[0].replace(/\[\[.*?\]\]/g, "")); showArtifacts(r.artifacts); loadLog();
+  if (r.route === "help") { tab("log"); $("#log").textContent = r.answer; }
+  const lc = [...(r.calls || [])].reverse().find(c => c.ok);
+  if (lc) { const full = await api("/api/result/" + lc.call_id); showResult(full);
+    if (["run_dfm", "shaft_analysis", "fea_static", "thermal_fea", "iso_fit", "plan_route", "bearing_select"].includes(full.tool)) tab("results");
+    if (full.tool === "make_drawing") tab("drawing"); if (full.tool === "generate_gcode") tab("gcode"); }
+};
+$("#cmd").oninput = () => { const t = TOOLS.find(t => t.name === $("#cmd").value.split(" ")[0] || t.aliases.includes($("#cmd").value.split(" ")[0]));
+  $("#cmdhint").textContent = t ? t.name + "(" + Object.keys(t.input_schema.properties || {}).join(", ") + ")" : ""; };
+
+function logLine(r) { $("#log").textContent = `${r.call_id} ${r.ok ? "✓" : "✗"} ${r.tool} ${r.summary || r.error?.message || ""} (${r.ms.toFixed(0)} ms)\n` + $("#log").textContent; }
+async function loadLog() { const l = await api("/api/log"); $("#log").textContent = l.reverse().map(r => `${r.call_id} ${r.ok ? "✓" : "✗"} ${r.tool} — ${r.summary || r.error?.message || ""} (${r.ms.toFixed(0)} ms)`).join("\n");
+}
+function tab(p) { document.querySelectorAll("#ptabs button").forEach(b => b.classList.toggle("on", b.dataset.p === p)); document.querySelectorAll(".pane").forEach(e => e.classList.toggle("on", e.id === "p-" + p)); }
+document.querySelectorAll("#ptabs button").forEach(b => b.onclick = () => tab(b.dataset.p));
+
+// ---------------------------------------------------------------- file menu
+$("#bNew").onclick = () => runTool("new_document", {name: prompt("Part name", "Part1") || "Part1", material: prompt("Material", "AISI_1045") || "AISI_1045"});
+$("#bSave").onclick = () => location.href = "/api/save";
+$("#bOpen").onclick = () => $("#fOpen").click();
+$("#fOpen").onchange = async e => { const fd = new FormData(); fd.append("file", e.target.files[0]); render(await (await fetch("/api/open", {method: "POST", body: fd})).json()); lastBox = null; };
+document.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { const r = await runTool("export_model", {fmt: b.dataset.x}); if (r?.artifact) location.href = "/api/artifact/" + r.artifact.id; });
+$("#bDxf").onclick = async () => { const r = await runTool("export_drawing", {fmt: "dxf"}); if (r?.artifact) location.href = "/api/artifact/" + r.artifact.id; };
+
+// ---------------------------------------------------------------- boot
+TOOLS = await api("/api/tools");
+$("#rtabs").innerHTML = CATS.map(([c, l]) => `<button data-c="${c}">${l} <span style="color:var(--mut);font-size:10px">${TOOLS.filter(t => t.category === c).length}</span></button>`).join("");
+document.querySelectorAll("#rtabs button").forEach(b => b.onclick = () => ribbon(b.dataset.c)); ribbon("model");
+$("#cmdlist").innerHTML = TOOLS.flatMap(t => [t.name, ...t.aliases]).map(n => `<option value="${n} ">`).join("");
+refresh(); loadLog();
+</script>
+</body>
+</html>

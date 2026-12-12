@@ -1,0 +1,143 @@
+{
+  "standard": "MED",
+  "family": "MMC",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-MMC-001",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The maximum material condition symbol Ⓜ shall be placed in the tolerance frame after the tolerance value, after the datum letter, or after both, as applicable.",
+      "checklist_line": "MMC symbol Ⓜ misplaced in tolerance frame",
+      "condition": "bool(it.get('has_mmc_symbol') and not it.get('has_modifier_at_tolerance') and not it.get('has_modifier_at_datum'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add place the Ⓜ symbol after the tolerance value or datum letter, or both"
+    },
+    {
+      "id": "MED-MMC-002",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The maximum material condition concept can only be applied to straightness, parallelism, squareness, angularity, position, concentricity, and symmetry.",
+      "checklist_line": "MMC symbol applied to an invalid characteristic",
+      "condition": "bool(it.get('has_mmc_symbol') and it.get('characteristic') not in ['straightness','parallelism','perpendicularity','angularity','position','concentricity','symmetry'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the MMC modifier; it cannot apply to this characteristic"
+    },
+    {
+      "id": "MED-MMC-003",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The MMC concept cannot be applied to flatness, roundness, cylindricity, profile of a line, profile of a surface, or run-out.",
+      "checklist_line": "MMC symbol applied to flatness, circularity, cylindricity, profile, or runout",
+      "condition": "bool(it.get('has_mmc_symbol') and it.get('characteristic') in ['flatness','circularity','cylindricity','profile_of_line','profile_of_surface','runout'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the MMC modifier; use RFS instead"
+    },
+    {
+      "id": "MED-MMC-004",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The least material condition symbol Ⓛ shall be placed after the tolerance value when the LMC principle is applied.",
+      "checklist_line": "LMC symbol Ⓛ misplaced or missing",
+      "condition": "bool(it.get('has_lmc_symbol') and not it.get('has_modifier_at_tolerance'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add place the Ⓛ symbol after the tolerance value"
+    },
+    {
+      "id": "MED-MMC-005",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The maximum material condition applies only to features whose size is specified by toleranced dimensions incorporating an axis or median plane.",
+      "checklist_line": "MMC applied to a feature without a size dimension having an axis or median plane",
+      "condition": "bool(it.get('has_mmc_symbol') and not it.get('feature_has_size_with_axis_or_median_plane'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the MMC modifier or add the size dimension"
+    },
+    {
+      "id": "MED-MMC-006",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a zero geometric tolerance is applied at MMC, the part shall be perfectly straight at the MMC limit, and the tolerance increases as the feature departs from MMC.",
+      "checklist_line": "Zero geometric tolerance at MMC not applied correctly",
+      "condition": "it.get('tolerance_value') == '0' and it.get('has_mmc_symbol') and not it.get('perfect_form_at_mmc')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add state that perfect form is required at MMC"
+    },
+    {
+      "id": "MED-MMC-007",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a geometrical tolerance is applied at MMC and the feature is manufactured away from MMC, the permitted geometrical error may increase by the amount of size departure, provided the design funct...",
+      "checklist_line": "Tolerance bonus not accounted for when feature is away from MMC",
+      "condition": "bool(it.get('has_mmc_symbol') and not it.get('tolerance_bonus_applied') and it.get('feature_departed_from_mmc'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the size departure to the tolerance value, or state that RFS applies"
+    },
+    {
+      "id": "MED-MMC-008",
+      "standard": "MED",
+      "family": "MMC",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.22",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Assembly clearance is increased if the actual sizes of mating features are finished away from MMC, or if errors of form or position are less than the specified geometrical control.",
+      "checklist_line": "Assembly clearance not analysed with worst-case MMC and geometric tolerance",
+      "condition": "bool(m['drawing'].get('has_mating_parts') and not m['drawing'].get('assembly_clearance_analysis_performed'))",
+      "feature_type": "sheet",
+      "suggestion": "Add perform a worst-case assembly check using MMC and the geometric tolerance"
+    }
+  ]
+}

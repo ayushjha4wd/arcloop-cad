@@ -1,0 +1,75 @@
+{
+  "standard": "MED",
+  "family": "BRG",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-BRG-001",
+      "standard": "MED",
+      "family": "BRG",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.28",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "requirement": "A rotating machine element shall be supported by two bearings: one locating bearing that fixes axial position and one non-locating bearing free to move axially.",
+      "checklist_line": "Shaft not supported by one locating and one non-locating bearing",
+      "condition": "bool(m['drawing'].get('has_bearing_arrangement') and not (m['drawing'].get('has_locating_bearing') and m['drawing'].get('has_non_locating_bearing')))",
+      "feature_type": "sheet",
+      "suggestion": "Add a locating bearing to fix axial position and a non-locating bearing to allow thermal expansion"
+    },
+    {
+      "id": "MED-BRG-002",
+      "standard": "MED",
+      "family": "BRG",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.28",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "requirement": "The locating bearing shall be axially secured on the shaft and in the housing in both directions.",
+      "checklist_line": "Locating bearing not axially secured in both directions",
+      "condition": "bool(m['drawing'].get('has_locating_bearing') and not m['drawing'].get('locating_bearing_secured_both_directions'))",
+      "feature_type": "sheet",
+      "suggestion": "Mark the locating bearing at both sides"
+    },
+    {
+      "id": "MED-BRG-003",
+      "standard": "MED",
+      "family": "BRG",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.28",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "requirement": "To avoid cross location, the non-locating bearing shall be capable of accommodating axial displacement arising from differential thermal expansion.",
+      "checklist_line": "Non-locating bearing cannot accommodate axial displacement",
+      "condition": "bool(m['drawing'].get('has_non_locating_bearing') and not m['drawing'].get('axial_displacement_provision'))",
+      "feature_type": "sheet",
+      "suggestion": "Add one ring of the non-locating bearing with a clearance fit"
+    },
+    {
+      "id": "MED-BRG-004",
+      "standard": "MED",
+      "family": "BRG",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.28",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "requirement": "Current practice for simplified representation of a rolling bearing on a drawing is the free-standing upright cross per ISO 8826-1.",
+      "checklist_line": "Bearing on drawing uses the former crossed-diagonal symbol",
+      "condition": "bool(m['drawing'].get('has_bearing_arrangement') and m['drawing'].get('bearing_symbol') == 'crossed_diagonal_former')",
+      "feature_type": "sheet",
+      "suggestion": "Replace with the ISO 8826-1 free-standing upright cross symbol"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "standard": "MED",
+  "family": "POS",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-POS-001",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "Theoretically exact dimensions shall be shown boxed on engineering drawings; they shall never be individually toleranced and must always be accompanied by a positional or zone tolerance.",
+      "checklist_line": "TED not boxed or missing positional tolerance",
+      "condition": "bool(it.get('is_ted') and (not it.get('is_in_rectangular_frame') or not it.get('has_positional_tolerance_accompanying')))",
+      "feature_type": "dimension",
+      "suggestion": "Add box the TED and add the positional tolerance"
+    },
+    {
+      "id": "MED-POS-002",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The practice of locating groups of features by positional tolerancing and their pattern location by coordinate tolerances is no longer recommended.",
+      "checklist_line": "Pattern located by coordinate tolerances instead of positional tolerancing",
+      "condition": "bool(m['drawing'].get('uses_coordinate_dimensioning') and m['drawing'].get('has_positional_tolerance_note'))",
+      "feature_type": "sheet",
+      "suggestion": "Add use TED with positional tolerancing instead of coordinate tolerancing"
+    },
+    {
+      "id": "MED-POS-003",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A positional tolerance zone is symmetrically disposed about its theoretically exact location.",
+      "checklist_line": "Positional tolerance zone not symmetrically disposed about TED",
+      "condition": "it.get('characteristic') == 'position' and not it.get('zone_symmetric_about_ted')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add centre the tolerance zone on the TED"
+    },
+    {
+      "id": "MED-POS-004",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Positional tolerancing shall not produce cumulative tolerances when dimensions are arranged in a chain; this is a primary advantage over coordinate tolerancing.",
+      "checklist_line": "Coordinate tolerancing produces cumulative tolerances where positional tolerancing could be used",
+      "condition": "bool(m['drawing'].get('uses_chain_dimensioning') and m['drawing'].get('has_positional_features'))",
+      "feature_type": "sheet",
+      "suggestion": "Add switch to positional tolerancing with TEDs"
+    },
+    {
+      "id": "MED-POS-005",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Positional tolerance zones can control squareness and parallelism.",
+      "checklist_line": "Positional tolerance not used to control squareness/parallelism where appropriate",
+      "condition": "it.get('characteristic') == 'position' and it.get('controls_squareness_or_parallelism') is False and it.get('could_control_squareness_or_parallelism')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add consider using a positional tolerance to control squareness and parallelism"
+    },
+    {
+      "id": "MED-POS-006",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "Specifying a circular tolerance zone to a feature located by positional tolerancing gives an increase of more than 57% in tolerance area compared with a square zone of equal width.",
+      "checklist_line": "Square positional tolerance zone used where circular zone would give more area",
+      "condition": "it.get('characteristic') == 'position' and it.get('tolerance_zone_shape') == 'square' and it.get('circular_zone_possible')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add consider using a circular tolerance zone to gain the 57% area advantage"
+    },
+    {
+      "id": "MED-POS-007",
+      "standard": "MED",
+      "family": "POS",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.23",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "Positional tolerancing permits the use of functional gauges to match the mating part, ensuring interchangeability without resorting to smaller position tolerances.",
+      "checklist_line": "Functional gauging not used where positional tolerancing would permit it",
+      "condition": "bool(m['drawing'].get('has_positional_features') and not m['drawing'].get('functional_gauging_used'))",
+      "feature_type": "sheet",
+      "suggestion": "Add consider using functional gauges to verify the positional tolerance"
+    }
+  ]
+}

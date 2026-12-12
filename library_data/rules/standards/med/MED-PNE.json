@@ -1,0 +1,432 @@
+{
+  "standard": "MED",
+  "family": "PNE",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-PNE-001",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "Pneumatic circuit diagrams shall use graphical symbols conforming to BS 1533.",
+      "checklist_line": "Pneumatic symbols not conforming to BS 1533",
+      "condition": "bool(m['drawing'].get('has_pneumatic_schematic') and m['drawing'].get('pneumatic_symbol_standard') != 'BS_1533')",
+      "feature_type": "sheet",
+      "suggestion": "Add BS 1533 graphical symbols or add a legend for any non-standard symbol"
+    },
+    {
+      "id": "MED-PNE-002",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "An AND function shall be implemented by two or more valves in series so that both must be operated before an output is given.",
+      "checklist_line": "AND function not implemented with valves in series",
+      "condition": "any(f['type'] == 'AND' and f.get('valves_in_series') is False for f in m.get('pneumatic_circuit').get('functions', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add the valves in series to create an AND function"
+    },
+    {
+      "id": "MED-PNE-003",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "An OR function shall be implemented using a shuttle valve so that either of two input signals can reach the same destination.",
+      "checklist_line": "OR function not using a shuttle valve",
+      "condition": "any(f['type'] == 'OR' and not f['uses_shuttle_valve'] for f in m.get('pneumatic_circuit').get('functions', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add a shuttle valve to implement the OR function"
+    },
+    {
+      "id": "MED-PNE-004",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "A NOT function shall be implemented by a normally open valve that gives an output only when the pilot signal is removed.",
+      "checklist_line": "NOT function not implemented with a normally open valve",
+      "condition": "any(f['type'] == 'NOT' and not f['uses_normally_open_valve'] for f in m.get('pneumatic_circuit').get('functions', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add a normally open valve for the NOT function"
+    },
+    {
+      "id": "MED-PNE-005",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "A MEMORY function shall be implemented by a double pressure operated 3-port valve that maintains its output after the signal is removed and resets only on a signal to the reset port.",
+      "checklist_line": "MEMORY function not implemented with a double pressure operated valve",
+      "condition": "any(f['type'] == 'MEMORY' and not f['uses_double_pilot_3_2'] for f in m.get('pneumatic_circuit').get('functions', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add a double pressure operated 3/2 valve for the MEMORY function"
+    },
+    {
+      "id": "MED-PNE-006",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "A time delay shall be implemented using a flow regulator and a 3/2 pilot operated pressure switch, optionally with a reservoir.",
+      "checklist_line": "Time delay circuit missing flow regulator, pressure switch, or reservoir sizing",
+      "condition": "any(f['type'] == 'TIME_DELAY' and (not f.get('has_flow_regulator') or not f.get('has_reservoir')) for f in m.get('pneumatic_circuit').get('functions', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add the flow regulator and reservoir; size the reservoir at approximately 100 cc for a 2–30 s delay"
+    },
+    {
+      "id": "MED-PNE-007",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "Each cylinder in a sequence shall have a control valve and two position-feedback valves: one proving the plus movement and one proving the minus movement.",
+      "checklist_line": "Cylinder in sequence missing plus/minus position feedback",
+      "condition": "any(not c['has_plus_minus_feedback'] or len(c['feedback_signals']) != 2 for c in m.get('pneumatic_circuit').get('cylinders', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add feedback valves for each end of cylinder travel"
+    },
+    {
+      "id": "MED-PNE-008",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "For a simple daisy-chain sequence, the proof-of-position signal resulting from the completion of each movement shall be connected to initiate the next movement.",
+      "checklist_line": "Sequence feedback signals not connected to the next command",
+      "condition": "bool(m['drawing'].get('has_pneumatic_schematic') and not m['pneumatic_circuit'].get('feedback_to_next_command_verified'))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add each position-feedback signal to the command of the next movement"
+    },
+    {
+      "id": "MED-PNE-009",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "A daisy-chain sequence requires that each cylinder returns in the same order it first moved; if not, a cascade system shall be used.",
+      "checklist_line": "Sequence with non-returning cylinder order not using cascade system",
+      "condition": "bool(m['drawing'].get('has_opposed_signals') and not m['drawing'].get('has_cascade_groups'))",
+      "feature_type": "sheet",
+      "suggestion": "Convert to a cascade system to avoid opposed signals"
+    },
+    {
+      "id": "MED-PNE-010",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "CRITICAL",
+      "requirement": "In a cascade system, the sequence shall be split into groups such that no cylinder letter appears more than once in any group; group numbers shall be given in Roman numerals.",
+      "checklist_line": "Cascade group contains a repeated cylinder letter",
+      "condition": "any(any(g.count(x) > 1 for x in g) for g in m.get('pneumatic_circuit').get('cascade_groups', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Reorder so no cylinder letter is repeated within a group"
+    },
+    {
+      "id": "MED-PNE-011",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "In a cascade system, the first function in each group shall be signalled directly by that group supply.",
+      "checklist_line": "Cascade first function not signalled by group supply",
+      "condition": "bool(m['drawing'].get('has_cascade_groups') and not m['pneumatic_circuit'].get('first_function_from_group_supply'))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add the group supply directly to the first command of the group"
+    },
+    {
+      "id": "MED-PNE-012",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "In a cascade system, the last trip valve to become operated in each group shall be supplied with main air and shall cause the next group to be selected.",
+      "checklist_line": "Last trip valve in group not selecting next group",
+      "condition": "bool(m['drawing'].get('has_cascade_groups') and not m['pneumatic_circuit'].get('last_valve_selects_next_group'))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add the last trip valve to the cascade valve pilot that selects the next group"
+    },
+    {
+      "id": "MED-PNE-013",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "In a cascade system, the RUN/END valve shall be placed in the line that selects group I so that an inadvertent operation of an uncovered trip valve will not cause an unwanted cylinder movement.",
+      "checklist_line": "RUN/END valve not placed in the group I supply line",
+      "condition": "bool(m['drawing'].get('has_cascade_groups') and m['pneumatic_circuit'].get('run_end_valve_location') != 'group_i_line')",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Move the RUN/END valve into the group I supply line"
+    },
+    {
+      "id": "MED-PNE-014",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "requirement": "In a cascade system the cascade valve shall be a single double pressure operated 5/2 valve so that only one group can be active at any time.",
+      "checklist_line": "Cascade valve not of type double pressure operated 5/2",
+      "condition": "bool(m['drawing'].get('has_cascade_groups') and not m['pneumatic_circuit'].get('cascade_valve_is_5_2_double_pilot'))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add a single double pressure operated 5/2 cascade valve"
+    },
+    {
+      "id": "MED-PNE-015",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "For systems more complicated than a simple cascade, electronic sequence or logic control (sequencer or PLC) shall be used.",
+      "checklist_line": "Complex pneumatic sequence not using electronic controller",
+      "condition": "m['drawing'].get('pneumatic_complexity') == 'beyond_cascade' and not m['drawing'].get('uses_electronic_controller')",
+      "feature_type": "sheet",
+      "suggestion": "Add a programmable sequencer or PLC for complex sequences"
+    },
+    {
+      "id": "MED-PNE-016",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "Inputs to an electronic controller indicating the completion of cylinder movement shall be provided by magnetic cylinder reed switches or, in environments with strong magnetic fields, by mechanical.",
+      "checklist_line": "Cylinder position sensing not indicated on the schematic",
+      "condition": "bool(m['drawing'].get('uses_electronic_controller') and not m['drawing'].get('cylinder_position_sensing_indicated'))",
+      "feature_type": "sheet",
+      "suggestion": "Add reed switches or limit switches to indicate cylinder position"
+    },
+    {
+      "id": "MED-PNE-017",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "requirement": "Components used in pneumatic systems shall be rated for the section in which they are used (generation, power actuation, or signal processing).",
+      "checklist_line": "Pneumatic component not rated for its circuit section",
+      "condition": "any(c.get('circuit_section') not in ['generation','power','signal'] for c in m.get('pneumatic_circuit').get('components', []))",
+      "feature_type": "pneumatic_component",
+      "suggestion": "Add each component to generation, power, or signal section"
+    },
+    {
+      "id": "MED-PNE-018",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "Hydraulic and pneumatic units shall be shown in the unoperated position in circuit diagrams.",
+      "checklist_line": "Pneumatic valve not shown in unoperated position",
+      "condition": "bool(it.get('is_pneumatic_valve') and not it['shown_in_unoperated_position'])",
+      "feature_type": "sheet",
+      "suggestion": "Redraw the valve in the unoperated position"
+    },
+    {
+      "id": "MED-PNE-019",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "The operating method of a pneumatic valve (push-button, lever, foot pedal, spring, etc.) shall be shown against the diagram of the state that it produces.",
+      "checklist_line": "Pneumatic valve operator symbol placed on the wrong side",
+      "condition": "bool(it.get('is_pneumatic_valve') and not it['operator_symbol_on_correct_side'])",
+      "feature_type": "sheet",
+      "suggestion": "Move the operator symbol to the correct side of the valve envelope"
+    },
+    {
+      "id": "MED-PNE-020",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "A 5/2 valve symbol shall show the valve envelope with three ports on one edge and two on the other; the internal flow paths shown shall match the current valve state, with the supply on port 1, exh...",
+      "checklist_line": "5/2 valve symbol ports or flow paths incorrect",
+      "condition": "bool(it.get('is_pneumatic_valve') and it['ports'] == 5 and it['positions'] == 2 and not it['port_numbers_shown'])",
+      "feature_type": "sheet",
+      "suggestion": "Add number the ports 1, 2, 3, 4, 5 in the standard positions"
+    },
+    {
+      "id": "MED-PNE-021",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "For a 3/2 valve symbol, port 1 is the normal inlet, port 2 the outlet, port 3 the exhaust; the valve end numbers 12 and 10 shall indicate which port is pressurized when the valve is operated from t...",
+      "checklist_line": "3/2 valve port numbering or end numbering incorrect",
+      "condition": "bool(it.get('is_pneumatic_valve') and it['ports'] == 3 and it['positions'] == 2 and not it['port_numbers_shown'])",
+      "feature_type": "sheet",
+      "suggestion": "Add number the ports 1, 2, 3 and use valve end numbers 12 and 10"
+    },
+    {
+      "id": "MED-PNE-022",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "requirement": "The symbol for a one-way flow regulator consists of a restrictor, an adjustable arrow, and a non-return valve in parallel, so that restriction applies in one direction only.",
+      "checklist_line": "Flow regulator symbol missing adjustable arrow or non-return valve",
+      "condition": "bool(it.get('is_flow_regulator') and not (it.get('has_restrictor') and it.get('has_adjustable_arrow') and it.get('has_non_return_valve')))",
+      "feature_type": "sheet",
+      "suggestion": "Add draw the full flow regulator symbol"
+    },
+    {
+      "id": "MED-PNE-023",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "requirement": "The conventional method to control the speed of a double-acting cylinder is to restrict the exhausting air, allowing full power on the driving side of the piston.",
+      "checklist_line": "Cylinder speed controlled by restricting the driving air instead of the exhaust air",
+      "condition": "it.get('is_pneumatic_valve') is False and it.get('is_cylinder_speed_control') and it.get('restricts_driving_air') and not it.get('restricts_exhaust_air')",
+      "feature_type": "sheet",
+      "suggestion": "Move the one-way flow regulator to the exhaust line"
+    },
+    {
+      "id": "MED-PNE-024",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "requirement": "Circuit symbols shall be drawn per BS 2917 (Fluid Power Systems and Components) and shall be functional only - connection, flow path, and function - without constructional details.",
+      "checklist_line": "Verify Circuit symbols shall be drawn per BS 2917 (Fluid Power Systems and Components) and",
+      "condition": "bool(not it['symbol_not_to_scale'] or not it['functional_only_no_constructional_detail'])",
+      "feature_type": "sheet",
+      "suggestion": "Redraw as a purely functional symbol to BS 2917"
+    },
+    {
+      "id": "MED-PNE-025",
+      "standard": "MED",
+      "family": "PNE",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.27",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "requirement": "Air flow shall be measured in cubic decimetres per second (dm³/s) at standard atmospheric conditions of 1013 mbar and 20 °C as specified in ISO 554.",
+      "checklist_line": "Air flow measured outside ISO 554 standard conditions",
+      "condition": "bool(m['drawing'].get('is_pneumatic_circuit_diagram') and m['drawing'].get('air_flow_standard') != 'ISO_554')",
+      "feature_type": "sheet",
+      "suggestion": "Add use ISO 554 standard conditions (1013 mbar, 20 °C) for air flow"
+    }
+  ]
+}

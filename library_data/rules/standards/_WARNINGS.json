@@ -1,0 +1,3671 @@
+{
+  "renumbered": [
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-005",
+      "new_id": "ASME-Y14.5-2009-004",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-006",
+      "new_id": "ASME-Y14.5-2009-005",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-007",
+      "new_id": "ASME-Y14.5-2009-006",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-008",
+      "new_id": "ASME-Y14.5-2009-007",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-009",
+      "new_id": "ASME-Y14.5-2009-008",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-010",
+      "new_id": "ASME-Y14.5-2009-009",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-011",
+      "new_id": "ASME-Y14.5-2009-010",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-012",
+      "new_id": "ASME-Y14.5-2009-011",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-013",
+      "new_id": "ASME-Y14.5-2009-012",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-014",
+      "new_id": "ASME-Y14.5-2009-013",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-015",
+      "new_id": "ASME-Y14.5-2009-014",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-016",
+      "new_id": "ASME-Y14.5-2009-015",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-018",
+      "new_id": "ASME-Y14.5-2009-016",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-001",
+      "new_id": "ASME-Y14.5-2018-001",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-002",
+      "new_id": "ASME-Y14.5-2018-002",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-003",
+      "new_id": "ASME-Y14.5-2018-003",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-004",
+      "new_id": "ASME-Y14.5-2018-004",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-005",
+      "new_id": "ASME-Y14.5-2018-005",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-006",
+      "new_id": "ASME-Y14.5-2018-006",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-007",
+      "new_id": "ASME-Y14.5-2018-007",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-008",
+      "new_id": "ASME-Y14.5-2018-008",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-009",
+      "new_id": "ASME-Y14.5-2018-009",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-010",
+      "new_id": "ASME-Y14.5-2018-010",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-011",
+      "new_id": "ASME-Y14.5-2018-011",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-012",
+      "new_id": "ASME-Y14.5-2018-012",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-013",
+      "new_id": "ASME-Y14.5-2018-013",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-014",
+      "new_id": "ASME-Y14.5-2018-014",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-015",
+      "new_id": "ASME-Y14.5-2018-015",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-016",
+      "new_id": "ASME-Y14.5-2018-016",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-017",
+      "new_id": "ASME-Y14.5-2018-017",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-018",
+      "new_id": "ASME-Y14.5-2018-018",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-019",
+      "new_id": "ASME-Y14.5-2018-019",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-020",
+      "new_id": "ASME-Y14.5-2018-020",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-021",
+      "new_id": "ASME-Y14.5-2018-021",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-022",
+      "new_id": "ASME-Y14.5-2018-022",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-023",
+      "new_id": "ASME-Y14.5-2018-023",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-024",
+      "new_id": "ASME-Y14.5-2018-024",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-025",
+      "new_id": "ASME-Y14.5-2018-025",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-026",
+      "new_id": "ASME-Y14.5-2018-026",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_12e128.json",
+      "old_id": "ASME-Y14.5-027",
+      "new_id": "ASME-Y14.5-2018-027",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_1c5ac4.json",
+      "old_id": "ASME-Y14.5-001",
+      "new_id": "ASME-Y14.5-2018-028",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_1c5ac4.json",
+      "old_id": "ASME-Y14.5-002",
+      "new_id": "ASME-Y14.5-2018-029",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-065",
+      "new_id": "ASME-Y14.5-2018-030",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-066",
+      "new_id": "ASME-Y14.5-2018-031",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-067",
+      "new_id": "ASME-Y14.5-2018-032",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-068",
+      "new_id": "ASME-Y14.5-2018-033",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-069",
+      "new_id": "ASME-Y14.5-2018-034",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-070",
+      "new_id": "ASME-Y14.5-2018-035",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-071",
+      "new_id": "ASME-Y14.5-2018-036",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-072",
+      "new_id": "ASME-Y14.5-2018-037",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-073",
+      "new_id": "ASME-Y14.5-2018-038",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-074",
+      "new_id": "ASME-Y14.5-2018-039",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-075",
+      "new_id": "ASME-Y14.5-2018-040",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-076",
+      "new_id": "ASME-Y14.5-2018-041",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-077",
+      "new_id": "ASME-Y14.5-2018-042",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-079",
+      "new_id": "ASME-Y14.5-2018-043",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-080",
+      "new_id": "ASME-Y14.5-2018-044",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-081",
+      "new_id": "ASME-Y14.5-2018-045",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-082",
+      "new_id": "ASME-Y14.5-2018-046",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-083",
+      "new_id": "ASME-Y14.5-2018-047",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-084",
+      "new_id": "ASME-Y14.5-2018-048",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-001",
+      "new_id": "ASME-Y14.5-2018-049",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-002",
+      "new_id": "ASME-Y14.5-2018-050",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-003",
+      "new_id": "ASME-Y14.5-2018-051",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-004",
+      "new_id": "ASME-Y14.5-2018-052",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-005",
+      "new_id": "ASME-Y14.5-2018-053",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-007",
+      "new_id": "ASME-Y14.5-2018-054",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-008",
+      "new_id": "ASME-Y14.5-2018-055",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-011",
+      "new_id": "ASME-Y14.5-2018-056",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-012",
+      "new_id": "ASME-Y14.5-2018-057",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-013",
+      "new_id": "ASME-Y14.5-2018-058",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-015",
+      "new_id": "ASME-Y14.5-2018-059",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-016",
+      "new_id": "ASME-Y14.5-2018-060",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-017",
+      "new_id": "ASME-Y14.5-2018-061",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-018",
+      "new_id": "ASME-Y14.5-2018-062",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-020",
+      "new_id": "ASME-Y14.5-2018-063",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-021",
+      "new_id": "ASME-Y14.5-2018-064",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-022",
+      "new_id": "ASME-Y14.5-2018-065",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-023",
+      "new_id": "ASME-Y14.5-2018-066",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-024",
+      "new_id": "ASME-Y14.5-2018-067",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-026",
+      "new_id": "ASME-Y14.5-2018-068",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-028",
+      "new_id": "ASME-Y14.5-2018-069",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-029",
+      "new_id": "ASME-Y14.5-2018-070",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "old_id": "ASME-Y14.5-030",
+      "new_id": "ASME-Y14.5-2018-071",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-085",
+      "new_id": "ASME-Y14.5-2018-072",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-086",
+      "new_id": "ASME-Y14.5-2018-073",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-087",
+      "new_id": "ASME-Y14.5-2018-074",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-088",
+      "new_id": "ASME-Y14.5-2018-075",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-089",
+      "new_id": "ASME-Y14.5-2018-076",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-090",
+      "new_id": "ASME-Y14.5-2018-077",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-091",
+      "new_id": "ASME-Y14.5-2018-078",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-092",
+      "new_id": "ASME-Y14.5-2018-079",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-093",
+      "new_id": "ASME-Y14.5-2018-080",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-094",
+      "new_id": "ASME-Y14.5-2018-081",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-095",
+      "new_id": "ASME-Y14.5-2018-082",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-096",
+      "new_id": "ASME-Y14.5-2018-083",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-097",
+      "new_id": "ASME-Y14.5-2018-084",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-098",
+      "new_id": "ASME-Y14.5-2018-085",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-099",
+      "new_id": "ASME-Y14.5-2018-086",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_d903c1.json",
+      "old_id": "ASME-Y14.5-100",
+      "new_id": "ASME-Y14.5-2018-087",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-030",
+      "new_id": "ASME-Y14.5-2018-088",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-031",
+      "new_id": "ASME-Y14.5-2018-089",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-032",
+      "new_id": "ASME-Y14.5-2018-090",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-033",
+      "new_id": "ASME-Y14.5-2018-091",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-034",
+      "new_id": "ASME-Y14.5-2018-092",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-037",
+      "new_id": "ASME-Y14.5-2018-093",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-040",
+      "new_id": "ASME-Y14.5-2018-094",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-041",
+      "new_id": "ASME-Y14.5-2018-095",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-042",
+      "new_id": "ASME-Y14.5-2018-096",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-043",
+      "new_id": "ASME-Y14.5-2018-097",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-044",
+      "new_id": "ASME-Y14.5-2018-098",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-045",
+      "new_id": "ASME-Y14.5-2018-099",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-046",
+      "new_id": "ASME-Y14.5-2018-100",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-047",
+      "new_id": "ASME-Y14.5-2018-101",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-048",
+      "new_id": "ASME-Y14.5-2018-102",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-049",
+      "new_id": "ASME-Y14.5-2018-103",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-050",
+      "new_id": "ASME-Y14.5-2018-104",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-051",
+      "new_id": "ASME-Y14.5-2018-105",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-052",
+      "new_id": "ASME-Y14.5-2018-106",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-053",
+      "new_id": "ASME-Y14.5-2018-107",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-054",
+      "new_id": "ASME-Y14.5-2018-108",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-055",
+      "new_id": "ASME-Y14.5-2018-109",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-056",
+      "new_id": "ASME-Y14.5-2018-110",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-057",
+      "new_id": "ASME-Y14.5-2018-111",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-058",
+      "new_id": "ASME-Y14.5-2018-112",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-059",
+      "new_id": "ASME-Y14.5-2018-113",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-060",
+      "new_id": "ASME-Y14.5-2018-114",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-061",
+      "new_id": "ASME-Y14.5-2018-115",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-062",
+      "new_id": "ASME-Y14.5-2018-116",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-063",
+      "new_id": "ASME-Y14.5-2018-117",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_eb1655.json",
+      "old_id": "ASME-Y14.5-064",
+      "new_id": "ASME-Y14.5-2018-118",
+      "reason": "edition-segment"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-101",
+      "new_id": "MED-DIM-001",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-102",
+      "new_id": "MED-DIM-002",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-103",
+      "new_id": "MED-DIM-003",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-104",
+      "new_id": "MED-DIM-004",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-105",
+      "new_id": "MED-DIM-005",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-106",
+      "new_id": "MED-DIM-006",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-107",
+      "new_id": "MED-DIM-007",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-108",
+      "new_id": "MED-DIM-008",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-109",
+      "new_id": "MED-DIM-009",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-110",
+      "new_id": "MED-DIM-010",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-111",
+      "new_id": "MED-DIM-011",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-112",
+      "new_id": "MED-DIM-012",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-113",
+      "new_id": "MED-DIM-013",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-114",
+      "new_id": "MED-DIM-014",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-115",
+      "new_id": "MED-DIM-015",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-116",
+      "new_id": "MED-DIM-016",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-117",
+      "new_id": "MED-DIM-017",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-118",
+      "new_id": "MED-DIM-018",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-119",
+      "new_id": "MED-DIM-019",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-120",
+      "new_id": "MED-DIM-020",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-121",
+      "new_id": "MED-DIM-021",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-122",
+      "new_id": "MED-DIM-022",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-123",
+      "new_id": "MED-DIM-023",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-124",
+      "new_id": "MED-DIM-024",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-125",
+      "new_id": "MED-DIM-025",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-126",
+      "new_id": "MED-DIM-026",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-127",
+      "new_id": "MED-DIM-027",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-128",
+      "new_id": "MED-DIM-028",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-129",
+      "new_id": "MED-DIM-029",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-130",
+      "new_id": "MED-DIM-030",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-131",
+      "new_id": "MED-DIM-031",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-132",
+      "new_id": "MED-DIM-032",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-133",
+      "new_id": "MED-DIM-033",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-134",
+      "new_id": "MED-DIM-034",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-135",
+      "new_id": "MED-DIM-035",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-136",
+      "new_id": "MED-DIM-036",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-137",
+      "new_id": "MED-DIM-037",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-138",
+      "new_id": "MED-DIM-038",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_11e0ca.json",
+      "old_id": "MED-DIM-139",
+      "new_id": "MED-DIM-039",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-DIM-001",
+      "new_id": "MED-DIM-040",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-DIM-002",
+      "new_id": "MED-DIM-041",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-DIM-003",
+      "new_id": "MED-DIM-042",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-003",
+      "new_id": "MED-GDT-002",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-004",
+      "new_id": "MED-GDT-003",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-005",
+      "new_id": "MED-GDT-004",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-006",
+      "new_id": "MED-GDT-005",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-007",
+      "new_id": "MED-GDT-006",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-008",
+      "new_id": "MED-GDT-007",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-009",
+      "new_id": "MED-GDT-008",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-010",
+      "new_id": "MED-GDT-009",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-011",
+      "new_id": "MED-GDT-010",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-012",
+      "new_id": "MED-GDT-011",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-013",
+      "new_id": "MED-GDT-012",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-014",
+      "new_id": "MED-GDT-013",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-015",
+      "new_id": "MED-GDT-014",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-LW-016",
+      "new_id": "MED-LW-015",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-LW-017",
+      "new_id": "MED-LW-016",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-LW-018",
+      "new_id": "MED-LW-017",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-LW-019",
+      "new_id": "MED-LW-018",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-101",
+      "new_id": "MED-PNE-018",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-102",
+      "new_id": "MED-PNE-019",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-103",
+      "new_id": "MED-PNE-020",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-104",
+      "new_id": "MED-PNE-021",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-105",
+      "new_id": "MED-PNE-022",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-106",
+      "new_id": "MED-PNE-023",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-107",
+      "new_id": "MED-PNE-024",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_622015.json",
+      "old_id": "MED-PNE-108",
+      "new_id": "MED-PNE-025",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-008",
+      "new_id": "MED-SEC-007",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-010",
+      "new_id": "MED-SEC-008",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-011",
+      "new_id": "MED-SEC-009",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-012",
+      "new_id": "MED-SEC-010",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-014",
+      "new_id": "MED-SEC-011",
+      "reason": "collision"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-016",
+      "new_id": "MED-SEC-012",
+      "reason": "collision"
+    },
+    {
+      "source_file": "ASME-Y14.5-2009",
+      "old_id": "ASME-Y14.5-2009-014",
+      "new_id": "ASME-Y14.5-2009-013",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2009",
+      "old_id": "ASME-Y14.5-2009-015",
+      "new_id": "ASME-Y14.5-2009-014",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2009",
+      "old_id": "ASME-Y14.5-2009-016",
+      "new_id": "ASME-Y14.5-2009-015",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-045",
+      "new_id": "ASME-Y14.5-2018-044",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-046",
+      "new_id": "ASME-Y14.5-2018-045",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-047",
+      "new_id": "ASME-Y14.5-2018-046",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-048",
+      "new_id": "ASME-Y14.5-2018-047",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-049",
+      "new_id": "ASME-Y14.5-2018-048",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-050",
+      "new_id": "ASME-Y14.5-2018-049",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-051",
+      "new_id": "ASME-Y14.5-2018-050",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-052",
+      "new_id": "ASME-Y14.5-2018-051",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-053",
+      "new_id": "ASME-Y14.5-2018-052",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-054",
+      "new_id": "ASME-Y14.5-2018-053",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-055",
+      "new_id": "ASME-Y14.5-2018-054",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-056",
+      "new_id": "ASME-Y14.5-2018-055",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-057",
+      "new_id": "ASME-Y14.5-2018-056",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-058",
+      "new_id": "ASME-Y14.5-2018-057",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-059",
+      "new_id": "ASME-Y14.5-2018-058",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-060",
+      "new_id": "ASME-Y14.5-2018-059",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-061",
+      "new_id": "ASME-Y14.5-2018-060",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-062",
+      "new_id": "ASME-Y14.5-2018-061",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-063",
+      "new_id": "ASME-Y14.5-2018-062",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-064",
+      "new_id": "ASME-Y14.5-2018-063",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-065",
+      "new_id": "ASME-Y14.5-2018-064",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-066",
+      "new_id": "ASME-Y14.5-2018-065",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-067",
+      "new_id": "ASME-Y14.5-2018-066",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-068",
+      "new_id": "ASME-Y14.5-2018-067",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-069",
+      "new_id": "ASME-Y14.5-2018-068",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-070",
+      "new_id": "ASME-Y14.5-2018-069",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-071",
+      "new_id": "ASME-Y14.5-2018-070",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-072",
+      "new_id": "ASME-Y14.5-2018-071",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-074",
+      "new_id": "ASME-Y14.5-2018-072",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-075",
+      "new_id": "ASME-Y14.5-2018-073",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-076",
+      "new_id": "ASME-Y14.5-2018-074",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-077",
+      "new_id": "ASME-Y14.5-2018-075",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-078",
+      "new_id": "ASME-Y14.5-2018-076",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-079",
+      "new_id": "ASME-Y14.5-2018-077",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-080",
+      "new_id": "ASME-Y14.5-2018-078",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-081",
+      "new_id": "ASME-Y14.5-2018-079",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-082",
+      "new_id": "ASME-Y14.5-2018-080",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-083",
+      "new_id": "ASME-Y14.5-2018-081",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-084",
+      "new_id": "ASME-Y14.5-2018-082",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-085",
+      "new_id": "ASME-Y14.5-2018-083",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-086",
+      "new_id": "ASME-Y14.5-2018-084",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-087",
+      "new_id": "ASME-Y14.5-2018-085",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-088",
+      "new_id": "ASME-Y14.5-2018-086",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-089",
+      "new_id": "ASME-Y14.5-2018-087",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-090",
+      "new_id": "ASME-Y14.5-2018-088",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-091",
+      "new_id": "ASME-Y14.5-2018-089",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-092",
+      "new_id": "ASME-Y14.5-2018-090",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-093",
+      "new_id": "ASME-Y14.5-2018-091",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-097",
+      "new_id": "ASME-Y14.5-2018-092",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-098",
+      "new_id": "ASME-Y14.5-2018-093",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-099",
+      "new_id": "ASME-Y14.5-2018-094",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-100",
+      "new_id": "ASME-Y14.5-2018-095",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-101",
+      "new_id": "ASME-Y14.5-2018-096",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-102",
+      "new_id": "ASME-Y14.5-2018-097",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-103",
+      "new_id": "ASME-Y14.5-2018-098",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-104",
+      "new_id": "ASME-Y14.5-2018-099",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-105",
+      "new_id": "ASME-Y14.5-2018-100",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-106",
+      "new_id": "ASME-Y14.5-2018-101",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-107",
+      "new_id": "ASME-Y14.5-2018-102",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-108",
+      "new_id": "ASME-Y14.5-2018-103",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-109",
+      "new_id": "ASME-Y14.5-2018-104",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-110",
+      "new_id": "ASME-Y14.5-2018-105",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-111",
+      "new_id": "ASME-Y14.5-2018-106",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-112",
+      "new_id": "ASME-Y14.5-2018-107",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-113",
+      "new_id": "ASME-Y14.5-2018-108",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-114",
+      "new_id": "ASME-Y14.5-2018-109",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-115",
+      "new_id": "ASME-Y14.5-2018-110",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-118",
+      "new_id": "ASME-Y14.5-2018-111",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-011",
+      "new_id": "ISO-129-1-009",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-012",
+      "new_id": "ISO-129-1-010",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-013",
+      "new_id": "ISO-129-1-011",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-014",
+      "new_id": "ISO-129-1-012",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-015",
+      "new_id": "ISO-129-1-013",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-016",
+      "new_id": "ISO-129-1-014",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-017",
+      "new_id": "ISO-129-1-015",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-019",
+      "new_id": "ISO-129-1-016",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-020",
+      "new_id": "ISO-129-1-017",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-021",
+      "new_id": "ISO-129-1-018",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-022",
+      "new_id": "ISO-129-1-019",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-023",
+      "new_id": "ISO-129-1-020",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-024",
+      "new_id": "ISO-129-1-021",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-025",
+      "new_id": "ISO-129-1-022",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-026",
+      "new_id": "ISO-129-1-023",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-027",
+      "new_id": "ISO-129-1-024",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-028",
+      "new_id": "ISO-129-1-025",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-029",
+      "new_id": "ISO-129-1-026",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-030",
+      "new_id": "ISO-129-1-027",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-031",
+      "new_id": "ISO-129-1-028",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-032",
+      "new_id": "ISO-129-1-029",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-033",
+      "new_id": "ISO-129-1-030",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-034",
+      "new_id": "ISO-129-1-031",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-035",
+      "new_id": "ISO-129-1-032",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-036",
+      "new_id": "ISO-129-1-033",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-037",
+      "new_id": "ISO-129-1-034",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-038",
+      "new_id": "ISO-129-1-035",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-039",
+      "new_id": "ISO-129-1-036",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-040",
+      "new_id": "ISO-129-1-037",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-041",
+      "new_id": "ISO-129-1-038",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-042",
+      "new_id": "ISO-129-1-039",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-043",
+      "new_id": "ISO-129-1-040",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-044",
+      "new_id": "ISO-129-1-041",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-046",
+      "new_id": "ISO-129-1-042",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-047",
+      "new_id": "ISO-129-1-043",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-048",
+      "new_id": "ISO-129-1-044",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-049",
+      "new_id": "ISO-129-1-045",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-050",
+      "new_id": "ISO-129-1-046",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-051",
+      "new_id": "ISO-129-1-047",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-052",
+      "new_id": "ISO-129-1-048",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-053",
+      "new_id": "ISO-129-1-049",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-054",
+      "new_id": "ISO-129-1-050",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-055",
+      "new_id": "ISO-129-1-051",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-056",
+      "new_id": "ISO-129-1-052",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-007",
+      "new_id": "KSC-GP-435-005",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-011",
+      "new_id": "KSC-GP-435-006",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-012",
+      "new_id": "KSC-GP-435-007",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-013",
+      "new_id": "KSC-GP-435-008",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-014",
+      "new_id": "KSC-GP-435-009",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-015",
+      "new_id": "KSC-GP-435-010",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-016",
+      "new_id": "KSC-GP-435-011",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-017",
+      "new_id": "KSC-GP-435-012",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-018",
+      "new_id": "KSC-GP-435-013",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-019",
+      "new_id": "KSC-GP-435-014",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-020",
+      "new_id": "KSC-GP-435-015",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-021",
+      "new_id": "KSC-GP-435-016",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-022",
+      "new_id": "KSC-GP-435-017",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-023",
+      "new_id": "KSC-GP-435-018",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-024",
+      "new_id": "KSC-GP-435-019",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-025",
+      "new_id": "KSC-GP-435-020",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-026",
+      "new_id": "KSC-GP-435-021",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-028",
+      "new_id": "KSC-GP-435-022",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-029",
+      "new_id": "KSC-GP-435-023",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-030",
+      "new_id": "KSC-GP-435-024",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-031",
+      "new_id": "KSC-GP-435-025",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-032",
+      "new_id": "KSC-GP-435-026",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-033",
+      "new_id": "KSC-GP-435-027",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-036",
+      "new_id": "KSC-GP-435-028",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-038",
+      "new_id": "KSC-GP-435-029",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-039",
+      "new_id": "KSC-GP-435-030",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-040",
+      "new_id": "KSC-GP-435-031",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-041",
+      "new_id": "KSC-GP-435-032",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-042",
+      "new_id": "KSC-GP-435-033",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-043",
+      "new_id": "KSC-GP-435-034",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-044",
+      "new_id": "KSC-GP-435-035",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-045",
+      "new_id": "KSC-GP-435-036",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-033",
+      "new_id": "MED-DIM-029",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-040",
+      "new_id": "MED-DIM-030",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-041",
+      "new_id": "MED-DIM-031",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-042",
+      "new_id": "MED-DIM-032",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-005",
+      "new_id": "MED-GP-004",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-006",
+      "new_id": "MED-GP-005",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-007",
+      "new_id": "MED-GP-006",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-008",
+      "new_id": "MED-GP-007",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-ISO",
+      "old_id": "MED-ISO-002",
+      "new_id": "MED-ISO-001",
+      "reason": "gap-close"
+    },
+    {
+      "source_file": "MED-ISO",
+      "old_id": "MED-ISO-003",
+      "new_id": "MED-ISO-002",
+      "reason": "gap-close"
+    }
+  ],
+  "dropped_stubs": [
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-004",
+      "condition": "False"
+    },
+    {
+      "source_file": "deepseek_json_20261013_27bba4.json",
+      "old_id": "ASME-Y14.5-2009-017",
+      "condition": "False"
+    }
+  ],
+  "dropped_incomplete": [
+    {
+      "id": "ASME-Y14.5-078",
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "reason": "unparseable_condition: forbidden_call_range"
+    },
+    {
+      "id": "ASME-Y14.5-006",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-009",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-010",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_call_set"
+    },
+    {
+      "id": "ASME-Y14.5-014",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_call_set"
+    },
+    {
+      "id": "ASME-Y14.5-019",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-025",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-027",
+      "source_file": "deepseek_json_20261013_8b27a1.json",
+      "reason": "unparseable_condition: slice_not_allowed"
+    },
+    {
+      "id": "ASME-Y14.5-028",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-029",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-035",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-036",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-038",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_node_ListComp"
+    },
+    {
+      "id": "ASME-Y14.5-039",
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "reason": "unparseable_condition: forbidden_call_set"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-LW-015",
+      "reason": "unknown-top:character_specs",
+      "condition": "any(ch.get('height_mm') is not None and ch['height_mm'] < ch.get('min_for_application', 2.5) for ch in m.get('character_specs', []))"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-007",
+      "reason": "unknown-top:section_features",
+      "condition": "any(w.get('is_thin_web') and w.get('is_hatched') for w in m.get('section_features', []))"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-009",
+      "reason": "call:enumerate",
+      "condition": "any(a['angle_degrees'] == b['angle_degrees'] for i, a in enumerate(m.get('hatching', [])) for j, b in enumerate(m.get('hatching', [])) if i < j and a.get('is_ad"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-013",
+      "reason": "unknown-top:thin_sections",
+      "condition": "any(t.get('is_thin_section') and (not t.get('filled_black') or (t.get('is_adjacent') and not t.get('has_separating_gap'))) for t in m.get('thin_sections', []))"
+    },
+    {
+      "source_file": "deepseek_json_20261013_acb717.json",
+      "old_id": "MED-SEC-015",
+      "reason": "unknown-top:components",
+      "condition": "any(c.get('kind') in ['nut','bolt','washer','rivet','pin','key','ball','roller','spoke'] and c.get('is_sectioned') and c.get('on_cutting_plane') for c in m.get("
+    },
+    {
+      "source_file": "deepseek_json_20261013_e6aace.json",
+      "old_id": "MED-GDT-002",
+      "reason": "method:startswith",
+      "condition": "it.get('tolerance_zone_shape') == 'cylinder' and not it.get('tolerance_value', '').startswith('⌀') or it.get('tolerance_zone_shape') == 'sphere' and not it.get("
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-035",
+      "reason": "node:ListComp",
+      "condition": "it['datum_role'] == 'primary' and it['axis_from_targets'] and (len([t for t in m['datum_targets'] if t['datum_label'] == it['label']]) != 6)"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-036",
+      "reason": "node:ListComp",
+      "condition": "it['datum_role'] == 'secondary' and it['axis_from_targets'] and (len([t for t in m['datum_targets'] if t['datum_label'] == it['label']]) != 3)"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-038",
+      "reason": "node:ListComp",
+      "condition": "len([g for g in m['gdt_frames'] if g['symbol'] in ['position','profile_of_surface','profile_of_line'] and len(g['datum_refs']) > 0]) >= 2 and (not m['sheet']['s"
+    },
+    {
+      "source_file": "deepseek_json_20261013_e431b7.json",
+      "old_id": "ASME-Y14.5-039",
+      "reason": "call:set",
+      "condition": "(not m['sheet']['sep_reqt_notation']) and len(set(tuple(g['datum_refs']) for g in m['gdt_frames'] if g['symbol'] in ['position','profile_of_surface','profile_of"
+    },
+    {
+      "source_file": "deepseek_json_20261013_260a9f.json",
+      "old_id": "ASME-Y14.5-078",
+      "reason": "call:range",
+      "condition": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_composite'] and it['segment_values'] is not None and any(it['segment_values'][i] <= it['segm"
+    },
+    {
+      "source_file": "ASME-Y14.5-2009",
+      "old_id": "ASME-Y14.5-2009-013",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-044",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-073",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-094",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-095",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-096",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-116",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ASME-Y14.5-2018",
+      "old_id": "ASME-Y14.5-2018-117",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-009",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-010",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-018",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "ISO-129-1-2018",
+      "old_id": "ISO-129-1-045",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-005",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-006",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-008",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-009",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-010",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-027",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-034",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-035",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "KSC-GP-435-H-1",
+      "old_id": "KSC-GP-435-037",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-029",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-030",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-031",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-032",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-034",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-035",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-036",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-037",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-038",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-DIM",
+      "old_id": "MED-DIM-039",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-004",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-GP",
+      "old_id": "MED-GP-009",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-ISO",
+      "old_id": "MED-ISO-001",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-THR",
+      "old_id": "MED-THR-009",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-THR",
+      "old_id": "MED-THR-010",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-THR",
+      "old_id": "MED-THR-011",
+      "reason": "sandbox-eval-failed"
+    },
+    {
+      "source_file": "MED-THR",
+      "old_id": "MED-THR-012",
+      "reason": "sandbox-eval-failed"
+    }
+  ],
+  "condition_rewrites": [
+    {
+      "id": "ASME-Y14.5-001",
+      "before": "it['label'] in ['I','O','Q']",
+      "after": "it['label'] in ['I', 'O', 'Q']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-002",
+      "before": "any(g['label'] == it['label'] and g['id'] != it['id'] for g in m['datums'])",
+      "after": "any((g['label'] == it['label'] and g['id'] != it['id'] for g in m['datums']))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-003",
+      "before": "it['attached_to'] in ['center_line','center_plane','axis']",
+      "after": "it['attached_to'] in ['center_line', 'center_plane', 'axis']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-005",
+      "before": "it['symbol'] not in ['straightness','flatness','circularity','cylindricity','profile_of_line','profile_of_surface','angularity','perpendicularity','parallelism','position','circular_runout','total_runout'] or it['value'] is None",
+      "after": "it['symbol'] not in ['straightness', 'flatness', 'circularity', 'cylindricity', 'profile_of_line', 'profile_of_surface', 'angularity', 'perpendicularity', 'parallelism', 'position', 'circular_runout', 'total_runout'] or it['value'] is None",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-006",
+      "before": "it['is_composite'] and (it['symbol'] not in ['position','profile_of_surface','profile_of_line'] or (it['segment_count'] is not None and it['segment_count'] < 2))",
+      "after": "it['is_composite'] and (it['symbol'] not in ['position', 'profile_of_surface', 'profile_of_line'] or (it['segment_count'] is not None and it['segment_count'] < 2))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-007",
+      "before": "it['symbol'] in ['circular_runout','total_runout','profile_of_line','profile_of_surface','circularity','cylindricity'] and it['material_condition'] in ['MMC','LMC']",
+      "after": "it['symbol'] in ['circular_runout', 'total_runout', 'profile_of_line', 'profile_of_surface', 'circularity', 'cylindricity'] and it['material_condition'] in ['MMC', 'LMC']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-012",
+      "before": "it['projected_zone'] and it['symbol'] not in ['position','angularity','perpendicularity','parallelism']",
+      "after": "it['projected_zone'] and it['symbol'] not in ['position', 'angularity', 'perpendicularity', 'parallelism']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-013",
+      "before": "it['all_over'] and it['symbol'] not in ['profile_of_line','profile_of_surface']",
+      "after": "it['all_over'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-014",
+      "before": "it['all_around'] and it['symbol'] not in ['profile_of_line','profile_of_surface']",
+      "after": "it['all_around'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-015",
+      "before": "it['dynamic_profile'] and it['symbol'] not in ['profile_of_line','profile_of_surface']",
+      "after": "it['dynamic_profile'] and it['symbol'] not in ['profile_of_line', 'profile_of_surface']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-016",
+      "before": "it['material_condition'] in ['MMB','LMB','RMB']",
+      "after": "it['material_condition'] in ['MMB', 'LMB', 'RMB']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-017",
+      "before": "it['material_condition'] in ['MMC','LMC']",
+      "after": "it['material_condition'] in ['MMC', 'LMC']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-020",
+      "before": "m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'bilateral' and it['tol_plus_decimal_places'] is not None and it['tol_minus_decimal_places'] is not None and it['tol_plus_decimal_places'] != it['tol_minus_decimal_places']",
+      "after": "m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'bilateral' and (it['tol_plus_decimal_places'] is not None) and (it['tol_minus_decimal_places'] is not None) and (it['tol_plus_decimal_places'] != it['tol_minus_decimal_places'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-021",
+      "before": "m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'limits' and it['limit_max_decimal_places'] is not None and it['limit_min_decimal_places'] is not None and it['limit_max_decimal_places'] != it['limit_min_decimal_places']",
+      "after": "m['sheet']['default_units'] == 'mm' and it['tolerance_style'] == 'limits' and (it['limit_max_decimal_places'] is not None) and (it['limit_min_decimal_places'] is not None) and (it['limit_max_decimal_places'] != it['limit_min_decimal_places'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-022",
+      "before": "m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'bilateral' and it['tol_plus_decimal_places'] is not None and it['tol_minus_decimal_places'] is not None and (it['decimal_places'] != it['tol_plus_decimal_places'] or it['decimal_places'] != it['tol_minus_decimal_places'])",
+      "after": "m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'bilateral' and (it['tol_plus_decimal_places'] is not None) and (it['tol_minus_decimal_places'] is not None) and (it['decimal_places'] != it['tol_plus_decimal_places'] or it['decimal_places'] != it['tol_minus_decimal_places'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-023",
+      "before": "m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'limits' and it['limit_max_decimal_places'] is not None and it['limit_min_decimal_places'] is not None and it['limit_max_decimal_places'] != it['limit_min_decimal_places']",
+      "after": "m['sheet']['default_units'] == 'inch' and it['tolerance_style'] == 'limits' and (it['limit_max_decimal_places'] is not None) and (it['limit_min_decimal_places'] is not None) and (it['limit_max_decimal_places'] != it['limit_min_decimal_places'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-024",
+      "before": "it['is_angle'] and it['angle_decimal_places'] is not None and it['angle_tol_decimal_places'] is not None and it['angle_decimal_places'] != it['angle_tol_decimal_places']",
+      "after": "it['is_angle'] and it['angle_decimal_places'] is not None and (it['angle_tol_decimal_places'] is not None) and (it['angle_decimal_places'] != it['angle_tol_decimal_places'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-025",
+      "before": "it['is_angle'] and it['angle_degrees'] is not None and it['angle_degrees'] < 1.0 and it['angle_degrees'] > 0.0 and it['leading_zero_present'] is False",
+      "after": "it['is_angle'] and it['angle_degrees'] is not None and (it['angle_degrees'] < 1.0) and (it['angle_degrees'] > 0.0) and (it['leading_zero_present'] is False)",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-026",
+      "before": "(it['is_statistical'] or 'statistical' in it['modifiers']) and not m['sheet']['statistical_note_present']",
+      "after": "(it['is_statistical'] or 'statistical' in it['modifiers']) and (not m['sheet']['statistical_note_present'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-027",
+      "before": "it['is_statistical'] and not m['sheet']['statistical_note_present']",
+      "after": "it['is_statistical'] and (not m['sheet']['statistical_note_present'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-001",
+      "before": "it['is_reference'] == False and it['tolerance'] is None and not m['sheet']['general_tolerance_block']",
+      "after": "it['is_reference'] == False and it['tolerance'] is None and (not m['sheet']['general_tolerance_block'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-065",
+      "before": "it['symbol'] == 'position' and any(v in ['MMB','LMB'] for v in it['datum_modifiers'].values()) and not m['sheet']['sep_reqt_notation']",
+      "after": "it['symbol'] == 'position' and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values())) and (not m['sheet']['sep_reqt_notation'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-066",
+      "before": "it['symbol'] == 'position' and it.get('is_coaxial_single_fcf') and it['attached_to'] not in ['size_dimension','dimension_line']",
+      "after": "it['symbol'] == 'position' and it.get('is_coaxial_single_fcf') and (it['attached_to'] not in ['size_dimension', 'dimension_line'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-067",
+      "before": "it['symbol'] == 'position' and it.get('is_coaxial_multi_datum') and not it.get('has_place_count_note')",
+      "after": "it['symbol'] == 'position' and it.get('is_coaxial_multi_datum') and (not it.get('has_place_count_note'))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-068",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['attached_to'] == 'basic_dimension'",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['attached_to'] == 'basic_dimension'",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-069",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it.get('is_unilateral_or_unequal') and not it['has_u_symbol']",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it.get('is_unilateral_or_unequal') and (not it['has_u_symbol'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-070",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['has_u_symbol'] and it.get('disposition') == 'removes_material' and it['unequally_disposed_value'] != 0",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['has_u_symbol'] and (it.get('disposition') == 'removes_material') and (it['unequally_disposed_value'] != 0)",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-072",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it.get('is_part_of_segmented_profile') and not it['has_between_symbol']",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it.get('is_part_of_segmented_profile') and (not it['has_between_symbol'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-074",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_nonuniform'] and (it['nonuniform_values']['start'] is None or it['nonuniform_values']['end'] is None)",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_nonuniform'] and (it['nonuniform_values']['start'] is None or it['nonuniform_values']['end'] is None)",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-075",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['material_condition'] in ['MMC','LMC']",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['material_condition'] in ['MMC', 'LMC']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-076",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and any(v in ['MMC','LMC'] for v in it['datum_modifiers'].values())",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and any((v in ['MMC', 'LMC'] for v in it['datum_modifiers'].values()))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-077",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_composite'] and it.get('symbol_repeated_per_segment')",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('symbol_repeated_per_segment')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-079",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_composite'] and it.get('segments_have_differing_datums')",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('segments_have_differing_datums')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-080",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_composite'] and m.get('has_independent_size_form_frame') and not it['has_individually_notation']",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and m['has_independent_size_form_frame'] and (not it['has_individually_notation'])",
+      "reason": "m.get_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-081",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['has_individually_notation'] and it['value'] is not None and it.get('composite_frtzf_value') is not None and it['value'] >= it['composite_frtzf_value']",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['has_individually_notation'] and (it['value'] is not None) and (it.get('composite_frtzf_value') is not None) and (it['value'] >= it['composite_frtzf_value'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-082",
+      "before": "it['is_dynamic_profile'] and not (it.get('is_lower_segment') or it['is_refinement_of'] is not None)",
+      "after": "it['is_dynamic_profile'] and (not (it.get('is_lower_segment') or it['is_refinement_of'] is not None))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-083",
+      "before": "it['symbol'] == 'profile_of_line' and it['is_refinement_of'] is not None and any(v in ['MMB','LMB'] for v in it['datum_modifiers'].values())",
+      "after": "it['symbol'] == 'profile_of_line' and it['is_refinement_of'] is not None and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values()))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-084",
+      "before": "it['symbol'] in ['profile_of_surface','profile_of_line'] and it['is_composite'] and it.get('feature_is_conical') and it['segment_index'] is not None and it['segment_index'] > 1 and it.get('lower_segment_has_datum_refs')",
+      "after": "it['symbol'] in ['profile_of_surface', 'profile_of_line'] and it['is_composite'] and it.get('feature_is_conical') and (it['segment_index'] is not None) and (it['segment_index'] > 1) and it.get('lower_segment_has_datum_refs')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-001",
+      "before": "it.symbol == 'position' and 'diameter' in it.modifiers",
+      "after": "it['symbol'] == 'position' and 'diameter' in it['modifiers']",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-002",
+      "before": "it.symbol == 'position' and 'diameter' in it.modifiers",
+      "after": "it['symbol'] == 'position' and 'diameter' in it['modifiers']",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-003",
+      "before": "it.symbol == 'position' and 'BOUNDARY' not in it.modifiers",
+      "after": "it['symbol'] == 'position' and 'BOUNDARY' not in it['modifiers']",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-004",
+      "before": "it.symbol == 'position' and 'spherical_diameter' not in it.modifiers",
+      "after": "it['symbol'] == 'position' and 'spherical_diameter' not in it['modifiers']",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-005",
+      "before": "it.symbol == 'position' and any(n for n in m.notes if 'INDIVIDUALLY' in n or 'X' in n) == False",
+      "after": "it['symbol'] == 'position' and any((('INDIVIDUALLY' in n or 'X' in n) and n for n in m['notes'])) == False",
+      "reason": "dot_to_bracket;genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-007",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and not any(d in it.datum_refs for d in m.gdt_frames[0].datum_refs if m.gdt_frames)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any((m['gdt_frames'] and d in it['datum_refs'] for d in m['gdt_frames'][0]['datum_refs'])))",
+      "reason": "dot_to_bracket;genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-008",
+      "before": "it.symbol == 'position' and 'projected' in it.modifiers and any('projected' not in g.modifiers for g in m.gdt_frames if g.symbol == 'position')",
+      "after": "it['symbol'] == 'position' and 'projected' in it['modifiers'] and any((g['symbol'] == 'position' and 'projected' not in g['modifiers'] for g in m['gdt_frames']))",
+      "reason": "dot_to_bracket;genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-011",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and not any('X' in n or 'x' in n for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('X' in n or 'x' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-012",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and any(len(g.datum_refs) > 0 and g != it for g in m.gdt_frames if g.symbol == 'position') and not any('SEP REQT' in n for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and any((g['symbol'] == 'position' and (len(g['datum_refs']) > 0 and g != it) for g in m['gdt_frames'])) and (not any(('SEP REQT' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-013",
+      "before": "it.symbol == 'position' and 'MMB' in it.modifiers and not any('SEP REQT' in n for n in m.notes)",
+      "after": "it['symbol'] == 'position' and 'MMB' in it['modifiers'] and (not any(('SEP REQT' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-015",
+      "before": "it.symbol == 'runout' and any('cylindrical' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'runout' and any(('CYLINDRICAL' in n or 'Cylindrical' in n or 'cylindrical' in n for n in m['notes']))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-016",
+      "before": "it.symbol == 'position' and len(it.datum_refs) == 0 and not any('X' in n or 'x' in n for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) == 0 and (not any(('X' in n or 'x' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-017",
+      "before": "it.symbol == 'position' and 'MMC' in it.modifiers and it.value == 0.0 and not any('departure' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (it['value'] == 0.0) and (not any(('DEPARTURE' in n or 'Departure' in n or 'departure' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-018",
+      "before": "it.symbol == 'position' and 'RFS' in it.modifiers and any('RMB' not in g.modifiers for g in m.gdt_frames if g.symbol == 'position' and g != it)",
+      "after": "it['symbol'] == 'position' and 'RFS' in it['modifiers'] and any(((g['symbol'] == 'position' and g != it) and 'RMB' not in g['modifiers'] for g in m['gdt_frames']))",
+      "reason": "dot_to_bracket;genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-020",
+      "before": "it.symbol == 'position' and 'diameter' not in it.modifiers and not any('radial' in n.lower() or 'polar' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and 'diameter' not in it['modifiers'] and (not any((('RADIAL' in n or 'Radial' in n or 'radial' in n) or ('POLAR' in n or 'Polar' in n or 'polar' in n) for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-021",
+      "before": "it.symbol == 'position' and 'MMC' in it.modifiers and not any('boundary' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (not any(('BOUNDARY' in n or 'Boundary' in n or 'boundary' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-022",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and it.datum_refs[0] == m.gdt_frames[0].datum_refs[0] and not any('perpendicular' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (it['datum_refs'][0] == m['gdt_frames'][0]['datum_refs'][0]) and (not any(('PERPENDICULAR' in n or 'Perpendicular' in n or 'perpendicular' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-023",
+      "before": "it.symbol == 'position' and len(it.datum_refs) >= 2 and len(m.gdt_frames[0].datum_refs) >= 2 and it.datum_refs[0] == m.gdt_frames[0].datum_refs[0] and it.datum_refs[1] == m.gdt_frames[0].datum_refs[1] and not any('rotation' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) >= 2 and (len(m['gdt_frames'][0]['datum_refs']) >= 2) and (it['datum_refs'][0] == m['gdt_frames'][0]['datum_refs'][0]) and (it['datum_refs'][1] == m['gdt_frames'][0]['datum_refs'][1]) and (not any(('ROTATION' in n or 'Rotation' in n or 'rotation' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-024",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and len(m.gdt_frames) > 1 and it != m.gdt_frames[0] and len(it.datum_refs) > len(m.gdt_frames[0].datum_refs)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (len(m['gdt_frames']) > 1) and (it != m['gdt_frames'][0]) and (len(it['datum_refs']) > len(m['gdt_frames'][0]['datum_refs']))",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-026",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and not any('coaxial' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('COAXIAL' in n or 'Coaxial' in n or 'coaxial' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-028",
+      "before": "it.symbol == 'position' and len(it.datum_refs) > 0 and not any('coaxial' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and len(it['datum_refs']) > 0 and (not any(('COAXIAL' in n or 'Coaxial' in n or 'coaxial' in n for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-029",
+      "before": "it.symbol == 'position' and 'MMC' in it.modifiers and it.value == 0.0 and len(it.datum_refs) > 0 and 'MMB' not in it.modifiers",
+      "after": "it['symbol'] == 'position' and 'MMC' in it['modifiers'] and (it['value'] == 0.0) and (len(it['datum_refs']) > 0) and ('MMB' not in it['modifiers'])",
+      "reason": "dot_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-030",
+      "before": "it.symbol == 'position' and not any('symmetry' in n.lower() or 'symmetrical' in n.lower() for n in m.notes)",
+      "after": "it['symbol'] == 'position' and (not any((('SYMMETRY' in n or 'Symmetry' in n or 'symmetry' in n) or ('SYMMETRICAL' in n or 'Symmetrical' in n or 'symmetrical' in n) for n in m['notes'])))",
+      "reason": "dot_to_bracket;lower_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-085",
+      "before": "it['is_dynamic_profile'] and not it['dynamic_profile_is_lower_segment'] and it['is_refinement_of'] is None",
+      "after": "it['is_dynamic_profile'] and (not it['dynamic_profile_is_lower_segment']) and (it['is_refinement_of'] is None)",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-086",
+      "before": "it['is_dynamic_profile'] and it['dynamic_profile_is_lower_segment'] and len(it['datum_refs']) == 0 and m.get('upper_segment_has_datum_refs') == False",
+      "after": "it['is_dynamic_profile'] and it['dynamic_profile_is_lower_segment'] and (len(it['datum_refs']) == 0) and (m['upper_segment_has_datum_refs'] == False)",
+      "reason": "m.get_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-087",
+      "before": "it['is_dynamic_profile'] and it['dynamic_profile_is_lower_segment'] and any(v in ['MMB','LMB'] for v in it['datum_modifiers'].values())",
+      "after": "it['is_dynamic_profile'] and it['dynamic_profile_is_lower_segment'] and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values()))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-089",
+      "before": "it['is_runout'] and any(v in ['MMB','LMB'] for v in it['datum_modifiers'].values())",
+      "after": "it['is_runout'] and any((v in ['MMB', 'LMB'] for v in it['datum_modifiers'].values()))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-090",
+      "before": "it['is_runout'] and it['material_condition'] in ['MMC','LMC']",
+      "after": "it['is_runout'] and it['material_condition'] in ['MMC', 'LMC']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-091",
+      "before": "it['is_runout'] and it['runout_type'] == 'circular' and it['applies_to'] in ['cylindrical_surface','surface_of_revolution'] and 'diameter' in it['modifiers']",
+      "after": "it['is_runout'] and it['runout_type'] == 'circular' and (it['applies_to'] in ['cylindrical_surface', 'surface_of_revolution']) and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-092",
+      "before": "it['is_runout'] and it['runout_type'] == 'circular' and it['applies_to'] == 'planar_surface' and 'diameter' in it['modifiers']",
+      "after": "it['is_runout'] and it['runout_type'] == 'circular' and (it['applies_to'] == 'planar_surface') and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-093",
+      "before": "it['is_runout'] and it['runout_type'] == 'total' and it['applies_to'] in ['cylindrical_surface','surface_of_revolution'] and 'diameter' in it['modifiers']",
+      "after": "it['is_runout'] and it['runout_type'] == 'total' and (it['applies_to'] in ['cylindrical_surface', 'surface_of_revolution']) and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-094",
+      "before": "it['is_runout'] and it['runout_type'] == 'total' and it['applies_to'] == 'planar_surface' and 'diameter' in it['modifiers']",
+      "after": "it['is_runout'] and it['runout_type'] == 'total' and (it['applies_to'] == 'planar_surface') and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-095",
+      "before": "it['is_runout'] and any(m['datums'][i]['feature_kind'] not in ['cylinder','face','cylindrical_and_face'] for i in range(len(m['datums'])) if m['datums'][i]['label'] in it['datum_refs'])",
+      "after": "it['is_runout'] and any((q['label'] in it['datum_refs'] and q['feature_kind'] not in ['cylinder', 'face', 'cylindrical_and_face'] for q in m['datums']))",
+      "reason": "genexp_if_flattened;range_index_to_direct_iter"
+    },
+    {
+      "id": "ASME-Y14.5-096",
+      "before": "it['is_runout'] and it.get('is_partial_extent') and it['runout_partial_extent'] == 'none'",
+      "after": "it['is_runout'] and it.get('is_partial_extent') and (it['runout_partial_extent'] == 'none')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-097",
+      "before": "it['is_runout'] and it['runout_on_tangent_plane'] and not it.get('tangent_plane_extent_defined')",
+      "after": "it['is_runout'] and it['runout_on_tangent_plane'] and (not it.get('tangent_plane_extent_defined'))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-098",
+      "before": "it['is_runout'] and it.get('surfaces_count') is not None and it['surfaces_count'] > 1 and not it.get('uses_multiple_leaders')",
+      "after": "it['is_runout'] and it.get('surfaces_count') is not None and (it['surfaces_count'] > 1) and (not it.get('uses_multiple_leaders'))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-099",
+      "before": "it['symbol'] in ['concentricity','symmetry']",
+      "after": "it['symbol'] in ['concentricity', 'symmetry']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-100",
+      "before": "it['locates_true_position'] and not it['is_basic'] and it.get('is_location_between_surfaces')",
+      "after": "it['locates_true_position'] and (not it['is_basic']) and it.get('is_location_between_surfaces')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-030",
+      "before": "len([t for t in m['datum_targets'] if t['datum_label'] == it['label']]) < 1",
+      "after": "not any((t['datum_label'] == it['label'] for t in m['datum_targets']))",
+      "reason": "lencomp_to_not_any"
+    },
+    {
+      "id": "ASME-Y14.5-033",
+      "before": "it['has_movable_symbol'] and not it['movement_direction_defined']",
+      "after": "it['has_movable_symbol'] and (not it['movement_direction_defined'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-034",
+      "before": "it['has_movable_symbol'] and it['movement_direction_defined'] and not it['has_basic_angle'] and not it['has_vector_notation']",
+      "after": "it['has_movable_symbol'] and it['movement_direction_defined'] and (not it['has_basic_angle']) and (not it['has_vector_notation'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-037",
+      "before": "len(m['datums']) < 3 and len(m['datum_targets']) > 0 and not any('INVOKED' in n.upper() or 'WHERE ONLY' in n.upper() for n in m['notes'])",
+      "after": "len(m['datums']) < 3 and len(m['datum_targets']) > 0 and (not any((('INVOKED' in n or 'Invoked' in n or 'invoked' in n) or ('WHERE ONLY' in n or 'Where only' in n or 'where only' in n) for n in m['notes'])))",
+      "reason": "upper_to_case_variants"
+    },
+    {
+      "id": "ASME-Y14.5-040",
+      "before": "it['free_state'] and not m['restraint_note_present']",
+      "after": "it['free_state'] and (not m['restraint_note_present'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-042",
+      "before": "len(m.get('datum_frames', [])) > 1 and it.get('axis_labels') and not all(a.startswith('DRF_') or '[' in a for a in it.get('axis_labels', []))",
+      "after": "len(m['datum_frames']) > 1 and it.get('axis_labels') and (not all((a.startswith('DRF_') or '[' in a for a in it.get('axis_labels', []))))",
+      "reason": "m.get_to_bracket"
+    },
+    {
+      "id": "ASME-Y14.5-043",
+      "before": "it['symbol'] in ['straightness','flatness','circularity','cylindricity'] and len(it['datum_refs']) > 0",
+      "after": "it['symbol'] in ['straightness', 'flatness', 'circularity', 'cylindricity'] and len(it['datum_refs']) > 0",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-044",
+      "before": "it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'surface' and 'free_state' not in it['modifiers'] and 'independency' not in it['modifiers'] and it['value'] is not None and it.get('associated_size_tolerance') is not None and it['value'] >= it['associated_size_tolerance']",
+      "after": "it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'surface' and ('free_state' not in it['modifiers']) and ('independency' not in it['modifiers']) and (it['value'] is not None) and (it.get('associated_size_tolerance') is not None) and (it['value'] >= it['associated_size_tolerance'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-045",
+      "before": "it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'derived_median_line' and 'diameter' not in it['modifiers']",
+      "after": "it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'derived_median_line' and ('diameter' not in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-046",
+      "before": "it['symbol'] == 'flatness' and it['attached_to'] == 'size_dimension' and it['applies_to_feature_kind'] == 'surface'",
+      "after": "it['symbol'] == 'flatness' and it['attached_to'] == 'size_dimension' and (it['applies_to_feature_kind'] == 'surface')",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-047",
+      "before": "it['symbol'] == 'flatness' and it['applies_to_feature_kind'] == 'derived_median_plane' and 'diameter' in it['modifiers']",
+      "after": "it['symbol'] == 'flatness' and it['applies_to_feature_kind'] == 'derived_median_plane' and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-050",
+      "before": "it['symbol'] == 'circularity' and 'free_state' not in it['modifiers'] and 'independency' not in it['modifiers'] and 'avg' not in it['modifiers'] and it['value'] is not None and it.get('associated_size_tolerance') is not None and it['value'] >= it['associated_size_tolerance']",
+      "after": "it['symbol'] == 'circularity' and 'free_state' not in it['modifiers'] and ('independency' not in it['modifiers']) and ('avg' not in it['modifiers']) and (it['value'] is not None) and (it.get('associated_size_tolerance') is not None) and (it['value'] >= it['associated_size_tolerance'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-051",
+      "before": "it['average_diameter'] and not it['avg_qualifier']",
+      "after": "it['average_diameter'] and (not it['avg_qualifier'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-052",
+      "before": "it['symbol'] in ['angularity','parallelism','perpendicularity'] and len(it['datum_refs']) == 0",
+      "after": "it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and len(it['datum_refs']) == 0",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-053",
+      "before": "it['symbol'] in ['angularity','parallelism','perpendicularity'] and it['applies_to_feature_kind'] in ['surface','center_plane'] and 'diameter' in it['modifiers']",
+      "after": "it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and it['applies_to_feature_kind'] in ['surface', 'center_plane'] and ('diameter' in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-054",
+      "before": "it['symbol'] in ['angularity','parallelism','perpendicularity'] and it['applies_to_feature_kind'] == 'axis' and 'diameter' not in it['modifiers']",
+      "after": "it['symbol'] in ['angularity', 'parallelism', 'perpendicularity'] and it['applies_to_feature_kind'] == 'axis' and ('diameter' not in it['modifiers'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-055",
+      "before": "it['has_each_radial_element_notation'] and it['symbol'] in ['angularity','parallelism','perpendicularity']",
+      "after": "it['has_each_radial_element_notation'] and it['symbol'] in ['angularity', 'parallelism', 'perpendicularity']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-057",
+      "before": "it['locates_true_position'] and not it['is_basic']",
+      "after": "it['locates_true_position'] and (not it['is_basic'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-058",
+      "before": "it['symbol'] == 'position' and it['material_condition'] not in ['MMC','LMC','RFS', None, '']",
+      "after": "it['symbol'] == 'position' and it['material_condition'] not in ['MMC', 'LMC', 'RFS', None, '']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-059",
+      "before": "it['symbol'] == 'position' and it['applies_to_feature_kind'] == 'axis' and it.get('feature_is_threaded') and not it['projected_zone']",
+      "after": "it['symbol'] == 'position' and it['applies_to_feature_kind'] == 'axis' and it.get('feature_is_threaded') and (not it['projected_zone'])",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-060",
+      "before": "it['projected_zone'] and it['segment_count'] is not None and it['segment_count'] > 1 and any(not g['projected_zone'] for g in m['gdt_frames'] if g['symbol'] == it['symbol'] and g['segment_index'] is not None)",
+      "after": "it['projected_zone'] and it['segment_count'] is not None and (it['segment_count'] > 1) and any(((g['symbol'] == it['symbol'] and g['segment_index'] is not None) and (not g['projected_zone']) for g in m['gdt_frames']))",
+      "reason": "genexp_if_flattened"
+    },
+    {
+      "id": "ASME-Y14.5-061",
+      "before": "it['shape'] == 'sphere' and it['prefix_symbol'] not in ['S','SR']",
+      "after": "it['shape'] == 'sphere' and it['prefix_symbol'] not in ['S', 'SR']",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-062",
+      "before": "m['customized_drf_used'] and it['symbol'] in ['position','profile_of_surface','profile_of_line','angularity','parallelism','perpendicularity'] and not it.get('has_dof_bracket_notation')",
+      "after": "m['customized_drf_used'] and it['symbol'] in ['position', 'profile_of_surface', 'profile_of_line', 'angularity', 'parallelism', 'perpendicularity'] and (not it.get('has_dof_bracket_notation'))",
+      "reason": "normalized"
+    },
+    {
+      "id": "ASME-Y14.5-064",
+      "before": "it['has_each_element_notation'] and it['symbol'] not in ['angularity','parallelism','perpendicularity','profile_of_line']",
+      "after": "it['has_each_element_notation'] and it['symbol'] not in ['angularity', 'parallelism', 'perpendicularity', 'profile_of_line']",
+      "reason": "normalized"
+    },
+    "ASME-Y14.5-2009-010: condition rewritten",
+    "ASME-Y14.5-2009-015: condition rewritten",
+    "ASME-Y14.5-2009-018: condition rewritten",
+    "ISO-129-1-009: condition rewritten",
+    "ISO-129-1-018: condition rewritten",
+    "ISO-129-1-045: condition rewritten",
+    "ISO-129-1-052: condition rewritten",
+    "ISO-129-1-053: condition rewritten",
+    "ISO-129-1-054: condition rewritten",
+    "ISO-129-1-056: condition rewritten",
+    "KSC-GP-435-004: condition rewritten",
+    "KSC-GP-435-005: condition rewritten",
+    "KSC-GP-435-006: condition rewritten",
+    "KSC-GP-435-007: condition rewritten",
+    "KSC-GP-435-008: condition rewritten",
+    "KSC-GP-435-009: condition rewritten",
+    "KSC-GP-435-010: condition rewritten",
+    "KSC-GP-435-011: condition rewritten",
+    "KSC-GP-435-013: condition rewritten",
+    "KSC-GP-435-014: condition rewritten",
+    "KSC-GP-435-016: condition rewritten",
+    "KSC-GP-435-017: condition rewritten",
+    "KSC-GP-435-021: condition rewritten",
+    "KSC-GP-435-023: condition rewritten",
+    "KSC-GP-435-024: condition rewritten",
+    "KSC-GP-435-027: condition rewritten",
+    "KSC-GP-435-034: condition rewritten",
+    "KSC-GP-435-035: condition rewritten",
+    "KSC-GP-435-036: condition rewritten",
+    "KSC-GP-435-037: condition rewritten",
+    "KSC-GP-435-038: condition rewritten",
+    "KSC-GP-435-039: condition rewritten",
+    "KSC-GP-435-040: condition rewritten",
+    "KSC-GP-435-041: condition rewritten",
+    "MED-PNE-010: set(g) -> g.count duplicate check",
+    "MED-GEA-006: it.get('meshes_with') is not None and it.get('helix_angle') != it.get('meshes_with', {}).get('helix_ -> it.get('meshes_with') is not None and it.get('helix_angle') != it.get('meshes_with').get('helix_angl",
+    "MED-GEA-008: it.get('shaft_angle') == 90 and it.get('helix_hand') != it.get('meshes_with', {}).get('helix_hand') -> it.get('shaft_angle') == 90 and it.get('helix_hand') != it.get('meshes_with').get('helix_hand')",
+    {
+      "id": "MED-LW-007",
+      "before": "any(not c.get('starts_with_long_dash') or not c.get('ends_with_long_dash') for c in m.get('chain_lines', []))",
+      "after": "any(not c.get('starts_with_long_dash') or not c.get('ends_with_long_dash') for c in m['chain_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-008",
+      "before": "any(c.get('crossing_at_gap') for c in m.get('chain_lines', []))",
+      "after": "any(c.get('crossing_at_gap') for c in m['chain_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-009",
+      "before": "any(not c.get('extends_beyond_feature') or c.get('excessive_overshoot') for c in m.get('chain_lines', []))",
+      "after": "any(not c.get('extends_beyond_feature') or c.get('excessive_overshoot') for c in m['chain_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-010",
+      "before": "any(c.get('crosses_view_gap') or c.get('terminates_at_other_line') for c in m.get('chain_lines', []))",
+      "after": "any(c.get('crosses_view_gap') or c.get('terminates_at_other_line') for c in m['chain_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-011",
+      "before": "any(c.get('arc_joins_without_tangency') for c in m.get('chain_lines', []))",
+      "after": "any(c.get('arc_joins_without_tangency') for c in m['chain_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-012",
+      "before": "any(not h.get('starts_with_dash_at_visible_line') or not h.get('ends_with_dash_at_visible_line') for h in m.get('hidden_lines', []))",
+      "after": "any(not h.get('starts_with_dash_at_visible_line') or not h.get('ends_with_dash_at_visible_line') for h in m['hidden_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LW-013",
+      "before": "any(h.get('corner_meets_with_gap') for h in m.get('hidden_lines', []))",
+      "after": "any(h.get('corner_meets_with_gap') for h in m['hidden_lines'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-001",
+      "before": "any(v.get('has_section_plane') and (v.get('cutting_plane_thickness_mm') != 0.35 or v.get('end_thickness_mm') != 0.7 or not v.get('has_section_label') or not v.get('has_direction_arrows')) for v in m.g",
+      "after": "any(v.get('has_section_plane') and (v.get('cutting_plane_thickness_mm') != 0.35 or v.get('end_thickness_mm') != 0.7 or not v.get('has_section_label') or not v.get('has_direction_arrows')) for v in m['",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-002",
+      "before": "any(not v.get('section_label') or v['section_label'] != v.get('cutting_plane_label') for v in m.get('views', []) if v.get('is_sectional'))",
+      "after": "any(not v.get('section_label') or v['section_label'] != v.get('cutting_plane_label') for v in m['views'] if v.get('is_sectional'))",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-003",
+      "before": "any(h['angle_degrees'] != 45 or h['line_type'] != 'continuous_narrow' or h.get('line_width_mm') != 0.35 for h in m.get('hatching', []))",
+      "after": "any(h['angle_degrees'] != 45 or h['line_type'] != 'continuous_narrow' or h.get('line_width_mm') != 0.35 for h in m['hatching'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-004",
+      "before": "any(h['line_spacing_mm'] < 4 and h.get('area_mm2', 0) > 100 for h in m.get('hatching', [])) or any(h['line_spacing_mm'] < 1 for h in m.get('hatching', []))",
+      "after": "any(h['line_spacing_mm'] < 4 and h.get('area_mm2', 0) > 100 for h in m['hatching']) or any(h['line_spacing_mm'] < 1 for h in m['hatching'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-005",
+      "before": "any(h.get('is_very_large_area') and not h.get('is_contour_zone_limited') for h in m.get('hatching', []))",
+      "after": "any(h.get('is_very_large_area') and not h.get('is_contour_zone_limited') for h in m['hatching'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-008",
+      "before": "any(h.get('bounded_by_hidden_lines') for h in m.get('hatching', []))",
+      "after": "any(h.get('bounded_by_hidden_lines') for h in m['hatching'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-010",
+      "before": "any(v.get('cutting_plane_position_indicated') and v.get('is_cutting_plane_obvious') for v in m.get('views', []))",
+      "after": "any(v.get('cutting_plane_position_indicated') and v.get('is_cutting_plane_obvious') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-011",
+      "before": "any(v.get('is_half_section') and v.get('has_hidden_lines_on_unsectioned_half') for v in m.get('views', []))",
+      "after": "any(v.get('is_half_section') and v.get('has_hidden_lines_on_unsectioned_half') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-012",
+      "before": "any(v.get('is_revolved_section') and v.get('includes_background_detail') for v in m.get('views', []))",
+      "after": "any(v.get('is_revolved_section') and v.get('includes_background_detail') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-014",
+      "before": "any(v.get('is_local_section') and v.get('boundary_line_type') != 'continuous_narrow_irregular' for v in m.get('views', []))",
+      "after": "any(v.get('is_local_section') and v.get('boundary_line_type') != 'continuous_narrow_irregular' for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-SEC-016",
+      "before": "any(v.get('is_successive_section') and v.get('includes_background_detail') for v in m.get('views', []))",
+      "after": "any(v.get('is_successive_section') and v.get('includes_background_detail') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LAY-001",
+      "before": "any(not s.get('value') for s in m.get('scales', [])) or not m.get('scales')",
+      "after": "any(not s.get('value') for s in m['scales']) or not m.get('scales')",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LAY-002",
+      "before": "any(s.get('is_enlargement') and s.get('value') not in ['2:1','5:1','10:1','20:1','50:1','100:1','200:1','500:1','1000:1'] for s in m.get('scales', []))",
+      "after": "any(s.get('is_enlargement') and s.get('value') not in ['2:1','5:1','10:1','20:1','50:1','100:1','200:1','500:1','1000:1'] for s in m['scales'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LAY-003",
+      "before": "any(s.get('is_reduction') and s.get('value') not in ['1:2','1:5','1:10','1:20','1:50','1:100','1:200','1:500','1:1000'] for s in m.get('scales', []))",
+      "after": "any(s.get('is_reduction') and s.get('value') not in ['1:2','1:5','1:10','1:20','1:50','1:100','1:200','1:500','1:1000'] for s in m['scales'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LAY-007",
+      "before": "any(v.get('contains_small_detail') and v.get('has_insufficient_dimension_space') and not v.get('has_enlarged_detail_view') for v in m.get('views', []))",
+      "after": "any(v.get('contains_small_detail') and v.get('has_insufficient_dimension_space') and not v.get('has_enlarged_detail_view') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-ISO-002",
+      "before": "any(v.get('is_oblique') and v.get('has_curved_feature') and not v.get('curve_in_front_view') and not v.get('foreshortened_projection_shown') for v in m.get('views', []))",
+      "after": "any(v.get('is_oblique') and v.get('has_curved_feature') and not v.get('curve_in_front_view') and not v.get('foreshortened_projection_shown') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-ISO-003",
+      "before": "any(v.get('has_varying_thickness') and not v.get('has_reference_plane') for v in m.get('views', []))",
+      "after": "any(v.get('has_varying_thickness') and not v.get('has_reference_plane') for v in m['views'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-DIM-003",
+      "before": "any(l.get('termination') not in ['arrowhead_on_line','dot_within_outline'] for l in m.get('leaders', []))",
+      "after": "any(l.get('termination') not in ['arrowhead_on_line','dot_within_outline'] for l in m['leaders'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "MED-LIM-008",
+      "before": "m['drawing'].get('uses_envelope_requirement') and not any(g.get('has_envelope_symbol') for g in m.get('gdt_frames', []))",
+      "after": "m['drawing'].get('uses_envelope_requirement') and not any(g.get('has_envelope_symbol') for g in m['gdt_frames'])",
+      "reason": "recovery rewrite"
+    },
+    {
+      "id": "ASME-Y14.5-2009-016",
+      "before": "any(v in ['MMB','LMB','RMB'] for v in m['datum_modifiers'].values()) and m['drawing'].get('claims_edition') == '2009'",
+      "after": "any(v in ['MMB','LMB','RMB'] for g in m['gdt_frames'] for v in g['datum_modifiers'].values()) and m['drawing'].get('claims_edition') == '2009'",
+      "reason": "forbidden-construct repair (comprehension/set Doppelganger to any())"
+    },
+    {
+      "id": "ISO-1101-014",
+      "before": "it['label'] not in [d for g in m['gdt_frames'] for d in g['datum_refs']]",
+      "after": "not any(d == it['label'] for g in m['gdt_frames'] for d in g['datum_refs'])",
+      "reason": "forbidden-construct repair (comprehension/set Doppelganger to any())"
+    },
+    {
+      "id": "ISO-129-1-026",
+      "before": "len(set(d['symbol_attached_to'] for d in m['dimensions'] if d.get('symbol_attached_to') is not None)) > 1",
+      "after": "any(a.get('symbol_attached_to') is not None and b.get('symbol_attached_to') is not None and a['symbol_attached_to'] != b['symbol_attached_to'] for a in m['dimensions'] for b in m['dimensions'])",
+      "reason": "forbidden-construct repair (comprehension/set Doppelganger to any())"
+    },
+    {
+      "id": "KSC-GP-435-024",
+      "before": "len([v['label'] for v in m['views']]) != len(set(v['label'] for v in m['views']))",
+      "after": "any(a['label'] == b['label'] and a['id'] != b['id'] for a in m['views'] for b in m['views'])",
+      "reason": "forbidden-construct repair (comprehension/set Doppelganger to any())"
+    }
+  ],
+  "clause_truncations": [
+    {
+      "id": "ASME-Y14.5-090",
+      "before": "§5.9.1 Note, §12.2",
+      "after": "§5.9.1 Note",
+      "reason": "split_multi_clause"
+    },
+    "ASME-Y14.5-2009-001: multi-clause -> primary '§1.3.48'; see also §2.8",
+    "ASME-Y14.5-2009-003: multi-clause -> primary '§5.4.1'; see also §2.15.1",
+    "ISO-129-1-008: multi-clause -> primary '§4.1.5'; see also §7.13",
+    "KSC-GP-435-002: multi-clause -> primary '§2.2.j'; see also §2.3.j",
+    "KSC-GP-435-010: multi-clause -> primary '§2.3.i'; see also Table 1",
+    "KSC-GP-435-020: multi-clause -> primary '§2.3.n.10'; see also Table 2",
+    "KSC-GP-435-023: multi-clause -> primary '§2.7.f'; see also §2.7.g",
+    "KSC-GP-435-027: multi-clause -> primary '§2.9.b'; see also §2.9.c",
+    "KSC-GP-435-031: multi-clause -> primary '§3.2.c'; see also §3.2.d",
+    "KSC-GP-435-032: multi-clause -> primary '§3.2.e'; see also §3.3.b",
+    "KSC-GP-435-041: multi-clause -> primary '§7.b'; see also §7.c",
+    "MED-PNE-001: 'Ch.27 (Pneumatic symbols)' -> 'Ch.27'",
+    "MED-PNE-002: 'Ch.27 (AND function)' -> 'Ch.27'",
+    "MED-PNE-003: 'Ch.27 (OR function)' -> 'Ch.27'",
+    "MED-PNE-004: 'Ch.27 (NOT function)' -> 'Ch.27'",
+    "MED-PNE-005: 'Ch.27 (MEMORY function)' -> 'Ch.27'",
+    "MED-PNE-006: 'Ch.27 (TIME DELAY)' -> 'Ch.27'",
+    "MED-PNE-007: 'Ch.27 (Sequential circuits)' -> 'Ch.27'",
+    "MED-PNE-008: 'Ch.27 (Sequential circuits)' -> 'Ch.27'",
+    "MED-PNE-009: 'Ch.27 (Sequential circuits)' -> 'Ch.27'",
+    "MED-PNE-010: 'Ch.27 (Cascade system)' -> 'Ch.27'",
+    "MED-PNE-011: 'Ch.27 (Cascade system)' -> 'Ch.27'",
+    "MED-PNE-012: 'Ch.27 (Cascade system)' -> 'Ch.27'",
+    "MED-PNE-013: 'Ch.27 (Cascade system)' -> 'Ch.27'",
+    "MED-PNE-014: 'Ch.27 (Cascade system)' -> 'Ch.27'",
+    "MED-PNE-015: 'Ch.27 (Pneumatics and electronics)' -> 'Ch.27'",
+    "MED-PNE-016: 'Ch.27 (Pneumatics and electronics)' -> 'Ch.27'",
+    "MED-PNE-017: 'Ch.27 (Standards)' -> 'Ch.27'",
+    "MED-BRG-001: 'Ch.28 (Application of bearings)' -> 'Ch.28'",
+    "MED-BRG-002: 'Ch.28 (Application of bearings)' -> 'Ch.28'",
+    "MED-BRG-003: 'Ch.28 (Application of bearings)' -> 'Ch.28'",
+    "MED-BRG-004: 'Ch.28 (General convention)' -> 'Ch.28'",
+    "MED-ADH-001: 'Ch.29 (Designing for adhesives)' -> 'Ch.29'",
+    "MED-ADH-002: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-003: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-004: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-005: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-006: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-007: 'Ch.29 (Typical bonded joints)' -> 'Ch.29'",
+    "MED-ADH-008: 'Ch.29 (The bond line)' -> 'Ch.29'",
+    "MED-ADH-009: 'Ch.29 (The bond line)' -> 'Ch.29'",
+    "MED-ADH-010: 'Ch.29 (Joint design principle)' -> 'Ch.29'",
+    "MED-ADH-011: 'Ch.29 (Design principle)' -> 'Ch.29'",
+    "MED-PRD-001: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-002: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-003: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-004: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-005: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-006: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-007: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-008: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-009: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-PRD-010: 'Ch.31 (Production drawings)' -> 'Ch.31'",
+    "MED-DIM-101: 'Ch.14 (General principle)' -> 'Ch.14'",
+    "MED-DIM-102: 'Ch.14 (General principle)' -> 'Ch.14'",
+    "MED-DIM-113: 'Ch.14 (Chain dimensioning)' -> 'Ch.14'",
+    "MED-DIM-114: 'Ch.14 (Auxiliary dimensioning)' -> 'Ch.14'",
+    "MED-DIM-115: 'Ch.14 (Running dimensioning)' -> 'Ch.14'",
+    "MED-DIM-116: 'Ch.14 (Dimensioning circles)' -> 'Ch.14'",
+    "MED-DIM-117: 'Ch.14 (Dimensioning radii)' -> 'Ch.14'",
+    "MED-DIM-118: 'Ch.14 (Spherical radii/diameters)' -> 'Ch.14'",
+    "MED-DIM-119: 'Ch.14 (Dimensioning curves)' -> 'Ch.14'",
+    "MED-DIM-120: 'Ch.14 (Dimensioning irregular curves)' -> 'Ch.14'",
+    "MED-DIM-121: 'Ch.14 (Angular dimensions)' -> 'Ch.14'",
+    "MED-DIM-122: 'Ch.14 (Angular dimensions)' -> 'Ch.14'",
+    "MED-DIM-123: 'Ch.14 (Tapers)' -> 'Ch.14'",
+    "MED-DIM-124: 'Ch.14 (Tapers)' -> 'Ch.14'",
+    "MED-DIM-125: 'Ch.14 (Dimensioning tapers)' -> 'Ch.14'",
+    "MED-DIM-126: 'Ch.14 (Mating tapers)' -> 'Ch.14'",
+    "MED-DIM-127: 'Ch.14 (Chamfers)' -> 'Ch.14'",
+    "MED-DIM-128: 'Ch.14 (Dimensioning squares or flats)' -> 'Ch.14'",
+    "MED-DIM-129: 'Ch.14 (Dimensioning holes)' -> 'Ch.14'",
+    "MED-DIM-130: 'Ch.14 (Dimensioning counterbores)' -> 'Ch.14'",
+    "MED-DIM-131: 'Ch.14 (Dimensioning countersunk holes)' -> 'Ch.14'",
+    "MED-DIM-132: 'Ch.14 (Dimensioning spotfaces)' -> 'Ch.14'",
+    "MED-DIM-133: 'Ch.14 (Dimensioning for manufacture)' -> 'Ch.14'",
+    "MED-DIM-134: 'Ch.14 (Surface texture symbols)' -> 'Ch.14'",
+    "MED-DIM-135: 'Ch.14 (Surface texture symbols)' -> 'Ch.14'",
+    "MED-DIM-136: 'Ch.14 (All surfaces around)' -> 'Ch.14'",
+    "MED-DIM-137: 'Ch.14 (Mandatory positions)' -> 'Ch.14'",
+    "MED-DIM-138: 'Ch.14 (Surface lay)' -> 'Ch.14'",
+    "MED-DIM-139: 'Ch.14 (Surface texture note)' -> 'Ch.14'",
+    "MED-THR-001: 'Ch.15 (Screw threads)' -> 'Ch.15'",
+    "MED-THR-002: 'Ch.15 (Draughting conventions, male thread)' -> 'Ch.15'",
+    "MED-THR-003: 'Ch.15 (Draughting conventions, female thread)' -> 'Ch.15'",
+    "MED-THR-004: 'Ch.15 (Draughting conventions)' -> 'Ch.15'",
+    "MED-THR-005: 'Ch.15 (Female thread, blind tapped hole)' -> 'Ch.15'",
+    "MED-THR-006: 'Ch.15 (Undercut)' -> 'Ch.15'",
+    "MED-THR-007: 'Ch.15 (Rolled thread)' -> 'Ch.15'",
+    "MED-THR-008: 'Ch.15 (Multiple threads)' -> 'Ch.15'",
+    "MED-THR-009: 'Ch.15 (Assembly of threads)' -> 'Ch.15'",
+    "MED-THR-010: 'Ch.15 (Assembly of threads)' -> 'Ch.15'",
+    "MED-THR-011: 'Ch.15 (Assembly of threads)' -> 'Ch.15'",
+    "MED-THR-012: 'Ch.15 (Assembly of threads)' -> 'Ch.15'",
+    "MED-FST-001: 'Ch.16 (Drawing nuts and bolts)' -> 'Ch.16'",
+    "MED-FST-002: 'Ch.16 (Nuts and bolts)' -> 'Ch.16'",
+    "MED-FST-003: 'Ch.16 (Washers)' -> 'Ch.16'",
+    "MED-FST-004: 'Ch.16 (Wire locking)' -> 'Ch.16'",
+    "MED-FST-005: 'Ch.16 (Wire locking)' -> 'Ch.16'",
+    "MED-FST-006: 'Ch.16 (Tab washers)' -> 'Ch.16'",
+    "MED-FST-007: 'Ch.16 (Locking plates)' -> 'Ch.16'",
+    "MED-FST-008: 'Ch.16 (Taper pins)' -> 'Ch.16'",
+    "MED-FST-009: 'Ch.16 (Split cotter pins)' -> 'Ch.16'",
+    "MED-KEY-001: 'Ch.17 (Sunk keys)' -> 'Ch.17'",
+    "MED-KEY-002: 'Ch.17 (Sunk keys)' -> 'Ch.17'",
+    "MED-KEY-003: 'Ch.17 (Sunk keys)' -> 'Ch.17'",
+    "MED-KEY-004: 'Ch.17 (Feather keys)' -> 'Ch.17'",
+    "MED-KEY-005: 'Ch.17 (Woodruff keys)' -> 'Ch.17'",
+    "MED-KEY-006: 'Ch.17 (Woodruff keys)' -> 'Ch.17'",
+    "MED-KEY-007: 'Ch.17 (Saddle keys)' -> 'Ch.17'",
+    "MED-KEY-008: 'Ch.17 (Dimensioning keyways)' -> 'Ch.17'",
+    "MED-KEY-009: 'Ch.17 (Dimensioning keyways)' -> 'Ch.17'",
+    "MED-KEY-010: 'Ch.17 (Dimensioning keyways)' -> 'Ch.17'",
+    "MED-KEY-011: 'Ch.17 (Squares and flats)' -> 'Ch.17'",
+    "MED-DEV-001: 'Ch.13 (Developments)' -> 'Ch.13'",
+    "MED-DEV-002: 'Ch.13 (Developments)' -> 'Ch.13'",
+    "MED-DEV-003: 'Ch.13 (Developments)' -> 'Ch.13'",
+    "MED-GP-001: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-002: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-003: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-004: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-005: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-006: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-007: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    "MED-GP-008: 'Preface (BS 8888)' -> 'Preface'",
+    "MED-GP-009: 'Ch.1 (Charter, p.2)' -> 'Ch.1'",
+    {
+      "id": "MED-LW-004",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Title blocks)"
+    },
+    {
+      "id": "MED-LW-007",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines)"
+    },
+    {
+      "id": "MED-LW-008",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines)"
+    },
+    {
+      "id": "MED-LW-009",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines)"
+    },
+    {
+      "id": "MED-LW-010",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines)"
+    },
+    {
+      "id": "MED-LW-011",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines, arcs)"
+    },
+    {
+      "id": "MED-LW-012",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines, hidden detail)"
+    },
+    {
+      "id": "MED-LW-013",
+      "kept": "Ch.5",
+      "moved_to_suggestion": "(Chain lines, hidden detail)"
+    },
+    {
+      "id": "MED-SEC-001",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Sections)"
+    },
+    {
+      "id": "MED-SEC-002",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Sections)"
+    },
+    {
+      "id": "MED-SEC-003",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Cross hatching)"
+    },
+    {
+      "id": "MED-SEC-004",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Cross hatching)"
+    },
+    {
+      "id": "MED-SEC-005",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Cross hatching)"
+    },
+    {
+      "id": "MED-SEC-006",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Sections)"
+    },
+    {
+      "id": "MED-SEC-008",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Revolved section, thin web)"
+    },
+    {
+      "id": "MED-SEC-010",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Hidden detail in section)"
+    },
+    {
+      "id": "MED-SEC-011",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Half sections)"
+    },
+    {
+      "id": "MED-SEC-012",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Revolved sections)"
+    },
+    {
+      "id": "MED-SEC-014",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Local sections)"
+    },
+    {
+      "id": "MED-SEC-016",
+      "kept": "Ch.8",
+      "moved_to_suggestion": "(Successive sections)"
+    },
+    {
+      "id": "MED-LAY-001",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Drawing scales)"
+    },
+    {
+      "id": "MED-LAY-002",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Drawing scales)"
+    },
+    {
+      "id": "MED-LAY-003",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Drawing scales)"
+    },
+    {
+      "id": "MED-LAY-007",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Enlarged views)"
+    },
+    {
+      "id": "MED-ISO-001",
+      "kept": "Ch.6",
+      "moved_to_suggestion": "(Isometric projection)"
+    },
+    {
+      "id": "MED-ISO-002",
+      "kept": "Ch.6",
+      "moved_to_suggestion": "(Oblique projection)"
+    },
+    {
+      "id": "MED-ISO-003",
+      "kept": "Ch.6",
+      "moved_to_suggestion": "(Reference plane)"
+    },
+    {
+      "id": "MED-DIM-001",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Fig. 7.15 note 2)"
+    },
+    {
+      "id": "MED-DIM-002",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Fig. 7.15 note 13)"
+    },
+    {
+      "id": "MED-DIM-003",
+      "kept": "Ch.7",
+      "moved_to_suggestion": "(Fig. 7.15 note 21)"
+    },
+    {
+      "id": "MED-LIM-008",
+      "kept": "Ch.19",
+      "moved_to_suggestion": "(Envelope requirement)"
+    }
+  ],
+  "category_remaps": [
+    "KSC-GP-435-005: 'Parts List'->'PartsList'",
+    "KSC-GP-435-006: 'Parts List'->'PartsList'",
+    "KSC-GP-435-008: 'Parts List'->'PartsList'",
+    "KSC-GP-435-011: 'Scales'->'Scale'",
+    "KSC-GP-435-015: 'Sheet Metal'->'Dimensioning'",
+    "KSC-GP-435-020: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-025: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-026: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-028: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-029: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-030: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-033: 'Title Block'->'TitleBlock'",
+    "KSC-GP-435-042: 'Digital Data'->'DigitalData'",
+    "MED-DIM-134: 'Surface Texture' -> 'Surface'",
+    "MED-DIM-135: 'Surface Texture' -> 'Surface'",
+    "MED-DIM-136: 'Surface Texture' -> 'Surface'",
+    "MED-DIM-137: 'Surface Texture' -> 'Surface'",
+    "MED-DIM-138: 'Surface Texture' -> 'Surface'",
+    "MED-DIM-139: 'Surface Texture' -> 'Surface'",
+    "MED-GP-002: 'Presentation' -> 'Content'",
+    "MED-GP-006: 'Presentation' -> 'Content'"
+  ],
+  "feature_type_remaps": [
+    "MED-PNE-002: sheet -> pneumatic_component",
+    "MED-PNE-003: sheet -> pneumatic_component",
+    "MED-PNE-004: sheet -> pneumatic_component",
+    "MED-PNE-005: sheet -> pneumatic_component",
+    "MED-PNE-006: sheet -> pneumatic_component",
+    "MED-PNE-007: sheet -> pneumatic_component",
+    "MED-PNE-008: sheet -> pneumatic_component",
+    "MED-PNE-010: sheet -> pneumatic_component",
+    "MED-PNE-011: sheet -> pneumatic_component",
+    "MED-PNE-012: sheet -> pneumatic_component",
+    "MED-PNE-013: sheet -> pneumatic_component",
+    "MED-PNE-014: sheet -> pneumatic_component",
+    "MED-PNE-017: sheet -> pneumatic_component",
+    "MED-GP-001: sheet -> view",
+    "MED-GP-003: sheet -> note",
+    "MED-GDT-010: gdt_frame->sheet",
+    {
+      "id": "MED-SEC-006",
+      "from": "section",
+      "to": "dimension",
+      "reason": "condition-based inference"
+    },
+    {
+      "id": "MED-LIM-008",
+      "from": "dimension",
+      "to": "gdt_frame",
+      "reason": "condition-based inference"
+    }
+  ]
+}

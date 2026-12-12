@@ -1,0 +1,262 @@
+{
+  "standard": "ASME",
+  "family": "Y14.5",
+  "edition": "2009",
+  "rules": [
+    {
+      "id": "ASME-Y14.5-2009-001",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§1.3.48",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A datum feature reference may use MMC, LMC, or RFS in the 2009 edition; the term 'RMB' does not exist yet.",
+      "checklist_line": "2009 drawing uses 2018 vocabulary (MMB/LMB/RMB) on a datum",
+      "condition": "it.get('datum_material_condition_2009') in ['MMB','LMB','RMB']",
+      "feature_type": "datum",
+      "suggestion": "Replace with MMC, LMC, or RFS for a 2009-edition drawing; MMB/LMB/RMB belong to the 2018 edition; see also §2.8"
+    },
+    {
+      "id": "ASME-Y14.5-2009-002",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§3.3.5",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "requirement": "The RFS symbol (circle RFS) may be shown explicitly on a position tolerance to indicate regardless of feature size.",
+      "checklist_line": "2009 permits explicit RFS symbol on position",
+      "condition": "bool(it['symbol'] == 'position' and it['material_condition'] == 'RFS' and not it['uses_2009_rfs_symbol'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Mark explicit RFS symbol use as permitted on 2009 position tolerances"
+    },
+    {
+      "id": "ASME-Y14.5-2009-003",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§5.4.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Straightness may be used to control the flatness of a derived median plane of a width feature.",
+      "checklist_line": "2009 straightness-of-median-plane rule no longer valid on 2018 drawings",
+      "condition": "bool(it['symbol'] == 'straightness' and it['applies_to_feature_kind'] == 'derived_median_plane')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace straightness of a derived median plane with flatness on 2018 drawings; see also §2.15.1"
+    },
+    {
+      "id": "ASME-Y14.5-2009-004",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§7.6.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Concentricity is a valid geometric characteristic in 2009; the symbol is a pair of concentric circles.",
+      "checklist_line": "Concentricity tolerance is valid on 2009 drawings",
+      "condition": "bool(it['symbol'] == 'concentricity')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Mark concentricity as valid for 2009 drawings and flag drawings claiming the 2018 edition"
+    },
+    {
+      "id": "ASME-Y14.5-2009-005",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§7.6.4.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Concentricity tolerance applies RFS only; the datum reference applies RMB only.",
+      "checklist_line": "Concentricity must be RFS and datum RMB",
+      "condition": "bool(it['symbol'] == 'concentricity' and it['material_condition'] not in ['RFS', None, ''] and it['material_condition'] is not None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove any MMC or LMC modifier from a concentricity tolerance; it applies RFS only"
+    },
+    {
+      "id": "ASME-Y14.5-2009-006",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§7.7.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Symmetry is a valid geometric characteristic in 2009; the symbol is three parallel lines.",
+      "checklist_line": "Symmetry tolerance is valid on 2009 drawings",
+      "condition": "bool(it['symbol'] == 'symmetry')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Mark symmetry as valid for 2009 drawings and flag drawings claiming the 2018 edition"
+    },
+    {
+      "id": "ASME-Y14.5-2009-007",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§7.7.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Symmetry tolerance applies RFS only; the datum reference applies RMB only.",
+      "checklist_line": "Symmetry must be RFS and datum RMB",
+      "condition": "bool(it['symbol'] == 'symmetry' and it['material_condition'] not in ['RFS', None, ''] and it['material_condition'] is not None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove any MMC or LMC modifier from a symmetry tolerance; it applies RFS only"
+    },
+    {
+      "id": "ASME-Y14.5-2009-008",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§2.17",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "The statistical tolerancing symbol ST is placed adjacent to a size dimension or in the feature control frame following the tolerance and any modifier.",
+      "checklist_line": "Statistical tolerance symbol placement per 2009",
+      "condition": "bool(it.get('is_statistical') and not it.get('statistical_symbol_placed_correctly'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the ST symbol to follow the tolerance value and any modifier or adjacent to the size dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2009-009",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§2.17.2",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When the ST symbol is used, a note stating that statistically toleranced features shall be produced with statistical process controls shall be placed on the drawing.",
+      "checklist_line": "ST symbol requires the SPC note",
+      "condition": "bool((it['is_statistical'] or 'statistical' in it['modifiers']) and not m['sheet']['statistical_note_present'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the required statistical process control note, or remove the ST symbol"
+    },
+    {
+      "id": "ASME-Y14.5-2009-010",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§4.24",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "In 2009, 'multiple datum features' terminology is used; a dash-separated combined reference letter set identifies them.",
+      "checklist_line": "Multiple datum features use dash-separated letters",
+      "condition": "bool(it.get('has_multiple_datum_features') and not it.get('datum_letters_dash_separated'))",
+      "feature_type": "datum",
+      "suggestion": "Split the datum feature letters with a dash when establishing a single datum such as A-B"
+    },
+    {
+      "id": "ASME-Y14.5-2009-011",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§4.24.6",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "A movable datum target shall be indicated by the movable datum target symbol when the target moves in a direction other than normal to the true profile.",
+      "checklist_line": "Off-normal movable target requires the movable symbol",
+      "condition": "bool(it.get('is_datum_target') and it.get('moves_off_normal') and not it.get('has_movable_symbol'))",
+      "feature_type": "datum_target",
+      "suggestion": "Add the movable datum target symbol and define the direction of movement"
+    },
+    {
+      "id": "ASME-Y14.5-2009-012",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§1.4",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "Dimensions and tolerances apply only at the drawing level where they are specified; a dimension on a detail drawing is not mandatory on the assembly drawing.",
+      "checklist_line": "Assembly uses detail-drawing-only dimensions as binding",
+      "condition": "bool(it.get('is_assembly_drawing') and it.get('reuses_detail_only_dimensions_as_binding'))",
+      "feature_type": "sheet",
+      "suggestion": "See also (o); Remove detail drawing dimensions from the assembly as binding requirements"
+    },
+    {
+      "id": "ASME-Y14.5-2009-013",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§7.5.4.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Where any of the common datums in multiple patterns is specified on an MMC basis, patterns may be treated as a single pattern (default) or as separate patterns by adding SEP REQT adjacent to each f...",
+      "checklist_line": "MMC-shared-datum patterns need SEP REQT for separate treatment",
+      "condition": "bool(it['symbol'] == 'position' and any(v == 'MMC' for v in it['datum_modifiers'].values()) and not m['sheet']['sep_reqt_notation'] and it.get('separate_patterns_intended'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add SEP REQT adjacent to each feature control frame, or accept simultaneous requirement"
+    },
+    {
+      "id": "ASME-Y14.5-2009-014",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§8.3.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In 2009, the unequally disposed profile symbol may not yet exist; unilateral and unequally disposed tolerances are shown by phantom lines in orthographic views or by a note.",
+      "checklist_line": "2009 unequally disposed profile uses phantom lines, not U modifier",
+      "condition": "bool(it.get('is_unilateral_or_unequal_profile') and it.get('uses_u_modifier') and m['drawing'].get('claims_edition') == '2009')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Redraw the profile distribution graphically with phantom lines rather than with the U modifier introduced in 2018"
+    },
+    {
+      "id": "ASME-Y14.5-2009-015",
+      "standard": "ASME",
+      "family": "Y14.5",
+      "edition": "2009",
+      "editions": [
+        "2009"
+      ],
+      "clause": "§Appendix D-4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In the 2009 edition, MMC, LMC, and RFS are the valid modifiers on datum features; MMB, LMB, and RMB are not yet introduced.",
+      "checklist_line": "2009 datum modifiers must be MMC, LMC, or RFS",
+      "condition": "any(v in ['MMB','LMB','RMB'] for g in m['gdt_frames'] for v in g['datum_modifiers'].values()) and m['drawing'].get('claims_edition') == '2009'",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace MMB/LMB/RMB with MMC/LMC/RFS on a 2009-edition drawing"
+    }
+  ]
+}

@@ -1,0 +1,1004 @@
+{
+  "rules": [
+    {
+      "rule_id": "ABS-001",
+      "name": "Minimum drilled-hole diameter",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a drilled circular hole is smaller than the broadly feasible CNC-drilling limit.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Sub-0.5 mm twist drills are fragile, difficult to evacuate chips from, and commonly require micro-machining, laser, or EDM capability.",
+        "details": "Standard CNC drilling cannot reliably produce holes below 0.5 mm.",
+        "reference": "Protolabs Network (Hubs) CNC design guide; Sinbo hole-design guide"
+      },
+      "suggestion": "Increase the hole diameter to at least 0.5 mm, or explicitly route it to a micro-drilling/EDM process.",
+      "source": "Protolabs Network (Hubs) CNC design guide; Sinbo hole-design guide",
+      "confidence": 0.9,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-002",
+      "name": "Preferred minimum hole diameter",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Flags holes below the practical standard-tooling size.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 2.5" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Holes below 2.5 mm generally require smaller, less rigid tools and more careful feeds, increasing breakage risk and cycle time.",
+        "details": "Standard tooling is most economical for diameters ≥ 2.5 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Use a standard drill diameter of 2.5 mm or larger where function permits.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.92,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-003",
+      "name": "Minimum Protolabs milling-hole diameter",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "hole",
+      "description": "Checks against Protolabs' published minimum milling-hole capability.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Below this range, the hole enters micro-machining territory and conventional milling tools become too fragile.",
+        "details": "Protolabs' minimum milling hole diameter is 0.5 mm.",
+        "reference": "Protolabs CNC milling guidance"
+      },
+      "suggestion": "Increase diameter to 0.5 mm or more, or select a specialist micro-machining supplier.",
+      "source": "Protolabs CNC milling guidance",
+      "confidence": 0.82,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-004",
+      "name": "Minimum turning axial-hole diameter",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "hole",
+      "description": "Checks the minimum axial or on-axis hole diameter for standard CNC turning.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 1.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Very small axial drills have low torsional strength and poor chip evacuation in a lathe setup.",
+        "details": "Axial holes below 1.0 mm are not feasible with standard turning tooling.",
+        "reference": "Protolabs CNC turning design guidelines"
+      },
+      "suggestion": "Increase the axial hole diameter to 1.0 mm or use micro-drilling.",
+      "source": "Protolabs CNC turning design guidelines",
+      "confidence": 0.9,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-005",
+      "name": "Minimum turning radial-hole diameter",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "hole",
+      "description": "Checks the minimum radial hole diameter for conventional CNC turning operations.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 2.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Radial drilling has more restrictive access and tool rigidity than axial drilling, making small drills vulnerable to breakage.",
+        "details": "Radial holes below 2.0 mm are difficult in live-tool turning.",
+        "reference": "Protolabs CNC turning design guidelines"
+      },
+      "suggestion": "Increase the radial hole diameter to 2.0 mm or discuss live-tool micro-drilling capability with the supplier.",
+      "source": "Protolabs CNC turning design guidelines",
+      "confidence": 0.9,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-006",
+      "name": "Minimum radial aluminum/brass hole",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "hole",
+      "description": "Checks the lower radial-hole limit for easier-to-machine aluminum or brass turning work.",
+      "logic": { "type": "THRESHOLD", "condition": "material is not None and diameter is not None and material in ('aluminum', 'brass') and diameter < 1.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Aluminum and brass permit smaller radial holes than tougher materials, but drills under 1.0 mm are still highly breakage-prone.",
+        "details": "Even for soft materials, radial holes below 1.0 mm are risky.",
+        "reference": "Protolabs CNC turning design guidelines"
+      },
+      "suggestion": "Increase the radial hole to at least 1.0 mm or assign a micro-drilling process.",
+      "source": "Protolabs CNC turning design guidelines",
+      "confidence": 0.88,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-007",
+      "name": "Standard drilling depth limit",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a hole exceeds the preferred conventional drilling depth-to-diameter ratio.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and diameter is not None and diameter != 0 and depth / diameter > 4.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "At greater than four diameters deep, chip evacuation becomes less reliable and peck drilling, slower feeds, or extended drills are typically needed.",
+        "details": "Depth-to-diameter ratio >4 requires special attention.",
+        "reference": "Protolabs Network CNC design guide; Hubs CNC guide"
+      },
+      "suggestion": "Reduce depth to 4 times the diameter, increase the diameter, or specify deep-hole drilling.",
+      "source": "Protolabs Network CNC design guide; Hubs CNC guide",
+      "confidence": 0.95,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-008",
+      "name": "Feasible drilling depth limit",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a standard drilled hole exceeds the published maximum depth-to-diameter ratio for general CNC drilling.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and diameter is not None and diameter != 0 and depth / diameter > 6.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Beyond approximately 6 diameters, conventional drilling increasingly suffers from chip packing, drill wandering, heat, and breakage.",
+        "details": "Ratios >6 are not recommended for standard twist drills.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Use a shorter hole, increase diameter, add access from the opposite side, or specify a deep-hole process.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.91,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-009",
+      "name": "Extended-drill depth warning",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Flags holes beyond the typical upper practical limit for peck drilling and extended-length conventional drills.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and diameter is not None and diameter != 0 and depth / diameter > 10.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A depth greater than 10 diameters typically requires specialist deep-hole tooling or gun drilling; deflection, heat, cycle time, and bore-quality risk increase substantially.",
+        "details": "Ratios >10 are extreme; gun drilling is often required.",
+        "reference": "Protolabs Network CNC guide; RivCut CNC guide; Sinbo hole-design guide"
+      },
+      "suggestion": "Specify gun drilling/BTA or redesign the hole to remain at 10D or below.",
+      "source": "Protolabs Network CNC guide; RivCut CNC guide; Sinbo hole-design guide",
+      "confidence": 0.9,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-010",
+      "name": "Deep-hole classification",
+      "category": "ABSOLUTE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Warns when a drilled hole crosses the deep-hole threshold.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and diameter is not None and diameter != 0 and depth / diameter > 5.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Holes over 5 diameters commonly need peck cycles, reduced feed, and more stringent chip-control measures.",
+        "details": "Deep-hole classification starts at 5D.",
+        "reference": "Sinbo hole-design guide"
+      },
+      "suggestion": "Use a shallower geometry, increase diameter, or allow a dedicated deep-hole drilling cycle.",
+      "source": "Sinbo hole-design guide",
+      "confidence": 0.78,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-011",
+      "name": "Minimum metal wall thickness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Checks an unsupported or machined metal wall against the feasible lower limit.",
+      "logic": { "type": "THRESHOLD", "condition": "material_class == 'metal' and thickness < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Very thin metal walls deflect under cutting loads, vibrate, lose dimensional accuracy, and can fracture during machining.",
+        "details": "Metal walls below 0.5 mm are not recommended.",
+        "reference": "Protolabs Network CNC design guide; Protolabs machining toolkit"
+      },
+      "suggestion": "Increase wall thickness to 0.5 mm minimum; use 0.8 mm or more when possible.",
+      "source": "Protolabs Network CNC design guide; Protolabs machining toolkit",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-012",
+      "name": "Preferred metal wall thickness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Warns where a metal wall is below the recommended general CNC wall thickness.",
+      "logic": { "type": "THRESHOLD", "condition": "material_class == 'metal' and thickness < 0.8" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Walls below 0.8 mm are more sensitive to vibration, chatter, residual-stress distortion, and tolerance loss.",
+        "details": "Optimal thickness for metal walls is ≥ 0.8 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase wall thickness to 0.8 mm or more, especially for tall or unsupported walls.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-013",
+      "name": "Minimum plastic wall thickness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Checks whether a CNC-machined plastic wall is below the feasible limit.",
+      "logic": { "type": "THRESHOLD", "condition": "material_class == 'plastic' and thickness < 1.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Plastics have lower stiffness and can soften from machining heat, so very thin walls warp or chatter more readily than metal walls.",
+        "details": "Plastic walls below 1.0 mm are problematic.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase plastic wall thickness to at least 1.0 mm; validate material-specific exceptions with the supplier.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.93,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-014",
+      "name": "Preferred plastic wall thickness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Warns when a plastic wall is below the recommended general machinability threshold.",
+      "logic": { "type": "THRESHOLD", "condition": "material_class == 'plastic' and thickness < 1.5" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Plastic walls under 1.5 mm are susceptible to thermal distortion, low stiffness, vibration, and reduced achievable tolerance.",
+        "details": "Preferred minimum for plastics is 1.5 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase the wall thickness to 1.5 mm or more.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-015",
+      "name": "Minimum turning wall thickness",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "wall",
+      "description": "Checks a turned-wall section against a published CNC turning survival limit.",
+      "logic": { "type": "THRESHOLD", "condition": "thickness is not None and thickness < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Walls thinner than about 0.5 mm typically lack enough stiffness to survive machining loads and workholding forces.",
+        "details": "Turning thin walls below 0.5 mm is not feasible.",
+        "reference": "Protolabs CNC turning design guidelines"
+      },
+      "suggestion": "Increase the wall thickness to 0.5 mm minimum or use a specialist thin-wall process plan.",
+      "source": "Protolabs CNC turning design guidelines",
+      "confidence": 0.89,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-016",
+      "name": "Tall-wall aspect-ratio warning",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Checks a wall's height-to-thickness ratio.",
+      "logic": { "type": "THRESHOLD", "condition": "height / thickness >= 4.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall, thin walls have insufficient stiffness and are prone to cutter-induced vibration, deflection, chatter marks, and dimensional drift.",
+        "details": "Height-to-thickness ratio >4 is problematic.",
+        "reference": "Protolabs Network CNC guide"
+      },
+      "suggestion": "Increase thickness, reduce height, add support material or buttresses, or revise the machining orientation.",
+      "source": "Protolabs Network CNC guide",
+      "confidence": 0.91,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-017",
+      "name": "Pocket recommended depth",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket is deeper than the recommended depth based on its minimum width.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and width is not None and width != 0 and depth / width > 4.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Deep, narrow pockets need long-reach tools with poor stiffness, increasing chatter, tool deflection, cycle time, and corner-radius requirements.",
+        "details": "Depth-to-width ratio >4 requires special tooling.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Reduce depth to 4 times the minimum width, widen the pocket, or permit an extended-reach cutter.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-018",
+      "name": "Pocket feasible tool-reach limit",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether pocket depth exceeds the feasible tool-length limit relative to cutter diameter.",
+      "logic": { "type": "THRESHOLD", "condition": "depth / tool_diameter > 10.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Tool stiffness decreases quickly as length-to-diameter ratio increases; above approximately 10D, deflection and chatter make ordinary pocket milling unreliable.",
+        "details": "Depth-to-tool-diameter ratio >10 is not feasible.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Reduce pocket depth, increase the allowable cutter diameter, add access from another side, or use a specialist long-reach process.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.92,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-019",
+      "name": "Minimum standard-tool pocket width",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Warns if the narrowest pocket width is below the recommended standard cutting-tool size.",
+      "logic": { "type": "THRESHOLD", "condition": "width is not None and width < 2.5" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Pockets below 2.5 mm require small end mills, which have low rigidity and remove material slowly.",
+        "details": "Standard tooling is effective for widths ≥ 2.5 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase pocket width to 2.5 mm or more, or accept micro-machining cost and risk.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.9,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-020",
+      "name": "Minimum feasible pocket width",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket requires a sub-0.5 mm cutting tool.",
+      "logic": { "type": "THRESHOLD", "condition": "width is not None and width < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A pocket narrower than 0.5 mm requires micro-end mills that are fragile and not generally available in ordinary CNC production.",
+        "details": "Width below 0.5 mm is micro-machining territory.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase pocket width to at least 0.5 mm or use a micro-machining, EDM, or laser process.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.88,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-021",
+      "name": "Minimum internal pocket corner radius",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether an internal milled-corner radius is smaller than the radius of the selected end mill.",
+      "logic": { "type": "THRESHOLD", "condition": "radius < tool_diameter / 2.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A rotating end mill cannot create an internal corner tighter than its own radius.",
+        "details": "Internal radius must be ≥ tool radius.",
+        "reference": "Protolabs Network CNC guide; PCBWay internal-corner guidance"
+      },
+      "suggestion": "Set the internal radius at least equal to the selected end-mill radius, use a smaller tool, add a relief, or select EDM.",
+      "source": "Protolabs Network CNC guide; PCBWay internal-corner guidance",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-022",
+      "name": "Preferred pocket corner radius",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Warns when an internal pocket radius is less than one-third of the pocket depth.",
+      "logic": { "type": "THRESHOLD", "condition": "radius is not None and depth is not None and radius < depth / 3.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A larger radius allows a larger and stiffer cutter, reducing machining time and the likelihood of chatter and deflection.",
+        "details": "Radius should be at least 1/3 of depth for optimal tooling.",
+        "reference": "Protolabs Network CNC design guide; PCBWay corner-radius guide"
+      },
+      "suggestion": "Increase internal corner radius to at least one-third of pocket depth where functional requirements permit.",
+      "source": "Protolabs Network CNC design guide; PCBWay corner-radius guide",
+      "confidence": 0.94,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-023",
+      "name": "Minimum internal slot corner radius",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether the end radius of a closed-end milled slot is physically compatible with the selected cutter.",
+      "logic": { "type": "THRESHOLD", "condition": "radius < tool_diameter / 2.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A slot cut with a round end mill inherits an end radius no smaller than the cutter radius.",
+        "details": "Slot end radius must be ≥ tool radius.",
+        "reference": "Protolabs Network CNC guide; PCBWay internal-corner guidance"
+      },
+      "suggestion": "Increase the end radius, choose a smaller tool, add a relief feature, or use EDM if a sharp corner is essential.",
+      "source": "Protolabs Network CNC guide; PCBWay internal-corner guidance",
+      "confidence": 0.96,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-024",
+      "name": "Minimum standard slot width",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether a slot is narrower than the recommended standard-tooling feature size.",
+      "logic": { "type": "THRESHOLD", "condition": "width is not None and width < 2.5" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Narrow slots demand small-diameter cutters, which have reduced stiffness and increase machining time and breakage risk.",
+        "details": "Slot width below 2.5 mm requires small tools.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase slot width to at least 2.5 mm or approve micro-machining.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.88,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-025",
+      "name": "Minimum feasible slot width",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether a slot is smaller than the general feasible CNC feature limit.",
+      "logic": { "type": "THRESHOLD", "condition": "width is not None and width < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Slots below 0.5 mm require micro-end mills and are outside ordinary CNC milling capability.",
+        "details": "Width below 0.5 mm is micro-machining.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase slot width to 0.5 mm minimum or assign a micro-machining/EDM process.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.88,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-026",
+      "name": "Slot depth-to-width limit",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks slot depth against its narrowest width.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and width is not None and width != 0 and depth / width > 4.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A deep narrow slot needs a long, small-diameter cutter; reduced tool stiffness causes deflection, chatter, poor surface finish, and slow machining.",
+        "details": "Depth-to-width ratio >4 is problematic.",
+        "reference": "Protolabs Network pocket-depth guidance"
+      },
+      "suggestion": "Reduce depth, widen the slot, add machining access, or allow an extended-reach cutter.",
+      "source": "Protolabs Network pocket-depth guidance",
+      "confidence": 0.87,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-027",
+      "name": "Minimum metric thread size",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "thread",
+      "description": "Checks whether an internal metric thread is smaller than the published feasible CNC-machining limit.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 2.0" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Taps and thread mills below M2 are highly fragile and uncommon in general-purpose CNC production.",
+        "details": "Minimum robust metric thread is M2.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase thread size to M2 or larger, or use a specialist micro-threading operation.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.95,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-028",
+      "name": "Preferred metric thread size",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "thread",
+      "description": "Warns when an internal thread is smaller than the recommended robust CNC thread size.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 6.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Smaller taps are easier to break and provide less process margin; larger threads are faster and more reliable to machine.",
+        "details": "Threads below M6 are more delicate.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Use M6 or larger where function and envelope allow.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.94,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-029",
+      "name": "Maximum useful thread engagement",
+      "category": "ABSOLUTE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether internal thread engagement is longer than the recommended usable engagement length.",
+      "logic": { "type": "THRESHOLD", "condition": "depth is not None and diameter is not None and diameter != 0 and depth / diameter > 3.0" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Thread engagement beyond approximately three nominal diameters adds machining time and tap risk while providing little practical fastening benefit in many designs.",
+        "details": "Engagement >3D is rarely beneficial.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Reduce engagement to 3D or less unless a documented joint-strength calculation requires more.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.88,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-030",
+      "name": "Minimum standard machined feature",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "feature",
+      "description": "Checks generic smallest local feature width, diameter, or radius against the standard-tooling recommendation.",
+      "logic": { "type": "THRESHOLD", "condition": "minimum_local_feature_size < 2.5" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Features smaller than 2.5 mm commonly require nonstandard small tools, lower feeds, and more cautious toolpaths.",
+        "details": "Standard tooling is most economical for features ≥ 2.5 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase the local feature to 2.5 mm or more if design function allows.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-031",
+      "name": "Minimum feasible machined feature",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "feature",
+      "description": "Checks whether a generic local feature is below the stated feasible CNC size.",
+      "logic": { "type": "THRESHOLD", "condition": "minimum_local_feature_size < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Sub-0.5 mm geometry generally enters micro-machining territory and cannot be assumed feasible using normal production tooling.",
+        "details": "Features below 0.5 mm are micro-machining.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Increase the feature size to 0.5 mm minimum or use micro-machining, EDM, laser, or an alternative manufacturing process.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-032",
+      "name": "Minimum general CNC tolerance",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Flags requested bilateral linear tolerance tighter than general feasible CNC machining capability.",
+      "logic": { "type": "THRESHOLD", "condition": "tolerance is not None and abs(tolerance) < 0.025" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tolerances below ±0.025 mm require highly controlled tooling, thermal management, inspection, and often process-specific finishing.",
+        "details": "Feasible minimum for general CNC is ±0.025 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Relax tolerance to ±0.025 mm or more, or explicitly quote precision grinding, reaming, boring, and inspection.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.91,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-033",
+      "name": "Standard CNC tolerance benchmark",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Suggests standard CNC tolerance when a tighter tolerance is specified without a functional need.",
+      "logic": { "type": "THRESHOLD", "condition": "tolerance is not None and abs(tolerance) < 0.125" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "±0.125 mm is a common standard CNC benchmark; tighter requirements can increase setup, inspection, scrap, and machining cost.",
+        "details": "Standard CNC tolerance is ±0.125 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Use ±0.125 mm for noncritical dimensions and reserve tighter values for functional interfaces.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.93,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-034",
+      "name": "ISO 2768 fine tolerance lower size bound",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general ISO 2768-1 tolerance is applied to a nominal dimension below its stated range.",
+      "logic": { "type": "THRESHOLD", "condition": "tolerance_standard == 'ISO_2768_1' and nominal_dimension < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "The published ISO 2768-1 linear-dimension tolerance tables begin at nominal dimensions of 0.5 mm.",
+        "details": "ISO 2768-1 does not cover dimensions below 0.5 mm.",
+        "reference": "ISO 2768-1 tolerance values as summarized by Protolabs Network"
+      },
+      "suggestion": "Apply an explicit feature-specific tolerance and validate process capability for dimensions below 0.5 mm.",
+      "source": "ISO 2768-1 tolerance values as summarized by Protolabs Network",
+      "confidence": 0.88,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-035",
+      "name": "ISO 2768-f tolerance 0.5–3 mm",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks that a dimension in the 0.5–3 mm range is not assigned a finer general tolerance than ISO 2768-1 fine class.",
+      "logic": { "type": "THRESHOLD", "condition": "nominal_dimension >= 0.5 and nominal_dimension <= 3 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.05" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class specifies ±0.05 mm for linear dimensions from 0.5 mm through 3 mm.",
+        "details": "Tighter than ±0.05 mm is not allowed under ISO 2768-f for this range.",
+        "reference": "ISO 2768-1 tolerance table summarized by Protolabs Network"
+      },
+      "suggestion": "Use at least ±0.05 mm under ISO 2768-f, or define a special precision process and explicit tolerance.",
+      "source": "ISO 2768-1 tolerance table summarized by Protolabs Network",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-036",
+      "name": "ISO 2768-f tolerance 3–6 mm",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks general fine tolerance for nominal dimensions above 3 mm through 6 mm.",
+      "logic": { "type": "THRESHOLD", "condition": "nominal_dimension > 3 and nominal_dimension <= 6 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.05" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class specifies ±0.05 mm in this nominal-size interval.",
+        "details": "Tighter than ±0.05 mm is not allowed under ISO 2768-f for this range.",
+        "reference": "ISO 2768-1 tolerance table summarized by Protolabs Network"
+      },
+      "suggestion": "Use ±0.05 mm or more for ISO 2768-f general tolerance, or specify a qualified precision process.",
+      "source": "ISO 2768-1 tolerance table summarized by Protolabs Network",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-037",
+      "name": "ISO 2768-f tolerance 6–30 mm",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks general fine tolerance for nominal dimensions above 6 mm through 30 mm.",
+      "logic": { "type": "THRESHOLD", "condition": "nominal_dimension > 6 and nominal_dimension <= 30 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.10" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class specifies ±0.10 mm for this dimension range.",
+        "details": "Tighter than ±0.10 mm is not allowed under ISO 2768-f for this range.",
+        "reference": "ISO 2768-1 tolerance table summarized by Protolabs Network"
+      },
+      "suggestion": "Use at least ±0.10 mm as the ISO 2768-f general tolerance, or set a justified explicit tolerance.",
+      "source": "ISO 2768-1 tolerance table summarized by Protolabs Network",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-038",
+      "name": "ISO 2768-f tolerance 30–120 mm",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks general fine tolerance for nominal dimensions above 30 mm through 120 mm.",
+      "logic": { "type": "THRESHOLD", "condition": "nominal_dimension > 30 and nominal_dimension <= 120 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.15" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class specifies ±0.15 mm for linear dimensions in this interval.",
+        "details": "Tighter than ±0.15 mm is not allowed under ISO 2768-f for this range.",
+        "reference": "ISO 2768-1 tolerance table summarized by Protolabs Network"
+      },
+      "suggestion": "Use at least ±0.15 mm as a general tolerance, or explicitly engineer a tighter process capability.",
+      "source": "ISO 2768-1 tolerance table summarized by Protolabs Network",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-039",
+      "name": "Minimum as-machined roughness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "surface",
+      "description": "Checks whether an as-machined milling or turning surface requests a roughness finer than the published achievable lower end without secondary finishing.",
+      "logic": { "type": "THRESHOLD", "condition": "surface_finish_type == 'as_machined' and surface_finish < 0.4" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "An approximately Ra 0.4 µm finish is an aggressive lower limit for as-machined CNC work; finer finishes usually need grinding, honing, lapping, polishing, or other secondary operations.",
+        "details": "As-machined Ra < 0.4 µm is not feasible without secondary finishing.",
+        "reference": "Protolabs Network CNC design guide; CNC surface-finish guidance"
+      },
+      "suggestion": "Specify Ra 0.4 µm or coarser for as-machined surfaces, or assign an appropriate secondary finishing operation.",
+      "source": "Protolabs Network CNC design guide; CNC surface-finish guidance",
+      "confidence": 0.87,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-040",
+      "name": "Standard as-machined finish",
+      "category": "ABSOLUTE",
+      "process": ["ALL"],
+      "feature_type": "surface",
+      "description": "Flags as-machined surface-finish callouts finer than the common default CNC finish.",
+      "logic": { "type": "THRESHOLD", "condition": "surface_finish_type == 'as_machined' and surface_finish < 3.2" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Ra 3.2 µm is a common default as-machined surface roughness; finer requirements need a dedicated finishing strategy and add machining time.",
+        "details": "Standard as-machined finish is Ra 3.2 µm.",
+        "reference": "Protolabs Network CNC design guide; machining surface-finish guidance"
+      },
+      "suggestion": "Use Ra 3.2 µm for noncritical surfaces or specify a finish pass and functional justification for a finer value.",
+      "source": "Protolabs Network CNC design guide; machining surface-finish guidance",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-041",
+      "name": "Minimum milled-surface roughness",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "surface",
+      "description": "Checks whether a milled surface requests a finish generally below the reliable milling-only range.",
+      "logic": { "type": "THRESHOLD", "condition": "surface_finish is not None and surface_finish < 0.8" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Ra values below about 0.8 µm are generally not robust for ordinary milling and depend strongly on material, cutter geometry, stepover, rigidity, and dedicated finishing passes.",
+        "details": "Milling can achieve Ra 0.8 µm with careful finishing, but lower is challenging.",
+        "reference": "CNC surface-finish guidance"
+      },
+      "suggestion": "Use Ra 0.8 µm or coarser for qualified fine milling, or specify grinding/polishing for a finer surface.",
+      "source": "CNC surface-finish guidance",
+      "confidence": 0.78,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-042",
+      "name": "Minimum turning-only roughness",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "surface",
+      "description": "Checks whether a turned cylindrical surface requires roughness below the cited turning-only practical floor.",
+      "logic": { "type": "THRESHOLD", "condition": "surface_finish is not None and surface_finish < 0.2" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Very fine cylindrical finishes below about Ra 0.2 µm generally require grinding, honing, superfinishing, or lapping rather than routine turning alone.",
+        "details": "Turning alone cannot reliably achieve Ra < 0.2 µm.",
+        "reference": "Machinery's Handbook and ASME B46.1 values as summarized by UTEC surface-finish guidance"
+      },
+      "suggestion": "Specify cylindrical grinding, honing, superfinishing, or relax the surface roughness requirement.",
+      "source": "Machinery's Handbook and ASME B46.1 values as summarized by UTEC surface-finish guidance",
+      "confidence": 0.76,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-043",
+      "name": "Minimum grinding roughness",
+      "category": "ABSOLUTE",
+      "process": ["GRINDING"],
+      "feature_type": "surface",
+      "description": "Checks whether a standard grinding operation is being asked for a superfinish-grade surface.",
+      "logic": { "type": "THRESHOLD", "condition": "surface_finish is not None and surface_finish < 0.025" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Ra below roughly 0.025 µm is normally in lapping, polishing, or superfinishing territory rather than conventional grinding.",
+        "details": "Grinding is typically used for finishes ≥ 0.025 µm.",
+        "reference": "CNC surface-finish guidance"
+      },
+      "suggestion": "Specify lapping, superfinishing, or polishing, and define the inspection method and sampling length.",
+      "source": "CNC surface-finish guidance",
+      "confidence": 0.7,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-044",
+      "name": "Maximum general milling part length",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "part",
+      "description": "Checks a part's largest bounding-box dimension against a typical general CNC milling envelope.",
+      "logic": { "type": "THRESHOLD", "condition": "part_length > 400" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Anything longer than the machine's travels can't be cut in one setup, so oversized parts need a bigger shop, more setups, or a fixture.",
+        "details": "Typical milling envelope is up to 400 mm in length.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Confirm large-format CNC milling capability or split the design into machinable assemblies.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-045",
+      "name": "Maximum general milling part width",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "part",
+      "description": "Checks a part's bounding-box width against a typical general CNC milling envelope.",
+      "logic": { "type": "THRESHOLD", "condition": "part_width > 250" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Wide parts may exceed ordinary vertical machining-center travel or require special fixturing and setup.",
+        "details": "Typical milling envelope width is up to 250 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Confirm machine work envelope, use a large-format supplier, or redesign as multiple components.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-046",
+      "name": "Maximum general milling part height",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "part",
+      "description": "Checks a part's bounding-box height against a typical general CNC milling envelope.",
+      "logic": { "type": "THRESHOLD", "condition": "part_height > 150" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall parts can exceed spindle clearance, machine Z travel, vise capacity, or fixture stability.",
+        "details": "Typical milling envelope height is up to 150 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Confirm large-machine capacity and fixturing, or divide the component.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-047",
+      "name": "Maximum general turning diameter",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "part",
+      "description": "Checks rotational part diameter against a typical CNC turning envelope.",
+      "logic": { "type": "THRESHOLD", "condition": "part_outer_diameter > 500" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Large diameters require a lathe with sufficient swing, chuck capacity, spindle torque, and safe workholding.",
+        "details": "Typical turning diameter limit is 500 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Use a large-diameter turning supplier or redesign the component for assembly.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-048",
+      "name": "Maximum general turning length",
+      "category": "ABSOLUTE",
+      "process": ["TURNING"],
+      "feature_type": "part",
+      "description": "Checks rotational part length against a typical CNC turning envelope.",
+      "logic": { "type": "THRESHOLD", "condition": "part_length > 1000" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Long turned parts need long-bed machines, steady rests, tailstock support, and careful control of deflection.",
+        "details": "Typical turning length limit is 1000 mm.",
+        "reference": "Protolabs Network CNC design guide"
+      },
+      "suggestion": "Confirm long-bed turning capacity and support method, or split the component.",
+      "source": "Protolabs Network CNC design guide",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-049",
+      "name": "Minimum boss local diameter",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "boss",
+      "description": "Checks whether a cylindrical boss is below the general feasible CNC local-feature size.",
+      "logic": { "type": "THRESHOLD", "condition": "diameter is not None and diameter < 0.5" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A boss below 0.5 mm is exceptionally fragile and normally requires micro-machining; it can also deflect or be damaged during finishing.",
+        "details": "Boss diameter below 0.5 mm is micro-machining.",
+        "reference": "Protolabs Network small-feature guidance"
+      },
+      "suggestion": "Increase boss diameter to at least 0.5 mm or use a specialized micro-machining process.",
+      "source": "Protolabs Network small-feature guidance",
+      "confidence": 0.75,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "ABS-050",
+      "name": "Boss height-to-diameter limit",
+      "category": "ABSOLUTE",
+      "process": ["MILLING"],
+      "feature_type": "boss",
+      "description": "Checks whether an unsupported cylindrical boss is excessively tall relative to its diameter.",
+      "logic": { "type": "THRESHOLD", "condition": "height / diameter > 3.0" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall narrow bosses have low stiffness and are susceptible to vibration, cutter deflection, damage, and dimensional error.",
+        "details": "Height-to-diameter ratio >3 is problematic.",
+        "reference": "CNC boss-design guidance"
+      },
+      "suggestion": "Increase boss diameter, reduce its height, add support material, or provide a local fillet/rib.",
+      "source": "CNC boss-design guidance",
+      "confidence": 0.68,
+      "enabled": false,
+      "feedback_weight": 1.0
+    }
+  ]
+}

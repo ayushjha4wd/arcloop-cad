@@ -1,0 +1,1802 @@
+[
+  {
+    "rule_id": "PROC-001",
+    "name": "Pocket depth-to-width ratio",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether a milled pocket exceeds the recommended depth relative to its narrowest width.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and width is not None and depth > 4 * width",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Deep narrow pockets require long-reach small tools, increasing deflection, chatter, and cycle time.",
+      "details": "As pocket depth exceeds four times its minimum width, tool stiffness decreases and chip evacuation becomes difficult, leading to poor surface finish and dimensional error.",
+      "reference": "Protolabs CNC Milling Design Guidelines; Xometry CNC Machining Guide"
+    },
+    "suggestion": "Reduce pocket depth, increase minimum width, or allow long-reach tooling with higher cost.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.97,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-002",
+    "name": "Pocket depth critical limit",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether a pocket exceeds the deep-cavity manufacturability threshold.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and width is not None and depth > 6 * width",
+      "params": { "ratio": 6.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Pockets deeper than six times their width are generally deep features requiring specialist tooling.",
+      "details": "Beyond 6:1 depth-to-width, conventional end mills have poor rigidity and chip control, often requiring damped tooling, reduced parameters, or alternative processes.",
+      "reference": "Protolabs CNC Milling Design Guidelines; Xometry Pro CNC Guide"
+    },
+    "suggestion": "Widen or shallow the pocket, machine from another side, split the part, or specify specialized deep-cavity milling.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.96,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-003",
+    "name": "Internal corner radius vs pocket depth",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether internal vertical corner radius is at least one-third of pocket depth.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "radius is not None and depth is not None and radius < depth / 3",
+      "params": { "ratio": 0.333, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Small corner radii force small cutters; a radius of at least one-third of cavity depth enables a more rigid tool.",
+      "details": "Larger internal radii allow larger-diameter end mills, reducing deflection, improving finish, and lowering machining time.",
+      "reference": "Protolabs CNC Milling Design Guidelines; Xometry CNC Guide"
+    },
+    "suggestion": "Increase each internal vertical-corner radius to at least one-third of pocket depth where functionality permits.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.97,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-004",
+    "name": "Minimum internal corner radius",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether internal corner radius meets the practical minimum for standard CNC milling.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "radius is not None and radius < 1.0",
+      "params": { "threshold_mm": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Radii below 1 mm require small end mills and increase machining time and breakage risk.",
+      "details": "While sub-1 mm radii are possible, they often need micro-end mills and careful process control.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Use internal corner radii of 1 mm or larger where function allows.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.94,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-005",
+    "name": "Internal radius vs tool radius feasibility",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether internal corner radius is at least the selected end-mill radius.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "radius < tool_diameter / 2",
+      "params": { "ratio": 0.5, "operator": "lt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "A rotating end mill cannot generate an internal radius smaller than its own radius.",
+      "details": "The cutter geometry physically limits the minimum internal corner radius to half the tool diameter.",
+      "reference": "Protolabs CNC Milling Design Guidelines; PCBWay CNC Corner Guidance"
+    },
+    "suggestion": "Increase corner radius, select a smaller cutter, add a dog-bone relief, or use EDM.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.99,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-006",
+    "name": "Preferred internal radius vs tool radius",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["POCKET_MILLING", "END_MILLING"],
+    "feature_type": "POCKET",
+    "description": "Checks whether internal radius provides clearance beyond selected cutter radius.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "radius < 1.5 * (tool_diameter / 2)",
+      "params": { "ratio": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "A radius modestly larger than the tool radius provides cutter clearance and smoother toolpaths.",
+      "details": "Exact-fit corners force tight toolpath arcs and can increase tool wear and cycle time.",
+      "reference": "PCBWay CNC Corner-Radius Design Guidance; Xometry Pro CNC Guide"
+    },
+    "suggestion": "Set internal radius to at least 1.5 times the selected tool radius.",
+    "source": "PCBWay CNC Corner-Radius Design Guidance",
+    "confidence": 0.91,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-007",
+    "name": "Minimum wall thickness aluminum",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "FACE_MILLING", "PROFILE_MILLING"],
+    "feature_type": "WALL",
+    "description": "Checks whether an aluminum wall is below the feasible minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "material is not None and thickness is not None and material == 'aluminum' and thickness < 0.8",
+      "params": { "threshold_mm": 0.8, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Walls below 0.8 mm in aluminum are sensitive to vibration, chatter, and distortion.",
+      "details": "Thin aluminum walls deflect under cutting loads and may lose dimensional accuracy.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase wall thickness to 0.8 mm or more, especially for tall or unsupported walls.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.95,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-008",
+    "name": "Minimum wall thickness steel",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "FACE_MILLING", "PROFILE_MILLING"],
+    "feature_type": "WALL",
+    "description": "Checks whether a steel wall is below the feasible minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "material_class == 'steel' and thickness < 1.0",
+      "params": { "threshold_mm": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Steel walls below 1.0 mm are prone to deflection, chatter, and tolerance loss.",
+      "details": "Higher cutting forces in steel amplify thin-wall vibration and heat-related distortion.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase wall thickness to 1.0 mm or more for steel parts.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-009",
+    "name": "Minimum wall thickness titanium",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "FACE_MILLING", "PROFILE_MILLING"],
+    "feature_type": "WALL",
+    "description": "Checks whether a titanium wall is below the feasible minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "material is not None and thickness is not None and material == 'titanium' and thickness < 1.5",
+      "params": { "threshold_mm": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Titanium walls below 1.5 mm are highly susceptible to chatter and heat-related distortion.",
+      "details": "Titanium's low thermal conductivity and high strength increase cutting forces and local heating.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase wall thickness to 1.5 mm or more for titanium parts.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.93,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-010",
+    "name": "Slot depth-to-width ratio",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "SLOT_MILLING"],
+    "feature_type": "SLOT",
+    "description": "Checks whether a milled slot is too deep relative to its width.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and width is not None and depth > 4 * width",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Deep narrow slots require small long-reach cutters, increasing deflection and chatter.",
+      "details": "Slots deeper than four times their width have poor chip evacuation and tool stiffness.",
+      "reference": "Protolabs CNC Milling Design Guidelines; Xometry CNC Guide"
+    },
+    "suggestion": "Reduce depth, widen the slot, open it to an edge, or use a specialist long-reach process.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.91,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-011",
+    "name": "Slot depth critical limit",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "SLOT_MILLING"],
+    "feature_type": "SLOT",
+    "description": "Checks whether a milled slot exceeds the deep-cavity manufacturability threshold.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and width is not None and depth > 6 * width",
+      "params": { "ratio": 6.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Slots deeper than six times their width generally require specialist tooling or a different process.",
+      "details": "Very deep narrow slots have poor cutter access and rigidity, increasing breakage and tolerance risk.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Redesign as a wider or shallower slot, machine from another direction, or use EDM/specialized tooling.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.87,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-012",
+    "name": "Tool overhang-to-diameter warning",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "POCKET_MILLING"],
+    "feature_type": "TOOL_ACCESS",
+    "description": "Checks tool overhang relative to cutter diameter for deep milled features.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "overhang > 4 * tool_diameter",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Deflection rises strongly with unsupported tool length; overhang above four diameters often requires reduced cutting loads.",
+      "details": "Long tool overhang reduces stiffness, increasing chatter, deflection, and surface error.",
+      "reference": "Sandvik Coromant Rotating Tools Technical Guide"
+    },
+    "suggestion": "Increase cutter diameter, shorten reach, use an alternative orientation, or allow damped/extended-reach tooling.",
+    "source": "Sandvik Coromant Rotating Tools Technical Guide",
+    "confidence": 0.78,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-013",
+    "name": "Tool overhang critical limit",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "POCKET_MILLING"],
+    "feature_type": "TOOL_ACCESS",
+    "description": "Checks whether required end-mill overhang is beyond general rigid machining practice.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "overhang > 8 * tool_diameter",
+      "params": { "ratio": 8.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Extreme overhang produces large tool deflection, vibration, poor finish, and elevated breakage risk.",
+      "details": "Overhang beyond eight diameters is generally outside conventional rigid milling capability.",
+      "reference": "Sandvik Coromant Rotating Tools Technical Guide"
+    },
+    "suggestion": "Redesign feature access, add machining access from another side, use a larger cutter, or require specialized damped tooling.",
+    "source": "Sandvik Coromant Rotating Tools Technical Guide",
+    "confidence": 0.77,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-014",
+    "name": "Minimum feature size for standard end mills",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "PROFILE_MILLING"],
+    "feature_type": "FEATURE",
+    "description": "Checks whether a local milled feature is below the standard-tooling recommendation.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "minimum_local_feature_size < 2.5",
+      "params": { "threshold_mm": 2.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Features smaller than 2.5 mm commonly require nonstandard small tools and lower feeds.",
+      "details": "Sub-2.5 mm features increase machining time, tool breakage risk, and cost.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase the local feature to 2.5 mm or more if design function allows.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.94,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-015",
+    "name": "Minimum feasible milled feature",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "PROFILE_MILLING"],
+    "feature_type": "FEATURE",
+    "description": "Checks whether a generic local feature is below the feasible CNC size.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "minimum_local_feature_size < 0.5",
+      "params": { "threshold_mm": 0.5, "operator": "lt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Sub-0.5 mm geometry generally enters micro-machining territory and cannot be assumed feasible using normal production tooling.",
+      "details": "Features below 0.5 mm require micro-end mills and are outside ordinary CNC milling capability.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase the feature size to 0.5 mm minimum or use micro-machining, EDM, laser, or an alternative manufacturing process.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-016",
+    "name": "Thin wall height-to-thickness warning",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "PROFILE_MILLING"],
+    "feature_type": "WALL",
+    "description": "Checks whether a wall is tall relative to its thickness.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "height > 4 * thickness",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Tall thin walls deflect under milling loads and can vibrate, chatter, warp, or miss tolerance.",
+      "details": "A height greater than four times thickness indicates a slender wall susceptible to cutter-induced vibration.",
+      "reference": "Protolabs CNC Milling Design Guidelines"
+    },
+    "suggestion": "Increase thickness, reduce height, add supporting ribs, leave sacrificial support material, or revise machining sequence.",
+    "source": "Protolabs CNC Milling Design Guidelines",
+    "confidence": 0.9,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-017",
+    "name": "Thin wall height-to-thickness critical limit",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["END_MILLING", "PROFILE_MILLING"],
+    "feature_type": "WALL",
+    "description": "Checks for extremely slender CNC-milled walls.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "height > 10 * thickness",
+      "params": { "ratio": 10.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "A wall with a height greater than ten times its thickness has very low stiffness and normally needs specialized workholding or support.",
+      "details": "Extremely slender walls are prone to chatter, deflection, and post-machining distortion.",
+      "reference": "CNC thin-wall machining practice"
+    },
+    "suggestion": "Increase wall thickness, lower the wall, add ribs/supports, or explicitly validate with the manufacturing supplier.",
+    "source": "CNC thin-wall machining practice",
+    "confidence": 0.69,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-018",
+    "name": "Setup minimization recommendation",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["MILLING", "END_MILLING", "FACE_MILLING"],
+    "feature_type": "PART",
+    "description": "Checks whether part geometry requires more than three machining setups.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "required_setups > 3",
+      "params": { "threshold": 3, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Each additional setup increases cost, lead time, and accumulated tolerance stack-up.",
+      "details": "Complex parts needing many reorientations require more fixturing, inspection, and handling.",
+      "reference": "Xometry CNC Machining DFM Guide"
+    },
+    "suggestion": "Simplify geometry, consolidate features to common datums, or accept higher cost for multi-setup machining.",
+    "source": "Xometry CNC Machining DFM Guide",
+    "confidence": 0.72,
+    "enabled": false,
+    "feedback_weight": 0.8
+  },
+  {
+    "rule_id": "PROC-019",
+    "name": "Thread milling vs tapping selection",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["THREAD_MILLING", "TAPPING"],
+    "feature_type": "THREAD",
+    "description": "Checks whether thread depth and diameter favor thread milling over tapping.",
+    "logic": {
+      "type": "LOGICAL_AND",
+      "condition": "diameter is not None and depth is not None and diameter >= 6 and depth > 2 * diameter",
+      "params": { "min_diameter_mm": 6, "depth_ratio": 2.0 }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "For larger diameters and deeper threads, thread milling can reduce tap breakage risk and improve chip control.",
+      "details": "Thread milling allows adjustable fit, better chip evacuation, and tool reuse across sizes.",
+      "reference": "Xometry CNC Thread Design Guide"
+    },
+    "suggestion": "Consider thread milling for diameters 6 mm and above with engagement greater than two diameters.",
+    "source": "Xometry CNC Thread Design Guide",
+    "confidence": 0.75,
+    "enabled": true,
+    "feedback_weight": 0.7
+  },
+  {
+    "rule_id": "PROC-020",
+    "name": "Hole depth-to-diameter ratio standard",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a drilled hole exceeds the standard depth-to-diameter ratio.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and diameter is not None and depth > 4 * diameter",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Holes deeper than four diameters typically need peck drilling, slower feed, and more chip-control attention.",
+      "details": "Beyond 4:1, chip evacuation becomes less reliable and drill deflection increases.",
+      "reference": "Protolabs Network CNC Design Guide; Xometry Pro CNC Guide"
+    },
+    "suggestion": "Reduce depth, increase diameter, drill from both sides, or explicitly allow a deep-hole drilling process.",
+    "source": "Protolabs Network CNC Design Guide",
+    "confidence": 0.97,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-021",
+    "name": "Hole depth-to-diameter maximum conventional",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a drilled hole exceeds the general manufacturable depth-to-diameter limit.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and diameter is not None and depth > 10 * diameter",
+      "params": { "ratio": 10.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Beyond 10 diameters, conventional drilling has high chip-packing, heat, drill-wander, and breakage risk.",
+      "details": "Holes deeper than 10:1 normally require gun drilling or BTA deep-hole tooling.",
+      "reference": "Xometry Pro CNC Machining Design Guide; Protolabs Network CNC Guide"
+    },
+    "suggestion": "Specify gun drilling, BTA/deep-hole drilling, add an opposite-side access operation, or redesign the hole.",
+    "source": "Xometry Pro CNC Machining Design Guide",
+    "confidence": 0.98,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-022",
+    "name": "Peck drilling depth range",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a hole falls in the peck-drilling depth-to-diameter range.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and diameter is not None and depth > 4 * diameter and depth <= 10 * diameter",
+      "params": { "ratio_min": 4.0, "ratio_max": 10.0 }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "Holes between 4:1 and 10:1 depth-to-diameter typically use peck drilling cycles.",
+      "details": "Peck drilling improves chip evacuation but increases cycle time and tool wear.",
+      "reference": "Protolabs Network CNC Design Guide"
+    },
+    "suggestion": "Expect peck drilling and longer cycle time; consider through-hole or increased diameter if cost is critical.",
+    "source": "Protolabs Network CNC Design Guide",
+    "confidence": 0.92,
+    "enabled": true,
+    "feedback_weight": 0.8
+  },
+  {
+    "rule_id": "PROC-023",
+    "name": "Minimum drilled-hole diameter",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a drilled hole is smaller than the broadly feasible CNC-drilling limit.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "diameter is not None and diameter < 0.5",
+      "params": { "threshold_mm": 0.5, "operator": "lt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Sub-0.5 mm twist drills are fragile and commonly require micro-machining, laser, or EDM capability.",
+      "details": "Very small drills have poor torsional strength and chip evacuation.",
+      "reference": "Protolabs Network CNC Design Guide; Sinbo Hole-Design Guide"
+    },
+    "suggestion": "Increase the hole diameter to at least 0.5 mm, or explicitly route it to a micro-drilling/EDM process.",
+    "source": "Protolabs Network CNC Design Guide",
+    "confidence": 0.9,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-024",
+    "name": "Preferred minimum hole diameter",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Flags holes below the practical standard-tooling size.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "diameter is not None and diameter < 2.5",
+      "params": { "threshold_mm": 2.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Holes below 2.5 mm generally require smaller, less rigid tools and more careful feeds.",
+      "details": "Small drills increase breakage risk and cycle time.",
+      "reference": "Protolabs Network CNC Design Guide"
+    },
+    "suggestion": "Use a standard drill diameter of 2.5 mm or larger where function permits.",
+    "source": "Protolabs Network CNC Design Guide",
+    "confidence": 0.92,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-025",
+    "name": "Blind hole vs through-hole preference",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DRILLING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a blind hole could be converted to a through-hole for manufacturability.",
+    "logic": {
+      "type": "EXISTENCE",
+      "condition": "not is_through and depth is not None and diameter is not None and depth > 3 * diameter",
+      "params": { "depth_ratio": 3.0 }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "Through-holes are easier to drill and tap than deep blind holes due to better chip evacuation.",
+      "details": "Blind holes require additional drill depth for chip clearance and tap lead.",
+      "reference": "Haizol Blind Hole Machining Guide; Xometry CNC Hole Types Guide"
+    },
+    "suggestion": "Convert to a through-hole where assembly and sealing allow, or ensure adequate drill clearance below functional depth.",
+    "source": "Haizol Blind Hole Machining Guide",
+    "confidence": 0.88,
+    "enabled": true,
+    "feedback_weight": 0.7
+  },
+  {
+    "rule_id": "PROC-026",
+    "name": "Blind tapped-hole bottom clearance",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["TAPPING", "DRILLING"],
+    "feature_type": "THREAD",
+    "description": "Checks whether a blind tapped hole provides extra drill depth after the required thread engagement.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "blind_hole_total_depth < thread_engagement_length + 1.5 * diameter",
+      "params": { "clearance_ratio": 1.5 }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "The drill point and tap lead prevent full threads from forming to the physical bottom of a blind hole.",
+      "details": "Insufficient bottom clearance can cause tap breakage and incomplete threads.",
+      "reference": "Haizol Blind Hole Machining Guide; MakerStage CNC Thread Design Guide"
+    },
+    "suggestion": "Add bottom clearance of at least 1.5 times nominal thread diameter, or use a bottoming tap with validated runout allowance.",
+    "source": "Haizol Blind Hole Machining Guide",
+    "confidence": 0.9,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-027",
+    "name": "Hole-to-edge distance sheet metal minimum",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["PUNCHING", "LASER_CUTTING_SHEET"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a hole is too close to a sheet edge relative to thickness.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "hole_edge_to_part_edge_distance < 1 * sheet_thickness",
+      "params": { "ratio": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Holes too close to the edge can tear out, distort, or lose dimensional accuracy during punching or laser cutting.",
+      "details": "Minimum edge distance is commonly set at one material thickness.",
+      "reference": "Metalforming Magazine Sheet Metal DFM Guidelines; Geomiq Sheet Metal Design Guide"
+    },
+    "suggestion": "Move the hole so its edge is at least one sheet thickness from the part edge; 1.5–2T is preferred.",
+    "source": "Metalforming Magazine Sheet Metal DFM Guidelines",
+    "confidence": 0.96,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-028",
+    "name": "Hole-to-edge distance sheet metal preferred",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["PUNCHING", "LASER_CUTTING_SHEET"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a hole has sufficient preferred clearance from a sheet edge.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "hole_edge_to_part_edge_distance < 1.5 * sheet_thickness",
+      "params": { "ratio": 1.5, "operator": "lt" }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "A safe design zone of 1.5–2 times thickness provides more margin against edge distortion and tear-out.",
+      "details": "Greater edge distance improves punching and laser-cut quality.",
+      "reference": "Metalforming Magazine Sheet Metal DFM Guidelines"
+    },
+    "suggestion": "Place holes at least 1.5–2 times material thickness from the part edge where layout allows.",
+    "source": "Metalforming Magazine Sheet Metal DFM Guidelines",
+    "confidence": 0.93,
+    "enabled": false,
+    "feedback_weight": 0.7
+  },
+  {
+    "rule_id": "PROC-029",
+    "name": "Hole-to-hole spacing sheet metal",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["PUNCHING", "LASER_CUTTING_SHEET"],
+    "feature_type": "HOLE",
+    "description": "Checks whether holes are too closely spaced in sheet material.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "hole_edge_to_hole_edge_distance < 2 * sheet_thickness",
+      "params": { "ratio": 2.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Close holes can distort during punching or laser cutting and leave weak webs between cutouts.",
+      "details": "A minimum spacing of two times thickness is commonly recommended.",
+      "reference": "Geomiq Sheet Metal Design Guide; Metalforming Magazine DFM"
+    },
+    "suggestion": "Keep hole edges at least 2 times material thickness apart.",
+    "source": "Geomiq Sheet Metal Design Guide",
+    "confidence": 0.97,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-030",
+    "name": "Minimum thread engagement",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["TAPPING"],
+    "feature_type": "THREAD",
+    "description": "Checks whether thread engagement is below the common minimum for full-strength fastening.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and diameter is not None and depth < 1.0 * diameter",
+      "params": { "ratio": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Engagement around one nominal diameter is the conventional basis for avoiding thread stripping in many joints.",
+      "details": "Shorter engagement increases pull-out and stripping risk, especially in softer materials.",
+      "reference": "NIST Screw-Thread Handbook; Machinery's Handbook Thread Engagement Method"
+    },
+    "suggestion": "Provide at least one nominal diameter of engagement, then verify with a thread-shear calculation for the actual materials and load.",
+    "source": "NIST Screw-Thread Handbook",
+    "confidence": 0.88,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-031",
+    "name": "Counterbore depth vs screw head height",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["COUNTERBORING"],
+    "feature_type": "COUNTERBORE",
+    "description": "Checks whether a counterbore is deep enough for the mating screw-head height plus machining clearance.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "counterbore_depth < fastener_head_height + 0.25",
+      "params": { "clearance_mm": 0.25, "operator": "lt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "A shallow counterbore leaves the fastener head proud of the surface and may prevent assembly.",
+      "details": "Insufficient depth causes interference with mating parts and uneven clamping.",
+      "reference": "CNC Counterbore and Clearance-Hole Guidance"
+    },
+    "suggestion": "Set counterbore depth to screw-head height plus approximately 0.1–0.3 mm clearance.",
+    "source": "CNC Counterbore and Clearance-Hole Guidance",
+    "confidence": 0.78,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-032",
+    "name": "Countersink angle standardization",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["COUNTERSINKING"],
+    "feature_type": "COUNTERSINK",
+    "description": "Checks whether countersink angle matches common standard angles.",
+    "logic": {
+      "type": "EXISTENCE",
+      "condition": "countersink_angle not in [82, 90, 100, 120]",
+      "params": { "standard_angles_deg": [82, 90, 100, 120] }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "Standard countersink angles (82°, 90°, 100°, 120°) align with common fastener head geometries and tooling.",
+      "details": "Nonstandard angles require special cutters and increase cost.",
+      "reference": "Machinery's Handbook Countersink Standards"
+    },
+    "suggestion": "Use 82° or 90° countersink angles unless a specific fastener standard requires otherwise.",
+    "source": "Machinery's Handbook Countersink Standards",
+    "confidence": 0.85,
+    "enabled": false,
+    "feedback_weight": 0.6
+  },
+  {
+    "rule_id": "PROC-033",
+    "name": "Maximum groove depth vs tool width",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["GROOVING", "TURNING"],
+    "feature_type": "GROOVE",
+    "description": "Checks whether a turned groove is deep relative to its width.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "groove_depth > 3 * groove_width",
+      "params": { "ratio": 3.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Deep narrow grooves increase insert side rubbing, chip jamming, tool deflection, and risk of poor wall finish.",
+      "details": "Grooving inserts have limited side clearance and stiffness.",
+      "reference": "Turning Grooving Application Practice; Sandvik Coromant Grooving Guide"
+    },
+    "suggestion": "Increase groove width, reduce depth, specify a multi-pass groove strategy, or select dedicated deep-grooving tooling.",
+    "source": "Turning Grooving Application Practice",
+    "confidence": 0.68,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-034",
+    "name": "Minimum bore diameter for boring bars",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["BORING", "TURNING"],
+    "feature_type": "BORE",
+    "description": "Checks whether a bore is too small for standard boring bars.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "bore_diameter < 10",
+      "params": { "threshold_mm": 10, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Bores below about 10 mm require very small boring bars with poor stiffness and limited insert options.",
+      "details": "Small boring bars deflect easily and limit achievable tolerance and finish.",
+      "reference": "Sandvik Coromant Boring-Bar Application Principles"
+    },
+    "suggestion": "Increase bore diameter, use alternative internal machining (e.g., drilling/reaming), or accept specialized small-bore tooling.",
+    "source": "Sandvik Coromant Boring-Bar Application Principles",
+    "confidence": 0.82,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-035",
+    "name": "Bore depth-to-diameter warning",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["BORING", "TURNING"],
+    "feature_type": "BORE",
+    "description": "Checks whether a bored internal diameter has a high depth-to-diameter ratio.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "bore_depth > 4 * bore_diameter",
+      "params": { "ratio": 4.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Long boring bars deflect and chatter, causing taper, poor roundness, reduced finish, and limited achievable tolerance.",
+      "details": "Boring-bar stiffness decreases rapidly with length-to-diameter ratio.",
+      "reference": "Sandvik Coromant Boring-Bar Application Principles"
+    },
+    "suggestion": "Reduce depth, enlarge bore diameter, use a larger/damped boring bar, or machine from both ends.",
+    "source": "Sandvik Coromant Boring-Bar Application Principles",
+    "confidence": 0.82,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-036",
+    "name": "Bore depth-to-diameter critical limit",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["BORING", "TURNING"],
+    "feature_type": "BORE",
+    "description": "Checks whether a bored feature requires an extreme boring-bar reach.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "bore_depth > 10 * bore_diameter",
+      "params": { "ratio": 10.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "At very high length-to-diameter ratios, boring-bar vibration dominates unless specialized damped tooling is used.",
+      "details": "Deep bores beyond 10:1 require damped bars, conservative parameters, and often multiple setups.",
+      "reference": "Sandvik Coromant Deep-Boring Tooling Principles"
+    },
+    "suggestion": "Redesign for shorter reach, machine from both ends, or specify damped long-reach boring tooling.",
+    "source": "Sandvik Coromant Deep-Boring Tooling Principles",
+    "confidence": 0.76,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-037",
+    "name": "Minimum surface finish achievable with grinding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SURFACE_GRINDING", "CYLINDRICAL_GRINDING"],
+    "feature_type": "SURFACE",
+    "description": "Checks whether a requested surface finish requires grinding rather than milling/turning alone.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "surface_finish < 0.8 and process_plan_primary not in ['GRINDING', 'HONING', 'LAPPING']",
+      "params": { "threshold_Ra_um": 0.8 }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Ra values below about 0.8 µm generally require grinding, honing, or lapping rather than routine milling or turning.",
+      "details": "Fine finishes demand controlled wheel/stone selection, rigid setup, and often multiple passes.",
+      "reference": "Machinery's Handbook Surface-Finish by Process; UTEC Achievable Surface Finish by Process"
+    },
+    "suggestion": "Assign a grinding, honing, or lapping operation, or relax the surface-finish requirement.",
+    "source": "Machinery's Handbook Surface-Finish by Process",
+    "confidence": 0.87,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-038",
+    "name": "Grinding allowance surface grinding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SURFACE_GRINDING"],
+    "feature_type": "SURFACE",
+    "description": "Checks whether sufficient stock remains for surface grinding.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "grinding_stock_allowance < 0.05",
+      "params": { "threshold_mm": 0.05, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Surface grinding typically requires about 0.05–0.08 mm stock allowance to remove prior-process marks and distortion.",
+      "details": "Insufficient allowance may leave waviness or tool marks that grinding cannot fully remove.",
+      "reference": "Machinery's Handbook Grinding Allowances"
+    },
+    "suggestion": "Provide validated grinding stock allowance based on material, size, wheel, and required form.",
+    "source": "Machinery's Handbook Grinding Allowances",
+    "confidence": 0.8,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-039",
+    "name": "Grinding allowance cylindrical grinding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["CYLINDRICAL_GRINDING", "INTERNAL_GRINDING"],
+    "feature_type": "BORE",
+    "description": "Checks whether sufficient stock remains for cylindrical or internal grinding.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "grinding_stock_allowance_diameter < 0.13",
+      "params": { "threshold_mm": 0.13, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Cylindrical grinding typically requires about 0.13–0.25 mm diameter stock allowance.",
+      "details": "Insufficient allowance limits the ability to correct roundness, taper, and prior-process errors.",
+      "reference": "Machinery's Handbook Grinding Allowances"
+    },
+    "suggestion": "Provide validated grinding stock allowance based on diameter, material, and required tolerance.",
+    "source": "Machinery's Handbook Grinding Allowances",
+    "confidence": 0.78,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-040",
+    "name": "Minimum tolerance achievable with grinding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SURFACE_GRINDING", "CYLINDRICAL_GRINDING"],
+    "feature_type": "DIMENSION",
+    "description": "Checks whether a requested tolerance is within typical grinding capability.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "tolerance is not None and abs(tolerance) < 0.005",
+      "params": { "threshold_mm": 0.005, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Tolerances below ±0.005 mm generally require precision grinding, climate control, and high-resolution metrology.",
+      "details": "Sub-5 µm tolerances approach IT5–IT6 grade and are sensitive to thermal and machine errors.",
+      "reference": "ISO 2768 and IT Grade Context; Machinery's Handbook Precision Grinding"
+    },
+    "suggestion": "Confirm functional necessity, use GD&T with datums where appropriate, or relax the tolerance.",
+    "source": "ISO 2768 and IT Grade Context",
+    "confidence": 0.75,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-041",
+    "name": "Minimum internal corner radius wire EDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["WIRE_EDM"],
+    "feature_type": "POCKET",
+    "description": "Checks whether an internal corner radius is feasible for wire EDM given typical wire diameters.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "radius is not None and radius < 0.1",
+      "params": { "threshold_mm": 0.1, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Wire EDM internal corner radius is limited by wire diameter and spark gap; radii below 0.1 mm are difficult.",
+      "details": "Typical wire diameters (0.1–0.3 mm) and overcut define minimum achievable radius.",
+      "reference": "EDM Wire EDM DFM Guidelines"
+    },
+    "suggestion": "Increase internal corner radius to at least 0.1–0.2 mm for reliable wire EDM.",
+    "source": "EDM Wire EDM DFM Guidelines",
+    "confidence": 0.88,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-042",
+    "name": "Minimum internal corner radius sinker EDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["EDM"],
+    "feature_type": "POCKET",
+    "description": "Checks whether an internal corner radius is feasible for sinker EDM.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "radius is not None and radius < 0.1",
+      "params": { "threshold_mm": 0.1, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Sinker EDM corner radius is limited by electrode geometry and spark gap; radii below 0.1 mm are challenging.",
+      "details": "Electrode wear and spark gap typically require at least 0.1–1.0 mm internal radii.",
+      "reference": "EDM Sinker EDM DFM Guidelines"
+    },
+    "suggestion": "Increase internal corner radius to at least 0.1–1.0 mm depending on electrode and tolerance requirements.",
+    "source": "EDM Sinker EDM DFM Guidelines",
+    "confidence": 0.85,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-043",
+    "name": "Wire diameter vs corner radius relationship",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["WIRE_EDM"],
+    "feature_type": "POCKET",
+    "description": "Checks whether wire diameter is compatible with desired corner radius.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "wire_diameter > 2 * radius",
+      "params": { "ratio": 2.0, "operator": "gt" }
+    },
+    "severity": "RED",
+    "explanation": {
+      "summary": "Wire diameter must be less than approximately twice the desired internal corner radius to form the corner.",
+      "details": "The wire path and spark gap prevent corners tighter than the wire geometry allows.",
+      "reference": "EDM Wire EDM DFM Guidelines"
+    },
+    "suggestion": "Select a finer wire or increase the internal corner radius.",
+    "source": "EDM Wire EDM DFM Guidelines",
+    "confidence": 0.9,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-044",
+    "name": "Minimum wall thickness EDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["WIRE_EDM", "EDM"],
+    "feature_type": "WALL",
+    "description": "Checks whether a wall is too thin for reliable EDM without deformation.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "thickness is not None and thickness < 0.8",
+      "params": { "threshold_mm": 0.8, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Walls below 0.8 mm can deform under EDM thermal and flushing forces.",
+      "details": "Thin sections are susceptible to warpage and dimensional drift during EDM.",
+      "reference": "EDM DFM Guidelines"
+    },
+    "suggestion": "Increase wall thickness to at least 0.8 mm or use specialized fixturing and low-energy EDM parameters.",
+    "source": "EDM DFM Guidelines",
+    "confidence": 0.82,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-045",
+    "name": "Maximum depth-to-width ratio EDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["EDM", "WIRE_EDM"],
+    "feature_type": "POCKET",
+    "description": "Checks whether an EDM feature exceeds a practical depth-to-width ratio.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "depth is not None and width is not None and depth > 20 * width",
+      "params": { "ratio": 20.0, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Very deep narrow EDM features have poor dielectric flushing and increased taper or electrode-deflection risk.",
+      "details": "Depth-to-width ratios above 20:1 require careful process planning and may need multiple electrodes or wire paths.",
+      "reference": "EDM DFM Guidelines"
+    },
+    "suggestion": "Reduce depth, increase width, or split the feature into multiple operations.",
+    "source": "EDM DFM Guidelines",
+    "confidence": 0.7,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-046",
+    "name": "Minimum bend radius mild steel",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "AIR_BENDING"],
+    "feature_type": "BEND",
+    "description": "Checks whether the internal bend radius for mild steel is below the recommended minimum.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "material is not None and radius is not None and thickness is not None and material == 'mild_steel' and radius < thickness",
+      "params": { "ratio": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Mild steel typically requires an inside bend radius of at least one material thickness to avoid cracking.",
+      "details": "Tight radii concentrate strain on the outside bend fibers and increase cracking and thinning.",
+      "reference": "Xometry Sheet Metal Bend-Radius Reference; CIF Proto DFM for Sheet Metal"
+    },
+    "suggestion": "Set inside bend radius to at least 1× material thickness for mild steel.",
+    "source": "Xometry Sheet Metal Bend-Radius Reference",
+    "confidence": 0.98,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-047",
+    "name": "Minimum bend radius 6061-T6 aluminum",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "AIR_BENDING"],
+    "feature_type": "BEND",
+    "description": "Checks whether the internal bend radius for 6061-T6 aluminum is below the recommended minimum.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "material is not None and radius is not None and thickness is not None and material == 'aluminum_6061_T6' and radius < 3 * thickness",
+      "params": { "ratio": 3.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "6061-T6 aluminum is prone to outside-fiber cracking during tight bends due to its temper and lower formability.",
+      "details": "This alloy typically requires larger bend radii than more formable aluminum grades.",
+      "reference": "CIF Proto DFM for Sheet Metal; JS Precision Sheet Metal DFM Guidance"
+    },
+    "suggestion": "Use an inside bend radius of at least 3× thickness for 6061-T6 aluminum.",
+    "source": "CIF Proto DFM for Sheet Metal",
+    "confidence": 0.84,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-048",
+    "name": "Minimum bend radius 304 stainless",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "AIR_BENDING"],
+    "feature_type": "BEND",
+    "description": "Checks whether the internal bend radius for 304 stainless is below the recommended minimum.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "material is not None and radius is not None and thickness is not None and material == 'stainless_304' and radius < 1.5 * thickness",
+      "params": { "ratio": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "304 stainless work-hardens during bending and typically requires at least 1.5× thickness bend radius.",
+      "details": "Tighter radii increase cracking and springback variability.",
+      "reference": "CIF Proto DFM for Sheet Metal; Xometry Sheet Metal Bend-Radius Reference"
+    },
+    "suggestion": "Use an inside bend radius of at least 1.5× thickness for 304 stainless.",
+    "source": "CIF Proto DFM for Sheet Metal",
+    "confidence": 0.89,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-049",
+    "name": "Hole-to-bend distance sheet metal",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "PUNCHING"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a hole is sufficiently far from a bend line.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "center_to_bend_distance < 2.5 * sheet_thickness + inside_radius",
+      "params": { "ratio": 2.5 }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Holes placed too near bends can elongate, distort, or crack as material flows through the bend zone.",
+      "details": "A distance of at least 2.5× thickness plus bend radius is commonly recommended.",
+      "reference": "Geomiq Sheet Metal Design Guide; Xometry Sheet Metal Bending Tips"
+    },
+    "suggestion": "Move hole center at least 2.5× sheet thickness plus bend radius from the bend line.",
+    "source": "Geomiq Sheet Metal Design Guide",
+    "confidence": 0.97,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-050",
+    "name": "Slot-to-bend distance sheet metal",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "PUNCHING"],
+    "feature_type": "SLOT",
+    "description": "Checks whether a slot has sufficient clearance from a bend edge.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "slot_center_to_bend_distance < 4 * sheet_thickness + inside_radius",
+      "params": { "ratio": 4.0 }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Slots need more bend clearance than round holes because their long edges concentrate deformation and can tear or distort.",
+      "details": "A distance of at least 4× thickness plus bend radius is commonly recommended for slots.",
+      "reference": "Xometry Sheet Metal Bending Tips; Geomiq Sheet Metal Design Guide"
+    },
+    "suggestion": "Move the slot center at least 4× sheet thickness plus bend radius from the bend line.",
+    "source": "Xometry Sheet Metal Bending Tips",
+    "confidence": 0.96,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-051",
+    "name": "Minimum hole diameter vs sheet thickness",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["PUNCHING", "LASER_CUTTING_SHEET"],
+    "feature_type": "HOLE",
+    "description": "Checks whether a punched or laser-cut hole is smaller than the material thickness.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "diameter is not None and thickness is not None and diameter < thickness",
+      "params": { "ratio": 1.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Holes smaller than material thickness are harder to punch cleanly and can cause tool breakage or distortion.",
+      "details": "Punching very small holes in thick sheet increases tool stress and feature variability.",
+      "reference": "Protolabs Sheet Metal Design Guidelines"
+    },
+    "suggestion": "Use hole or slot widths at least equal to sheet thickness, or confirm laser/punch capability.",
+    "source": "Protolabs Sheet Metal Design Guidelines",
+    "confidence": 0.96,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-052",
+    "name": "Minimum flange length for bending",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING", "AIR_BENDING"],
+    "feature_type": "FLANGE",
+    "description": "Checks whether a flange is long enough for conventional press-brake tooling.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "flange_length < 2 * sheet_thickness + inside_radius",
+      "params": { "ratio": 2.0 }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Short flanges may not provide sufficient die and punch contact area and can be difficult to form accurately.",
+      "details": "Insufficient flange length leads to slippage and angle variability.",
+      "reference": "Geomiq Sheet Metal Design Guide; Xometry Sheet Metal Bending Tips"
+    },
+    "suggestion": "Increase flange length to at least 2× material thickness plus inside bend radius.",
+    "source": "Geomiq Sheet Metal Design Guide",
+    "confidence": 0.85,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-053",
+    "name": "Bend relief depth requirement",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SHEET_METAL_BENDING"],
+    "feature_type": "BEND_RELIEF",
+    "description": "Checks whether bend-relief depth is adequate relative to inside bend radius and sheet thickness.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "relief_depth < inside_radius + sheet_thickness",
+      "params": { "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Insufficient relief leaves material trapped at the bend termination, causing tearing, bulging, or flange distortion.",
+      "details": "Bend relief must extend beyond the tangent point of the bend.",
+      "reference": "JS Precision Sheet Metal DFM Guidance; Protolabs Sheet Metal Design Guidance"
+    },
+    "suggestion": "Set bend-relief depth to at least bend radius plus sheet thickness.",
+    "source": "JS Precision Sheet Metal DFM Guidance",
+    "confidence": 0.92,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-054",
+    "name": "Tab width vs sheet thickness",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["LASER_CUTTING_SHEET", "PUNCHING"],
+    "feature_type": "TAB",
+    "description": "Checks whether a tab is within the recommended width range relative to sheet thickness.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "tab_width < 3 * sheet_thickness or tab_width > 5 * sheet_thickness",
+      "params": { "ratio_min": 3.0, "ratio_max": 5.0 }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "Tab width of 3–5× material thickness balances strength and ease of assembly/disassembly.",
+      "details": "Very narrow tabs can deform; very wide tabs are harder to engage.",
+      "reference": "CIF Proto DFM for Sheet Metal; Tab-and-Slot Design Rules"
+    },
+    "suggestion": "Design tab width in the range of 3–5× sheet thickness.",
+    "source": "CIF Proto DFM for Sheet Metal",
+    "confidence": 0.75,
+    "enabled": false,
+    "feedback_weight": 0.6
+  },
+  {
+    "rule_id": "PROC-055",
+    "name": "Tab-and-slot clearance",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["LASER_CUTTING_SHEET", "PUNCHING"],
+    "feature_type": "SLOT",
+    "description": "Checks whether tab-and-slot clearance is within the recommended range.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "tab_slot_clearance < 0.1 or tab_slot_clearance > 0.15",
+      "params": { "min_mm": 0.1, "max_mm": 0.15 }
+    },
+    "severity": "INFO",
+    "explanation": {
+      "summary": "Clearance of 0.1–0.15 mm between tab and slot provides a snug fit while allowing assembly.",
+      "details": "Too little clearance causes interference; too much reduces alignment benefit.",
+      "reference": "CIF Proto DFM for Sheet Metal; Tab-and-Slot Design Rules"
+    },
+    "suggestion": "Set tab-and-slot clearance to 0.1–0.15 mm.",
+    "source": "CIF Proto DFM for Sheet Metal",
+    "confidence": 0.72,
+    "enabled": false,
+    "feedback_weight": 0.6
+  },
+  {
+    "rule_id": "PROC-056",
+    "name": "Minimum sheet thickness for welding aluminum",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["MIG_WELDING", "TIG_WELDING"],
+    "feature_type": "WELD_JOINT",
+    "description": "Checks whether aluminum sheet thickness is below the practical minimum for welding.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "material is not None and thickness is not None and material == 'aluminum' and thickness < 1.5",
+      "params": { "threshold_mm": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Aluminum below about 1.5 mm is difficult to weld without burn-through and distortion.",
+      "details": "Thin aluminum requires specialized processes (e.g., laser welding) or mechanical joining.",
+      "reference": "Machinery's Handbook Welding Design Guidelines"
+    },
+    "suggestion": "Increase thickness to at least 1.5 mm or consider laser welding, brazing, or mechanical fastening.",
+    "source": "Machinery's Handbook Welding Design Guidelines",
+    "confidence": 0.85,
+    "enabled": true,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-057",
+    "name": "Minimum spot weld pitch",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SPOT_WELDING"],
+    "feature_type": "WELD_JOINT",
+    "description": "Checks whether spot weld spacing is below the recommended minimum pitch.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "spot_weld_pitch < 10 * sheet_thickness",
+      "params": { "ratio": 10.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Closely spaced spot welds can cause excessive heat input, distortion, and shunting.",
+      "details": "A pitch of at least 10× material thickness is commonly recommended.",
+      "reference": "Machinery's Handbook Spot Welding Guidelines"
+    },
+    "suggestion": "Increase spot weld pitch to at least 10× material thickness.",
+    "source": "Machinery's Handbook Spot Welding Guidelines",
+    "confidence": 0.82,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-058",
+    "name": "Minimum edge distance for spot welds",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SPOT_WELDING"],
+    "feature_type": "WELD_JOINT",
+    "description": "Checks whether a spot weld is too close to a sheet edge.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "spot_weld_center_to_edge_distance < 1.5 * sheet_thickness",
+      "params": { "ratio": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Spot welds near edges can cause edge distortion, cracking, and reduced joint strength.",
+      "details": "A minimum edge distance of about 1.5× thickness is commonly recommended.",
+      "reference": "Machinery's Handbook Spot Welding Guidelines"
+    },
+    "suggestion": "Move spot weld center at least 1.5× sheet thickness from the edge.",
+    "source": "Machinery's Handbook Spot Welding Guidelines",
+    "confidence": 0.8,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-059",
+    "name": "Minimum wall thickness FDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["FDM"],
+    "feature_type": "WALL",
+    "description": "Checks whether an FDM wall is below the recommended minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'FDM' and thickness < 0.8",
+      "params": { "threshold_mm": 0.8, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "FDM walls below 0.8 mm are prone to poor layer adhesion, warping, and breakage.",
+      "details": "Typical 0.4 mm nozzle and two perimeters define this practical minimum.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Use wall thickness of at least 0.8 mm for FDM parts.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-060",
+    "name": "Maximum overhang angle FDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["FDM"],
+    "feature_type": "OVERHANG",
+    "description": "Checks whether an overhang angle exceeds the typical support-free limit for FDM.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'FDM' and overhang_angle > 45",
+      "params": { "threshold_deg": 45, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "FDM overhangs steeper than about 45° from vertical typically require support material.",
+      "details": "Exceeding this angle increases sagging, poor surface finish, and support-removal effort.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Limit overhangs to 45° from vertical or design support structures.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-061",
+    "name": "Minimum hole diameter FDM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["FDM"],
+    "feature_type": "HOLE",
+    "description": "Checks whether an FDM hole is below the recommended minimum diameter.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'FDM' and diameter < 2.0",
+      "params": { "threshold_mm": 2.0, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "FDM holes below 2 mm are prone to closure, poor roundness, and support issues.",
+      "details": "Small holes are sensitive to material shrinkage and layer stepping.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Use hole diameters of at least 2 mm for FDM parts.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.94,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-062",
+    "name": "Minimum wall thickness SLA",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SLA"],
+    "feature_type": "WALL",
+    "description": "Checks whether an SLA wall is below the recommended minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'SLA' and thickness < 0.5",
+      "params": { "threshold_mm": 0.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "SLA walls below 0.5 mm are fragile and sensitive to resin drainage and cure variability.",
+      "details": "Very thin SLA features can warp or break during cleaning and post-cure.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Use wall thickness of at least 0.5 mm for SLA parts.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.93,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-063",
+    "name": "Minimum wall thickness metal AM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SLM", "DMLS", "EBM"],
+    "feature_type": "WALL",
+    "description": "Checks whether a metal AM wall is below the recommended minimum thickness.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process in ['SLM', 'DMLS', 'EBM'] and thickness < 0.3",
+      "params": { "threshold_mm": 0.3, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Metal AM walls below 0.3–0.5 mm are prone to lack-of-fusion, distortion, and support issues.",
+      "details": "Very thin metal features can warp or fail to build reliably.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Use wall thickness of at least 0.3–0.5 mm for metal AM parts.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.9,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-064",
+    "name": "Maximum overhang angle metal AM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SLM", "DMLS"],
+    "feature_type": "OVERHANG",
+    "description": "Checks whether an overhang angle exceeds the typical support-free limit for metal AM.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process in ['SLM', 'DMLS'] and overhang_angle > 45",
+      "params": { "threshold_deg": 45, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Metal AM overhangs steeper than about 30–45° from vertical typically require support structures.",
+      "details": "Exceeding this angle increases dross, poor surface finish, and support-removal effort.",
+      "reference": "EduFacturing DFAM Design Rules"
+    },
+    "suggestion": "Limit overhangs to 30–45° from vertical or design support structures.",
+    "source": "EduFacturing DFAM Design Rules",
+    "confidence": 0.88,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-065",
+    "name": "Minimum powder-removal channel diameter metal AM",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SLM", "DMLS"],
+    "feature_type": "CHANNEL",
+    "description": "Checks whether an internal channel is large enough for powder removal in metal AM.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process in ['SLM', 'DMLS'] and channel_diameter < 5",
+      "params": { "threshold_mm": 5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Internal channels below about 5 mm can trap unmelted powder in metal AM parts.",
+      "details": "Trapped powder affects mass, balance, and post-processing.",
+      "reference": "Metal AM DFM Guidelines"
+    },
+    "suggestion": "Design internal channels with diameter at least 5 mm and provide powder-removal access.",
+    "source": "Metal AM DFM Guidelines",
+    "confidence": 0.85,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-066",
+    "name": "Minimum wall thickness injection molding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "WALL",
+    "description": "Checks whether an injection-molded wall is below the material-specific recommended range.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'INJECTION_MOLDING' and thickness < 0.8",
+      "params": { "threshold_mm": 0.8, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Walls below about 0.8 mm are difficult to fill consistently in many thermoplastics.",
+      "details": "Very thin walls increase injection pressure, shear, and risk of short shots.",
+      "reference": "Protolabs Injection Molding Design Guidelines"
+    },
+    "suggestion": "Use wall thickness within the material's recommended range (often 0.8–3 mm).",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.92,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-067",
+    "name": "Draft angle minimum injection molding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "WALL",
+    "description": "Checks whether vertical faces have sufficient draft for ejection.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'INJECTION_MOLDING' and draft_angle < 0.5",
+      "params": { "threshold_deg": 0.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Draft angles below 0.5° can cause ejection difficulties, drag marks, and part damage.",
+      "details": "Insufficient draft increases friction and ejection force.",
+      "reference": "Protolabs Injection Molding Design Guidelines"
+    },
+    "suggestion": "Apply at least 0.5° draft on vertical faces; 1–2° is common, more for textured surfaces.",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-068",
+    "name": "Rib thickness vs wall thickness injection molding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "RIB",
+    "description": "Checks whether a rib is too thick relative to the nominal wall.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "process == 'INJECTION_MOLDING' and rib_thickness > 0.6 * nominal_wall_thickness",
+      "params": { "ratio": 0.6, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Ribs thicker than about 60% of the nominal wall create thick sections that cool slowly and generate sink marks.",
+      "details": "Excessive rib thickness causes differential shrinkage and cosmetic defects.",
+      "reference": "Protolabs Injection Molding Design Guidelines; Fictiv IM Design Guide"
+    },
+    "suggestion": "Keep rib thickness at 40–60% of nominal wall thickness.",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.96,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-069",
+    "name": "Boss wall thickness vs nominal wall injection molding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "BOSS",
+    "description": "Checks whether a boss wall is too thick relative to the nominal wall.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "process == 'INJECTION_MOLDING' and boss_wall_thickness > 0.6 * nominal_wall_thickness",
+      "params": { "ratio": 0.6, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Boss walls thicker than about 60% of nominal wall create thick sections that sink and warp.",
+      "details": "Thick bosses cool slowly and shrink more, causing sink marks and potential cracking.",
+      "reference": "Protolabs Injection Molding Design Guidelines; Fictiv IM Design Guide"
+    },
+    "suggestion": "Keep boss wall thickness at 40–60% of nominal wall thickness.",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.95,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-070",
+    "name": "Uniform wall thickness principle injection molding",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "WALL",
+    "description": "Checks whether wall thickness varies excessively across the part.",
+    "logic": {
+      "type": "COMPARISON",
+      "condition": "process == 'INJECTION_MOLDING' and max_wall_thickness > 1.4 * min_wall_thickness",
+      "params": { "ratio": 1.4, "operator": "gt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Large wall-thickness variations cause differential cooling, shrinkage, sink marks, and warpage.",
+      "details": "Uniform wall thickness improves fill, packing, and dimensional stability.",
+      "reference": "Protolabs Injection Molding Design Guidelines"
+    },
+    "suggestion": "Keep all walls within 40–60% of adjacent thickness and inside the material's recommended range.",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.94,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-071",
+    "name": "Minimum sand casting wall thickness",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SAND_CASTING"],
+    "feature_type": "WALL",
+    "description": "Checks whether a sand-cast wall is below the typical minimum for sound metal flow.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'SAND_CASTING' and thickness < 3",
+      "params": { "threshold_mm": 3, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Sand casting typically requires walls of at least 3 mm to ensure proper metal flow and avoid cold shuts.",
+      "details": "Very thin sand-cast sections are prone to misruns and porosity.",
+      "reference": "Casting DFM Guidelines"
+    },
+    "suggestion": "Use wall thickness of at least 3 mm for sand-cast parts, subject to alloy and size.",
+    "source": "Casting DFM Guidelines",
+    "confidence": 0.85,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-072",
+    "name": "Minimum investment casting wall thickness",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INVESTMENT_CASTING"],
+    "feature_type": "WALL",
+    "description": "Checks whether an investment-cast wall is below the typical minimum.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'INVESTMENT_CASTING' and thickness < 1",
+      "params": { "threshold_mm": 1, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Investment casting can produce thinner walls than sand casting, but below about 1 mm risks misruns.",
+      "details": "Very thin investment-cast sections are sensitive to wax pattern and shell integrity.",
+      "reference": "Casting DFM Guidelines"
+    },
+    "suggestion": "Use wall thickness of at least 1 mm for investment-cast parts, subject to alloy and size.",
+    "source": "Casting DFM Guidelines",
+    "confidence": 0.82,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-073",
+    "name": "Minimum die casting wall thickness aluminum",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["DIE_CASTING", "PRESSURE_DIE_CASTING"],
+    "feature_type": "WALL",
+    "description": "Checks whether a die-cast aluminum wall is below the typical minimum.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process in ['DIE_CASTING', 'PRESSURE_DIE_CASTING'] and material == 'aluminum' and thickness < 0.8",
+      "params": { "threshold_mm": 0.8, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Die-cast aluminum walls below about 0.8 mm are difficult to fill consistently and may have porosity.",
+      "details": "High-pressure die casting allows thin walls but has practical limits.",
+      "reference": "Die Casting DFM Guidelines"
+    },
+    "suggestion": "Use wall thickness of at least 0.8 mm for die-cast aluminum parts.",
+    "source": "Die Casting DFM Guidelines",
+    "confidence": 0.88,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-074",
+    "name": "Draft angle sand casting",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["SAND_CASTING"],
+    "feature_type": "WALL",
+    "description": "Checks whether vertical faces have sufficient draft for pattern removal in sand casting.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'SAND_CASTING' and draft_angle < 1",
+      "params": { "threshold_deg": 1, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Sand casting patterns typically require at least 1° draft to avoid mold damage during withdrawal.",
+      "details": "Insufficient draft can tear the sand mold and degrade dimensional accuracy.",
+      "reference": "Casting DFM Guidelines"
+    },
+    "suggestion": "Apply at least 1° draft on vertical faces for sand casting; 2–3° is common.",
+    "source": "Casting DFM Guidelines",
+    "confidence": 0.9,
+    "enabled": false,
+    "feedback_weight": 1.0
+  },
+  {
+    "rule_id": "PROC-075",
+    "name": "Draft angle injection molding textured surfaces",
+    "category": "PROCESS_SPECIFIC",
+    "process": ["INJECTION_MOLDING"],
+    "feature_type": "WALL",
+    "description": "Checks whether textured surfaces have sufficient draft for ejection.",
+    "logic": {
+      "type": "THRESHOLD",
+      "condition": "process == 'INJECTION_MOLDING' and surface_texture_depth > 0 and draft_angle < 1.5",
+      "params": { "threshold_deg": 1.5, "operator": "lt" }
+    },
+    "severity": "YELLOW",
+    "explanation": {
+      "summary": "Textured surfaces increase friction and typically require at least 1.5° draft per side.",
+      "details": "Insufficient draft on textured faces causes drag marks and ejection issues.",
+      "reference": "Protolabs Injection Molding Design Guidelines; Fictiv IM Design Guide"
+    },
+    "suggestion": "Apply at least 1.5° draft on textured surfaces; more for deeper textures.",
+    "source": "Protolabs Injection Molding Design Guidelines",
+    "confidence": 0.93,
+    "enabled": false,
+    "feedback_weight": 1.0
+  }
+]

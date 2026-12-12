@@ -1,0 +1,126 @@
+{
+  "standard": "MED",
+  "family": "GP",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-GP-001",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "requirement": "Lines on the drawing shall be of uniform thickness and density.",
+      "checklist_line": "Line thickness or density is not uniform",
+      "condition": "any(v.get('line_thickness_varies') or v.get('line_density_varies') for v in m['views'])",
+      "feature_type": "view",
+      "suggestion": "Redraw affected lines with uniform thickness and density"
+    },
+    {
+      "id": "MED-GP-002",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Content",
+      "severity": "MINOR",
+      "requirement": "Fancy printing, shading and associated artistry shall be eliminated from engineering drawings.",
+      "checklist_line": "Decorative printing, shading or artistry on drawing",
+      "condition": "bool(m['drawing'].get('contains_decorative_artistry') or m['drawing'].get('contains_shading') or m['drawing'].get('uses_non_standard_font'))",
+      "feature_type": "sheet",
+      "suggestion": "Remove decorative content; engineering drawings communicate specification, not illustration"
+    },
+    {
+      "id": "MED-GP-003",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Content",
+      "severity": "MAJOR",
+      "requirement": "Only the information required to ensure accurate, clear communication shall be included on the drawing.",
+      "checklist_line": "Extraneous information not needed for definition",
+      "condition": "any(n.get('is_extraneous') for n in m['notes'])",
+      "feature_type": "note",
+      "suggestion": "Remove notes or content that do not contribute to the definition"
+    },
+    {
+      "id": "MED-GP-004",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The drawing shall be adequately dimensioned but not over-dimensioned, with no unnecessary details.",
+      "checklist_line": "Over-dimensioned, under-dimensioned, or contains unnecessary detail",
+      "condition": "bool(m['drawing'].get('over_dimensioned') or m['drawing'].get('under_dimensioned'))",
+      "feature_type": "sheet",
+      "suggestion": "Remove duplicate dimensions, add missing ones, and delete unnecessary detail"
+    },
+    {
+      "id": "MED-GP-005",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Content",
+      "severity": "MAJOR",
+      "requirement": "A drawing shall communicate an exact requirement or specification which cannot be misinterpreted.",
+      "checklist_line": "Drawing is ambiguous or can be misinterpreted",
+      "condition": "bool(m['drawing'].get('has_ambiguous_specification'))",
+      "feature_type": "sheet",
+      "suggestion": "Add ambiguity by adding views, dimensions, or notes"
+    },
+    {
+      "id": "MED-GP-006",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.1",
+      "category": "Compliance",
+      "severity": "MAJOR",
+      "requirement": "Drawings shall conform to the accepted national standard (BS 8888 in the UK) and to any referenced standards.",
+      "checklist_line": "Drawing does not state the standard under which it is prepared",
+      "condition": "not m['drawing'].get('standard_cited')",
+      "feature_type": "sheet",
+      "suggestion": "Add a note or title-block entry citing the applicable drawing standard"
+    },
+    {
+      "id": "MED-GP-007",
+      "standard": "MED",
+      "family": "GP",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Preface",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "requirement": "The decimal marker shall be a comma in drawings prepared to BS 8888.",
+      "checklist_line": "Decimal point used instead of comma",
+      "condition": "m['drawing'].get('decimal_marker') == 'point' and m['drawing'].get('standard_cited') == 'BS 8888'",
+      "feature_type": "sheet",
+      "suggestion": "Replace decimal points with commas for BS 8888 drawings"
+    }
+  ]
+}

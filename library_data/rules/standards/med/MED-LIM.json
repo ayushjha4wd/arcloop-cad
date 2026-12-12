@@ -1,0 +1,160 @@
+{
+  "standard": "MED",
+  "family": "LIM",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-LIM-001",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "CRITICAL",
+      "requirement": "Limits of size shall be quoted as upper and lower limit values with the upper limit above the lower limit and both to the same number of decimal places.",
+      "checklist_line": "Limit values must be stacked upper-over-lower with matching decimal places",
+      "condition": "bool(it['limit_style'] == 'limit_values' and (not it.get('upper_limit') or not it.get('lower_limit') or it.get('upper_limit') <= it.get('lower_limit') or not it['same_decimal_places']))",
+      "feature_type": "dimension",
+      "suggestion": "Add quote upper limit above lower limit with matching decimal places"
+    },
+    {
+      "id": "MED-LIM-002",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "A dimension may be quoted as a basic size plus deviations; the nominal dimension need not have the same number of decimal places as the deviations.",
+      "checklist_line": "Verify A dimension may be quoted as a basic size plus deviations; the nominal dimension",
+      "condition": "bool(it['limit_style'] == 'basic_plus_deviation' and it.get('upper_deviation') is None and it.get('lower_deviation') is None)",
+      "feature_type": "dimension",
+      "suggestion": "Add the upper and lower deviations to the basic size"
+    },
+    {
+      "id": "MED-LIM-003",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "When a hole or shaft tolerance is quoted with an ISO fit code, the code shall be followed by the deviation values in brackets, e.g. 90H7 (+0.035 / 0).",
+      "checklist_line": "ISO fit code not followed by bracketed deviations",
+      "condition": "bool(it['has_iso_fit_code'] and not it['fit_code_with_deviation'])",
+      "feature_type": "dimension",
+      "suggestion": "Add the bracketed upper and lower deviations after the ISO code"
+    },
+    {
+      "id": "MED-LIM-004",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Unilateral limits shall have the maximum and minimum limits of size disposed on the same side of the basic size; bilateral limits shall be disposed above and below the basic size.",
+      "checklist_line": "Limit disposition inconsistent with declared unilateral or bilateral style",
+      "condition": "bool((it.get('limit_is_unilateral') and not (it.get('upper_limit') >= it.get('basic_size', 0) and it.get('lower_limit') >= it.get('basic_size', 0))) or (it.get('limit_is_bilateral') and not (it.get('upper_limit') > it.get('basic_size', 0) and it.get('lower_limit') < it.get('basic_size', 0))))",
+      "feature_type": "dimension",
+      "suggestion": "Add place both limits on the same side for unilateral, or straddling the basic size for bilateral"
+    },
+    {
+      "id": "MED-LIM-005",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "General tolerances shall be indicated by a standard note in a box, e.g. EXCEPT WHERE OTHERWISE STATED GENERAL TOLERANCES TO BE ±0.1.",
+      "checklist_line": "General tolerance note missing or not boxed",
+      "condition": "bool(it['has_general_tolerance_note'] is False)",
+      "feature_type": "sheet",
+      "suggestion": "Add a boxed general tolerance note to the drawing"
+    },
+    {
+      "id": "MED-LIM-006",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "General casting tolerances shall be indicated by a standard note in a box, e.g. GENERAL CASTING TOLERANCE ±0.3.",
+      "checklist_line": "General casting tolerance note missing or not boxed",
+      "condition": "bool(m['drawing'].get('is_casting_drawing') and not it['has_general_casting_tolerance_note'])",
+      "feature_type": "sheet",
+      "suggestion": "Add a boxed general casting tolerance note"
+    },
+    {
+      "id": "MED-LIM-007",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Hole-basis fits shall use a constant basic hole diameter with varying shaft sizes; shaft-basis fits shall use a constant basic shaft diameter with varying hole sizes.",
+      "checklist_line": "Basis of fits inconsistent with declared system",
+      "condition": "bool((m['drawing'].get('is_hole_basis_system') and not m['drawing'].get('hole_diameter_is_constant')) or (m['drawing'].get('is_shaft_basis_system') and not m['drawing'].get('shaft_diameter_is_constant')))",
+      "feature_type": "sheet",
+      "suggestion": "Add maintain a constant diameter for the basis member of the fit"
+    },
+    {
+      "id": "MED-LIM-008",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "CRITICAL",
+      "requirement": "The envelope requirement (Taylor principle) shall be indicated by the symbol Ⓔ following the linear tolerance; it requires the surface to be contained within an envelope of perfect form at maximum ...",
+      "checklist_line": "Envelope symbol Ⓔ missing when envelope requirement is intended",
+      "condition": "bool(m['drawing'].get('uses_envelope_requirement') and not any(g.get('has_envelope_symbol') for g in m['gdt_frames']))",
+      "feature_type": "gdt_frame",
+      "suggestion": "See also (Envelope requirement); Add the Ⓔ symbol after the linear tolerance"
+    },
+    {
+      "id": "MED-LIM-009",
+      "standard": "MED",
+      "family": "LIM",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.19",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "requirement": "Under the Principle of Independence, limits of size apply to local two-point measurements of a feature regardless of form.",
+      "checklist_line": "Independence principle used without corresponding note or symbol",
+      "condition": "bool(m['drawing'].get('uses_independence_principle') and not m['drawing'].get('has_independence_note'))",
+      "feature_type": "sheet",
+      "suggestion": "Add a note stating the limits apply independently of form"
+    }
+  ]
+}

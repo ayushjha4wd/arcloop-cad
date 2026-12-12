@@ -1,0 +1,177 @@
+{
+  "standard": "MED",
+  "family": "PRD",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-PRD-001",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "A production drawing shall include a title block containing the drawing number, issue number, projection symbol, scale, material specification, and the name of the drawing office or firm.",
+      "checklist_line": "Production drawing title block missing required information",
+      "condition": "any(not it.get(k) for k in ['has_title_block','has_drawing_number','has_issue_number','has_projection_symbol','has_scale','has_material_spec'])",
+      "feature_type": "sheet",
+      "suggestion": "Complete the title block with the missing information"
+    },
+    {
+      "id": "MED-PRD-002",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "A production drawing shall contain a general note UNLESS OTHERWISE STATED (UOS) or equivalent to qualify dimensions that do not carry their own tolerance.",
+      "checklist_line": "UOS note missing from production drawing",
+      "condition": "bool(not it['has_unless_otherwise_stated_note'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the note UNLESS OTHERWISE STATED (UOS) or equivalent"
+    },
+    {
+      "id": "MED-PRD-003",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "Where a broad manufacturing tolerance is to apply across the drawing, an UNSPECIFIED TOLERANCES note shall state the general tolerances for dimensions and radii.",
+      "checklist_line": "General tolerances note missing from production drawing",
+      "condition": "not it.get('general_tolerance_note_present')",
+      "feature_type": "sheet",
+      "suggestion": "Add a general tolerance note, e.g"
+    },
+    {
+      "id": "MED-PRD-004",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "A production drawing containing an assembly shall include a parts list with item numbers, descriptions, quantities, and materials.",
+      "checklist_line": "Parts list missing or incomplete on assembly drawing",
+      "condition": "bool(it.get('is_assembly_drawing') and not it['has_parts_list'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the parts list"
+    },
+    {
+      "id": "MED-PRD-005",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "A production drawing shall include a revision block recording the issue number, date, and a brief description of the change.",
+      "checklist_line": "Revision block missing from production drawing",
+      "condition": "bool(not it['has_revision_block'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the revision block"
+    },
+    {
+      "id": "MED-PRD-006",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MINOR",
+      "requirement": "The parts list should be laid out so that additional parts can be appended at the end for future modifications.",
+      "checklist_line": "Parts list layout does not permit straightforward additions",
+      "condition": "bool(it.get('has_parts_list') and it.get('parts_list_appended_bottom') is False and it.get('parts_list_appended_top') is False)",
+      "feature_type": "sheet",
+      "suggestion": "Reorder the parts list so that new items can be appended"
+    },
+    {
+      "id": "MED-PRD-007",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MAJOR",
+      "requirement": "Notes on a production drawing shall reference the relevant standards (e.g.",
+      "checklist_line": "Notes do not cite the applicable standards",
+      "condition": "bool(it.get('has_notes_block') and not it.get('notes_reference_standards'))",
+      "feature_type": "sheet",
+      "suggestion": "Add standard citations to the notes block"
+    },
+    {
+      "id": "MED-PRD-008",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MINOR",
+      "requirement": "The notes block shall be located in a clear area of the sheet, and shall state the surface finish standard and any heat treatment requirement.",
+      "checklist_line": "Notes block missing or incomplete on",
+      "condition": "bool(not it['has_notes_block'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the notes block covering surface finish and heat treatment"
+    },
+    {
+      "id": "MED-PRD-009",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MINOR",
+      "requirement": "Where ISO tolerance grades are used on the drawing, they shall be selected from the preferred grades in BS 4500 (e.g. IT5 for shafts and IT6 for housings in high-accuracy applications).",
+      "checklist_line": "ISO tolerance grade not selected from preferred BS 4500 grades",
+      "condition": "bool(it.get('uses_iso_tolerance_grades') and it.get('tolerance_grades_from_preferred_set') is False)",
+      "feature_type": "sheet",
+      "suggestion": "Add the tolerance grade from the BS 4500 preferred set"
+    },
+    {
+      "id": "MED-PRD-010",
+      "standard": "MED",
+      "family": "PRD",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.31",
+      "category": "Production",
+      "severity": "MINOR",
+      "requirement": "A production drawing shall be checked against the appropriate standard for layout, dimensioning, and tolerancing before release.",
+      "checklist_line": "Production drawing not checked against the applicable standard",
+      "condition": "it.get('is_checked_against_standard') is False",
+      "feature_type": "sheet",
+      "suggestion": "Complete the standard-compliance check before release"
+    }
+  ]
+}

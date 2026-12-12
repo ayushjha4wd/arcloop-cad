@@ -1,0 +1,245 @@
+{
+  "standard": "MED",
+  "family": "WEL",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-WEL-001",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "CRITICAL",
+      "requirement": "A welding symbol shall consist of a reference line and an arrow line; the reference line shall be drawn parallel to the bottom edge of the drawing sheet.",
+      "checklist_line": "Welding reference line not parallel to bottom edge of the sheet",
+      "condition": "bool(not it['has_reference_line'] or not it['reference_line_parallel_to_bottom_edge'] or not it['has_arrow_line'])",
+      "feature_type": "weld",
+      "suggestion": "Add draw the reference line parallel to the bottom edge, with the arrow line at an angle to it"
+    },
+    {
+      "id": "MED-WEL-002",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "CRITICAL",
+      "requirement": "The side of the joint nearer the arrow head is the arrow side and the remote side is the other side; the weld symbol shall be placed below the reference line for an arrow-side weld and above the re...",
+      "checklist_line": "Weld symbol placed on wrong side of the reference line",
+      "condition": "bool(not it['arrow_side_rule_applied'])",
+      "feature_type": "weld",
+      "suggestion": "Add place the symbol below the reference line for arrow-side welds and above for other-side welds"
+    },
+    {
+      "id": "MED-WEL-003",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Where a joint has different types of weld on the two surfaces, the elementary symbols for each weld shall be added, one above and one below the reference line.",
+      "checklist_line": "Two-sided weld with different types not showing both elementary symbols",
+      "condition": "bool(it.get('has_two_sided_weld') and it.get('welds_differ') and it['symbol_on_reference_line_side'] != 'both')",
+      "feature_type": "weld",
+      "suggestion": "Add the elementary symbol for each side, one above and one below the reference line"
+    },
+    {
+      "id": "MED-WEL-004",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Where the surface shape of a weld is required to be flat, convex, or concave, the appropriate supplementary symbol shall be added to the elementary symbol.",
+      "checklist_line": "Weld surface shape required but supplementary symbol missing",
+      "condition": "bool(it.get('surface_shape_specified') and not it['has_supplementary_symbol'])",
+      "feature_type": "weld",
+      "suggestion": "Add the flat / convex / concave supplementary symbol"
+    },
+    {
+      "id": "MED-WEL-005",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "A site weld shall be indicated by adding a flag to the reference line at the junction with the arrow line.",
+      "checklist_line": "Site weld not indicated by flag",
+      "condition": "bool(it.get('is_site_weld') and not it['has_site_weld_flag'])",
+      "feature_type": "weld",
+      "suggestion": "Add the flag to the reference line"
+    },
+    {
+      "id": "MED-WEL-006",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "A continuous weld all round a joint shall be indicated by a circle at the intersection of the arrow line and the reference line; where the weld is also a site weld, both symbols shall be shown.",
+      "checklist_line": "All-round weld missing the circle symbol (or both symbols for a site all-round weld)",
+      "condition": "bool(it.get('is_all_round_weld') and not it['has_continuous_weld_circle'])",
+      "feature_type": "weld",
+      "suggestion": "Add the circle at the arrow-line/reference-line intersection"
+    },
+    {
+      "id": "MED-WEL-007",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Where the welding process is to be indicated, the reference number from BS EN ISO 4063 shall be placed in a fork added to the tail of the reference line.",
+      "checklist_line": "Welding process number not shown in the fork",
+      "condition": "bool(it.get('process_indicated') and not it['has_process_number_in_fork'])",
+      "feature_type": "weld",
+      "suggestion": "Add the process number in the fork at the tail of the reference line"
+    },
+    {
+      "id": "MED-WEL-008",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Dimensions relating to the cross-section of the weld shall be given on the left-hand side of the symbol.",
+      "checklist_line": "Weld cross-section dimension not placed on the left of the symbol",
+      "condition": "bool(it.get('leg_length_dimension_present') and it.get('leg_dimension_side') != 'left')",
+      "feature_type": "weld",
+      "suggestion": "Move the cross-sectional dimension to the left of the symbol"
+    },
+    {
+      "id": "MED-WEL-009",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Longitudinal dimensions shall be given on the right-hand side of the symbol.",
+      "checklist_line": "Weld longitudinal dimension not placed on the right of the symbol",
+      "condition": "bool(it.get('length_dimension_present') and it.get('length_dimension_side') != 'right')",
+      "feature_type": "weld",
+      "suggestion": "Move the longitudinal dimension to the right of the symbol"
+    },
+    {
+      "id": "MED-WEL-010",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "For a fillet weld, the cross-sectional dimension indicated shall be the leg length; a design throat thickness shall be prefixed with the letter 'a' and a leg length with the letter 'b'.",
+      "checklist_line": "Fillet weld cross-section ambiguous (a/b prefix missing)",
+      "condition": "bool(it['type'] == 'fillet' and not (it.get('leg_length_dimension_present') or it['throat_thickness_dimension_present']))",
+      "feature_type": "weld",
+      "suggestion": "Add the leg length with a 'b' prefix or the throat thickness with an 'a' prefix"
+    },
+    {
+      "id": "MED-WEL-011",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "For an intermittent weld, the distance between adjacent weld elements shall be given in parentheses after the length.",
+      "checklist_line": "Intermittent weld pitch not shown in parentheses",
+      "condition": "bool(it.get('is_intermittent') and not it['intermittent_pitch_in_parentheses'])",
+      "feature_type": "weld",
+      "suggestion": "Add the pitch in parentheses after the weld length"
+    },
+    {
+      "id": "MED-WEL-012",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Preferred leg-length dimensions for fillet welds shall be selected from the standard series: 3, 4, 5, 6, 8, 10, 12, 16, 18, 20, 22, and 25 mm.",
+      "checklist_line": "Fillet weld leg length not from the preferred series",
+      "condition": "bool(it['type'] == 'fillet' and it.get('preferred_leg_length') not in [3,4,5,6,8,10,12,16,18,20,22,25,None])",
+      "feature_type": "weld",
+      "suggestion": "Add change the leg length to a value from the BS preferred series"
+    },
+    {
+      "id": "MED-WEL-013",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MINOR",
+      "requirement": "Unless dimensions to the contrary are added, a fillet weld shall be assumed to be continuous along the entire length of the weld.",
+      "checklist_line": "Fillet weld discontinuous but not dimensioned as intermittent",
+      "condition": "bool(it['type'] == 'fillet' and it.get('is_discontinuous') and not it.get('is_intermittent'))",
+      "feature_type": "weld",
+      "suggestion": "Mark the weld as intermittent and add the length and pitch"
+    },
+    {
+      "id": "MED-WEL-014",
+      "standard": "MED",
+      "family": "WEL",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.26",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "requirement": "Welding symbols on drawings shall conform to BS EN 22553.",
+      "checklist_line": "Welding symbols do not conform to BS EN 22553",
+      "condition": "bool(m['drawing'].get('has_weld_symbols') and not m['drawing'].get('welding_symbols_per_bs_en_22553'))",
+      "feature_type": "sheet",
+      "suggestion": "Add use BS EN 22553 symbols or add a legend for any non-standard symbol"
+    }
+  ]
+}

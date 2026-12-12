@@ -1,0 +1,33 @@
+{
+  "standard": "KSC",
+  "file_count": 1,
+  "rule_count": 36,
+  "families": {
+    "GP-435": {
+      "file": "KSC-GP-435-H-1.json",
+      "editions": [
+        "H-1"
+      ],
+      "rules": 36
+    }
+  },
+  "by_severity": {
+    "CRITICAL": 5,
+    "MAJOR": 22,
+    "MINOR": 9
+  },
+  "by_category": {
+    "Projection": 1,
+    "Notes": 6,
+    "Linework": 2,
+    "Scale": 1,
+    "GD&T": 3,
+    "Dimensioning": 3,
+    "Welding": 2,
+    "TitleBlock": 7,
+    "Views": 4,
+    "Security": 2,
+    "Configuration": 4,
+    "DigitalData": 1
+  }
+}

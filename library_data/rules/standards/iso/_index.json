@@ -1,0 +1,33 @@
+{
+  "standard": "ISO",
+  "file_count": 2,
+  "rule_count": 94,
+  "families": {
+    "1101": {
+      "file": "ISO-1101-2012.json",
+      "editions": [
+        "2012"
+      ],
+      "rules": 42
+    },
+    "129-1": {
+      "file": "ISO-129-1-2018.json",
+      "editions": [
+        "2018"
+      ],
+      "rules": 52
+    }
+  },
+  "by_severity": {
+    "CRITICAL": 8,
+    "MAJOR": 86
+  },
+  "by_category": {
+    "GD&T": 38,
+    "Datums": 4,
+    "Dimensioning": 33,
+    "Tolerancing": 8,
+    "Linework": 7,
+    "Notes": 4
+  }
+}

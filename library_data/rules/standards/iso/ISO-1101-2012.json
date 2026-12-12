@@ -1,0 +1,721 @@
+{
+  "standard": "ISO",
+  "family": "1101",
+  "edition": "2012",
+  "rules": [
+    {
+      "id": "ISO-1101-001",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.1",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The first compartment of a tolerance frame shall contain the symbol for the geometrical characteristic.",
+      "checklist_line": "Tolerance frame missing its characteristic symbol",
+      "condition": "bool(it['symbol'] is None or it['symbol'] not in ['straightness','flatness','roundness','cylindricity','profile_of_line','profile_of_surface','parallelism','perpendicularity','angularity','position','concentricity','coaxiality','symmetry','circular_runout','total_runout'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a valid characteristic symbol in the first compartment"
+    },
+    {
+      "id": "ISO-1101-002",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.1",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "The second compartment of a tolerance frame shall contain the width of the tolerance zone in the linear dimension unit.",
+      "checklist_line": "Tolerance frame missing its tolerance value",
+      "condition": "bool(it['value'] is None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the tolerance zone width in the second compartment"
+    },
+    {
+      "id": "ISO-1101-003",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "If the tolerance zone is circular or cylindrical, the tolerance value shall be preceded by the symbol ⌀.",
+      "checklist_line": "Add diameter prefix for circular or cylindrical zone",
+      "condition": "bool(it['zone_shape'] in ['circular','cylindrical'] and it['tolerance_prefix'] != 'diameter')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the ⌀ symbol before the tolerance value"
+    },
+    {
+      "id": "ISO-1101-004",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "If the tolerance zone is spherical, the tolerance value shall be preceded by the symbol S⌀.",
+      "checklist_line": "Add spherical diameter prefix for every spherical zone",
+      "condition": "bool(it['zone_shape'] == 'spherical' and it['tolerance_prefix'] != 'spherical_diameter')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the S⌀ symbol before the tolerance value"
+    },
+    {
+      "id": "ISO-1101-005",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance applies to more than one feature, the number of features followed by the symbol × shall be indicated above the tolerance frame.",
+      "checklist_line": "Add count indication above multi-feature tolerance frame",
+      "condition": "it.get('features_count') is not None and it['features_count'] > 1 and it['features_count_indicator'] is None",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the count followed by the multiplication sign to above the tolerance frame"
+    },
+    {
+      "id": "ISO-1101-006",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance refers to an integral feature, the leader line shall terminate with an arrow on a drawn line, or with a dot when the feature is an integral feature and the leader terminates within...",
+      "checklist_line": "Terminate integral feature leader with arrow or dot",
+      "condition": "bool(it['feature_indication_type'] == 'surface' and it['leader_termination'] not in ['arrow_on_line','dot_on_feature'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add an arrow termination on the outline or a dot within the feature bounds to the leader line"
+    },
+    {
+      "id": "ISO-1101-007",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance refers to a median feature, the leader line shall terminate with an arrow on the extension of the dimension line of the feature, or the median feature modifier shall be placed at t...",
+      "checklist_line": "Median feature tolerance requires arrow-on-dimension-line or median modifier",
+      "condition": "bool(it['feature_indication_type'] in ['median_line','median_plane','centre_point'] and it['leader_termination'] != 'arrow_on_dimension_line' and not it['has_median_feature_modifier'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Extend the leader to the dimension line extension or add the median modifier after the tolerance value"
+    },
+    {
+      "id": "ISO-1101-008",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§7",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the toleranced feature is a line rather than a surface, an indication of the type of feature shall be written near the tolerance frame.",
+      "checklist_line": "Add line or surface distinction near line tolerance",
+      "condition": "bool(it['feature_indication_type'] == 'line' and not it.get('has_feature_type_indication'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add an indication such as LE near the tolerance frame"
+    },
+    {
+      "id": "ISO-1101-009",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§8.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The tolerance zone is positioned symmetrically from an ideal feature unless otherwise indicated by the UZ modifier.",
+      "checklist_line": "Asymmetric tolerance zone requires UZ modifier",
+      "condition": "bool(it.get('zone_is_asymmetric') and not it['has_uz'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the UZ modifier and the offset value in brackets after the tolerance"
+    },
+    {
+      "id": "ISO-1101-010",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§8.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The tolerance zone width applies normal to the specified geometry unless a direction feature indicates otherwise.",
+      "checklist_line": "Non-normal zone width requires direction feature indicator",
+      "condition": "bool(it.get('zone_width_is_not_normal') and not it.get('has_direction_feature_indicator'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a direction feature indicator when the tolerance zone width is not normal to the true profile"
+    },
+    {
+      "id": "ISO-1101-011",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§8.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The tolerance zone is cylindrical or circular when the tolerance value is preceded by ⌀, and spherical when preceded by S⌀.",
+      "checklist_line": "Match tolerance prefix to the intended zone shape",
+      "condition": "bool((it['tolerance_prefix'] == 'diameter' and it['zone_shape'] not in ['circular','cylindrical']) or (it['tolerance_prefix'] == 'spherical_diameter' and it['zone_shape'] != 'spherical'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the mismatched prefix with the diameter or spherical diameter symbol to suit the intended zone shape"
+    },
+    {
+      "id": "ISO-1101-012",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§8.5",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the CZ (common zone) symbol is indicated, all related individual tolerance zones shall be constrained in location and orientation by implicit or explicit theoretically exact dimensions.",
+      "checklist_line": "CZ requires TEDs between individual zones",
+      "condition": "bool(it['has_cz'] and not it.get('has_teds_between_zones'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add theoretically exact dimensions constraining the zones to each other"
+    },
+    {
+      "id": "ISO-1101-013",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§9.2",
+      "category": "Datums",
+      "severity": "CRITICAL",
+      "requirement": "A datum shall be designated by a capital letter enclosed in a datum frame connected to a filled or open datum triangle.",
+      "checklist_line": "Enclose datum letter in frame with datum triangle",
+      "condition": "not it.get('has_datum_frame') or not it.get('has_datum_triangle')",
+      "feature_type": "datum",
+      "suggestion": "Add a frame around the datum letter and connect it to a datum triangle"
+    },
+    {
+      "id": "ISO-1101-014",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§9.2",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The same letter that defines the datum shall also be indicated in the tolerance frame.",
+      "checklist_line": "Add datum letter to tolerance frame compartment",
+      "condition": "not any(d == it['label'] for g in m['gdt_frames'] for d in g['datum_refs'])",
+      "feature_type": "datum",
+      "suggestion": "Add the datum letter to the third compartment of the relevant tolerance frame"
+    },
+    {
+      "id": "ISO-1101-015",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§9.3",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "The datum triangle and datum letter shall be placed on the outline of the feature or an extension of the outline, clearly separated from the dimension line, when the datum is a line or surface.",
+      "checklist_line": "Datum triangle on a line/surface must be on outline or extension",
+      "condition": "it.get('datum_kind') == 'line_or_surface' and it.get('placed_on') not in ['outline','outline_extension']",
+      "feature_type": "datum",
+      "suggestion": "Move the datum triangle to the outline or its extension"
+    },
+    {
+      "id": "ISO-1101-016",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§9.3",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "requirement": "In 3D annotation, when the datum is established from a feature that is not a feature of size, the datum feature indicators shall not be in extension of a dimension line.",
+      "checklist_line": "3D non-size datum placed on dimension line extension",
+      "condition": "bool(m['drawing'].get('is_3d_annotation') and it.get('datum_kind') != 'feature_of_size' and it.get('placed_on') == 'dimension_line_extension')",
+      "feature_type": "datum",
+      "suggestion": "Move the datum indicator onto the feature itself, onto a reference line with a filled dot, or onto a dashed leader line with an unfilled dot"
+    },
+    {
+      "id": "ISO-1101-017",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The all around modifier shall be placed on the intersection of the leader line and the reference line of the tolerance frame.",
+      "checklist_line": "All around symbol not on leader/reference line intersection",
+      "condition": "bool(it['has_all_around'] and not it.get('all_around_on_leader_intersection'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the all around symbol to the intersection of the leader and reference lines"
+    },
+    {
+      "id": "ISO-1101-018",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.1.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In 3D annotation, a collection plane indicator shall be placed after the tolerance frame when the all around modifier is used.",
+      "checklist_line": "3D all-around requires a collection plane indicator",
+      "condition": "bool(m['drawing'].get('is_3d_annotation') and it['has_all_around'] and not it['has_collection_plane_indicator'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a collection plane indicator after the tolerance frame"
+    },
+    {
+      "id": "ISO-1101-019",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.1.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "In 2D annotation, a restricted area toleranced feature shall be outlined by a long-dashed dotted wide line.",
+      "checklist_line": "Restricted area not outlined with long-dashed dotted wide line",
+      "condition": "bool(it.get('is_restricted_area') and not it.get('outlined_by_long_dashed_dotted_wide'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Redraw the restricted area outline with a long-dashed dotted wide line"
+    },
+    {
+      "id": "ISO-1101-020",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.1.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The between symbol shall be used with two capital letters identifying the start and end of a non-closed toleranced feature.",
+      "checklist_line": "Add start and end letters to between indication",
+      "condition": "bool(it['has_between'] and (it['between_letters'][0] is None or it['between_letters'][1] is None))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add two capital letters identifying the start and end of the toleranced feature"
+    },
+    {
+      "id": "ISO-1101-021",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.1.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the tolerance value is variable along the toleranced feature, the from-to symbol shall be used instead of the between symbol.",
+      "checklist_line": "Variable-value toleranced feature requires from-to symbol",
+      "condition": "bool(it.get('value_varies_along_feature') and not it['has_from_to'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the from-to symbol with the two endpoint letters"
+    },
+    {
+      "id": "ISO-1101-022",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An unequally disposed tolerance zone shall be indicated by the UZ modifier followed by the offset value in brackets, with a plus sign indicating out of the material and a minus sign indicating into...",
+      "checklist_line": "UZ modifier missing or offset value unsigned",
+      "condition": "bool(it['has_uz'] and (it['uz_value'] is None or not it.get('uz_value_signed')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add a signed value after UZ: positive for out of material, negative for into material"
+    },
+    {
+      "id": "ISO-1101-023",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§10.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "Tolerances and datums specified for screw threads apply to the axis derived from the pitch cylinder unless otherwise specified.",
+      "checklist_line": "Thread tolerance on non-pitch feature without MD/LD modifier",
+      "condition": "bool(it.get('feature_is_thread') and it.get('feature_thread_kind') not in ['pitch_cylinder', None] and it['thread_modifier'] not in ['MD','LD','PD'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add MD, LD, or PD beneath the tolerance frame to specify the thread feature"
+    },
+    {
+      "id": "ISO-1101-024",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§11",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "requirement": "A theoretically exact dimension shall not be toleranced, and shall be enclosed in a rectangular frame.",
+      "checklist_line": "Enclose TED value in rectangle without tolerance",
+      "condition": "bool(it.get('is_ted') and (not it.get('is_in_frame') or it.get('has_tolerance')))",
+      "feature_type": "dimension",
+      "suggestion": "Add a rectangle around the TED value and remove any tolerance"
+    },
+    {
+      "id": "ISO-1101-025",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§12.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance applies to a restricted length anywhere within the feature, the restricted length shall be indicated after the tolerance value, separated by an oblique stroke.",
+      "checklist_line": "Restricted-length tolerance missing /length after value",
+      "condition": "bool(it.get('applies_to_restricted_length') and it['restricted_length'] is None)",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the restricted length after the tolerance value separated by a slash"
+    },
+    {
+      "id": "ISO-1101-026",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§12.2",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When a tolerance applies to a restricted part of a feature, the restriction shall be shown as a long-dashed dotted wide line and dimensioned using theoretically exact dimensions.",
+      "checklist_line": "Restricted part not outlined or dimensioned with TEDs",
+      "condition": "bool(it.get('applies_to_restricted_part') and (not it.get('outlined_by_long_dashed_dotted_wide') or not it.get('dimensioned_by_teds')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Redraw the restricted part with a long-dashed dotted wide line and add TEDs for its dimensions"
+    },
+    {
+      "id": "ISO-1101-027",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§13",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A projected tolerance zone shall be indicated by the P symbol after the tolerance value.",
+      "checklist_line": "Add P symbol after projected tolerance value",
+      "condition": "bool(it.get('is_projected') and not it['has_p'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the P symbol to follow the tolerance value"
+    },
+    {
+      "id": "ISO-1101-028",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§13",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the projected tolerance length is indicated directly on the drawing, the virtual integral feature shall be drawn with a long-dashed double-dotted narrow line and the extension length marked wi...",
+      "checklist_line": "Direct projected-length indication uses wrong line type or missing P prefix",
+      "condition": "bool(it['has_p'] and it.get('projected_length_indicated_directly') and (not it.get('has_long_dashed_double_dotted_line') or not it.get('p_prefix_before_ted')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Redraw the virtual feature with a long-dashed double-dotted narrow line and mark the length with P before the TED"
+    },
+    {
+      "id": "ISO-1101-029",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§13",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the projected tolerance length is indicated indirectly in the tolerance frame, the value shall follow the P symbol, and the representation of the extended feature with a long-dashed double-dot...",
+      "checklist_line": "Indirect projected-length shows redundant virtual feature line",
+      "condition": "bool(it['has_p'] and it.get('projected_length_indicated_indirectly') and it.get('has_long_dashed_double_dotted_line'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Remove the long-dashed double-dotted narrow line since the length is defined by the value after P"
+    },
+    {
+      "id": "ISO-1101-030",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§14",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "The free state condition for non-rigid parts shall be indicated by the F modifier placed after the specified tolerance value.",
+      "checklist_line": "Free state modifier missing or misplaced",
+      "condition": "bool(it.get('applies_in_free_state') and not it['has_f'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Move the F modifier to follow the tolerance value"
+    },
+    {
+      "id": "ISO-1101-031",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§15",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A location tolerance of a feature controls location, orientation, and form deviation of the feature but not vice versa.",
+      "checklist_line": "Location tolerance used to control orientation or form only",
+      "condition": "bool(it['symbol'] in ['position','concentricity','coaxiality','symmetry'] and it.get('declared_purpose') in ['orientation_only','form_only'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the location tolerance with an orientation or form tolerance for orientation-only or form-only control"
+    },
+    {
+      "id": "ISO-1101-032",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§15",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An orientation tolerance of a feature controls orientation and form deviation of the feature but not location, and not vice versa.",
+      "checklist_line": "Orientation tolerance used to control location",
+      "condition": "bool(it['symbol'] in ['parallelism','perpendicularity','angularity'] and it.get('declared_purpose') == 'location_only')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the orientation tolerance with a location tolerance for location-only control"
+    },
+    {
+      "id": "ISO-1101-033",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§15",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A form tolerance of a feature controls only form deviation.",
+      "checklist_line": "Form tolerance used to control orientation or location",
+      "condition": "bool(it['symbol'] in ['straightness','flatness','roundness','cylindricity'] and it.get('declared_purpose') in ['orientation_only','location_only'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the form tolerance with an orientation or location tolerance for orientation or location control"
+    },
+    {
+      "id": "ISO-1101-034",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§16.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An intersection plane indicator shall have the derivation symbol in its first compartment and the datum letter in its second compartment.",
+      "checklist_line": "Intersection plane indicator missing derivation symbol or datum letter",
+      "condition": "bool(it['has_intersection_plane_indicator'] and (not it.get('intersection_plane_symbol') or not it.get('intersection_plane_datum')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the derivation symbol (parallel, perpendicular, or including) and the datum letter"
+    },
+    {
+      "id": "ISO-1101-035",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§16.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the toleranced feature is a line on an integral feature, an intersection plane shall be indicated in 3D annotation to avoid misinterpretation, except in the case of generatrix straightness or ...",
+      "checklist_line": "3D line tolerance missing intersection plane indicator",
+      "condition": "bool(m['drawing'].get('is_3d_annotation') and it['feature_indication_type'] == 'line' and it['symbol'] not in ['roundness','cylindricity'] and not it['has_intersection_plane_indicator'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add an intersection plane indicator to define how the toleranced line is derived"
+    },
+    {
+      "id": "ISO-1101-036",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§17.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "An orientation plane indicator shall have the orientation symbol (parallelism, perpendicularity, or angularity) in its first compartment and the datum letter in its second compartment.",
+      "checklist_line": "Orientation plane indicator missing orientation symbol or datum letter",
+      "condition": "bool(it['has_orientation_plane_indicator'] and (not it.get('orientation_plane_symbol') or not it.get('orientation_plane_datum')))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the orientation symbol and the datum letter to the orientation plane indicator"
+    },
+    {
+      "id": "ISO-1101-037",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§17.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When the orientation plane is defined with an angle different from 0° or 90°, the angularity symbol shall be used and an explicit theoretical angle shall be defined.",
+      "checklist_line": "Orientation plane with non-0/90 angle must use angularity symbol and explicit TED angle",
+      "condition": "bool(it['has_orientation_plane_indicator'] and it.get('orientation_plane_symbol') == 'parallelism' and it.get('orientation_plane_angle_defined') not in [None, 0])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Replace the orientation symbol with angularity and add the explicit theoretical angle"
+    },
+    {
+      "id": "ISO-1101-038",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§18.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A straightness tolerance applied to a surface's extracted line shall be defined by an intersection plane in 3D annotation.",
+      "checklist_line": "3D surface-line straightness missing intersection plane indicator",
+      "condition": "bool(m['drawing'].get('is_3d_annotation') and it['symbol'] == 'straightness' and it['feature_indication_type'] == 'line' and not it['has_intersection_plane_indicator'])",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add an intersection plane indicator"
+    },
+    {
+      "id": "ISO-1101-039",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§18.9.4",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "When parallelism is applied to a surface and controlled line elements are intended, the LE indication shall be placed near the tolerance frame.",
+      "checklist_line": "Parallelism on a surface with line-element intent missing LE indication",
+      "condition": "bool(it['symbol'] == 'parallelism' and it['feature_indication_type'] == 'surface' and it.get('line_elements_intended') and not it.get('has_le_indication'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the LE indication near the tolerance frame"
+    },
+    {
+      "id": "ISO-1101-040",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§18.12.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A position tolerance of a point shall specify a spherical tolerance zone preceded by the S⌀ symbol.",
+      "checklist_line": "Point position tolerance missing S⌀ prefix",
+      "condition": "bool(it['symbol'] == 'position' and it['feature_indication_type'] == 'centre_point' and it['zone_shape'] != 'spherical')",
+      "feature_type": "gdt_frame",
+      "suggestion": "Convert the tolerance zone to spherical and add the spherical diameter prefix"
+    },
+    {
+      "id": "ISO-1101-041",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§18.13.1",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "A concentricity tolerance of a point shall indicate the ACS (any cross-section) modifier when the tolerance applies to any cross-section.",
+      "checklist_line": "Concentricity of a point applying to any cross-section missing ACS",
+      "condition": "bool(it['symbol'] == 'concentricity' and it.get('applies_to_any_cross_section') and not it.get('has_acs_modifier'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the ACS modifier after the tolerance value"
+    },
+    {
+      "id": "ISO-1101-042",
+      "standard": "ISO",
+      "family": "1101",
+      "edition": "2012",
+      "editions": [
+        "2012"
+      ],
+      "clause": "§6.3",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "requirement": "If required, indications qualifying the form of the feature within the tolerance zone shall be written near the tolerance frame.",
+      "checklist_line": "Form-qualifying indication missing near tolerance frame",
+      "condition": "bool(it.get('requires_form_qualifier') and not it.get('has_form_qualifier_near_frame'))",
+      "feature_type": "gdt_frame",
+      "suggestion": "Add the qualifying indication, such as NC for not convex, near the tolerance frame"
+    }
+  ]
+}

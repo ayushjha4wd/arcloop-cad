@@ -1,0 +1,3582 @@
+{
+  "generated_at": null,
+  "standard_count": 4,
+  "file_count": 28,
+  "rule_count": 508,
+  "by_standard": {
+    "ASME": {
+      "files": 2,
+      "rules": 126
+    },
+    "ISO": {
+      "files": 2,
+      "rules": 94
+    },
+    "KSC": {
+      "files": 1,
+      "rules": 36
+    },
+    "MED": {
+      "files": 23,
+      "rules": 252
+    }
+  },
+  "rules": [
+    {
+      "id": "ASME-Y14.5-2009-001",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2009-002",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-003",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-004",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-005",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-006",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-007",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-008",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-009",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-010",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2009-011",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2009-012",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ASME-Y14.5-2009-013",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-014",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2009-015",
+      "file": "asme/ASME-Y14.5-2009.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-001",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-002",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-003",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-004",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-005",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-006",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-007",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-008",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-009",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-010",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-011",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-012",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-013",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-014",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-015",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-016",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-017",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-018",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ASME-Y14.5-2018-019",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ASME-Y14.5-2018-020",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-021",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-022",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-023",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-024",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-025",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-026",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-027",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-028",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-029",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ASME-Y14.5-2018-030",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-031",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-032",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-033",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-034",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-035",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-036",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-037",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-038",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-039",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-040",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-041",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-042",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-043",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-044",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-045",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-046",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-047",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-048",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-049",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-050",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-051",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-052",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-053",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-054",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-055",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-056",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-057",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-058",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-059",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-060",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-061",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-062",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-063",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-064",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-065",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-066",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-067",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-068",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-069",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-070",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-071",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-072",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-073",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-074",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-075",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-076",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-077",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-078",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-079",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-080",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-081",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-082",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-083",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-084",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-085",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-086",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ASME-Y14.5-2018-087",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2018-088",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2018-089",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2018-090",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2018-091",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ASME-Y14.5-2018-092",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-093",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-094",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-095",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-096",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-097",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-098",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-099",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-100",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-101",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-102",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-103",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-104",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-105",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-106",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ASME-Y14.5-2018-107",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-108",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-109",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ASME-Y14.5-2018-110",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum_target"
+    },
+    {
+      "id": "ASME-Y14.5-2018-111",
+      "file": "asme/ASME-Y14.5-2018.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-001",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-002",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-003",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-004",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-005",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-006",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-007",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-008",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-009",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-010",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-011",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-012",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-013",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "Datums",
+      "severity": "CRITICAL",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ISO-1101-014",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ISO-1101-015",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ISO-1101-016",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "ISO-1101-017",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-018",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-019",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-020",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-021",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-022",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-023",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-024",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-1101-025",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-026",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-027",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-028",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-029",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-030",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-031",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-032",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-033",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-034",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-035",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-036",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-037",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-038",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-039",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-040",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-041",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-1101-042",
+      "file": "iso/ISO-1101-2012.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "ISO-129-1-001",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-002",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-003",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-004",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-005",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-006",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-007",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-008",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-009",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-010",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-011",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-012",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-013",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-014",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-015",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-016",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-017",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-018",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-019",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-020",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-021",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-022",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-023",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-024",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-025",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-026",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-027",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-028",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-029",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-030",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-031",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-032",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-033",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-034",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-035",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-036",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-037",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-038",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-039",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-040",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-041",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-042",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-043",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-044",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-045",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "ISO-129-1-046",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-047",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-048",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-049",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-050",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "ISO-129-1-051",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "note"
+    },
+    {
+      "id": "ISO-129-1-052",
+      "file": "iso/ISO-129-1-2018.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "note"
+    },
+    {
+      "id": "KSC-GP-435-001",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Projection",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-002",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-003",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-004",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-005",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-006",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-007",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-008",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-009",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "KSC-GP-435-010",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-011",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Welding",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-012",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-013",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-014",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-015",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-016",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Views",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-017",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Views",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "KSC-GP-435-018",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Views",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-019",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Views",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-020",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-021",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-022",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-023",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-024",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-025",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Security",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-026",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Security",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-027",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-028",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-029",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-030",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-031",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Notes",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-032",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Configuration",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-033",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "DigitalData",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-034",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Configuration",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-035",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Configuration",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "KSC-GP-435-036",
+      "file": "ksc/KSC-GP-435-H-1.json",
+      "category": "Configuration",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-001",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-002",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-003",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-004",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-005",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-006",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-007",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-008",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-009",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-010",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ADH-011",
+      "file": "med/MED-ADH.json",
+      "category": "Adhesives",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-APP-001",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-002",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-003",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-004",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-005",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-006",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-007",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-008",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-009",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-010",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-011",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-012",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-013",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-014",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-APP-015",
+      "file": "med/MED-APP.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-BRG-001",
+      "file": "med/MED-BRG.json",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-BRG-002",
+      "file": "med/MED-BRG.json",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-BRG-003",
+      "file": "med/MED-BRG.json",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-BRG-004",
+      "file": "med/MED-BRG.json",
+      "category": "Bearings",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-CAM-001",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-CAM-002",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-CAM-003",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-CAM-004",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MAJOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-CAM-005",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MINOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-CAM-006",
+      "file": "med/MED-CAM.json",
+      "category": "Cams",
+      "severity": "MINOR",
+      "feature_type": "cam"
+    },
+    {
+      "id": "MED-DEV-001",
+      "file": "med/MED-DEV.json",
+      "category": "Developments",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-DEV-002",
+      "file": "med/MED-DEV.json",
+      "category": "Developments",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-DEV-003",
+      "file": "med/MED-DEV.json",
+      "category": "Developments",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-DIM-001",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "CRITICAL",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-DIM-002",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-003",
+      "file": "med/MED-DIM.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-004",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-005",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-006",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-007",
+      "file": "med/MED-DIM.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-008",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-009",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-010",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-011",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-012",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-013",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-DIM-014",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-015",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-DIM-016",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-017",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-018",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-019",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-020",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-DIM-021",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-022",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-023",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-024",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MINOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-025",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-026",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-027",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-028",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-029",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-DIM-030",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-031",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-DIM-032",
+      "file": "med/MED-DIM.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-FST-001",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-002",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-FST-003",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-004",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-005",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-006",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-007",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-008",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-FST-009",
+      "file": "med/MED-FST.json",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GDT-001",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-002",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-003",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-GDT-004",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-005",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-006",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-007",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-008",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-GDT-009",
+      "file": "med/MED-GDT.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GDT-010",
+      "file": "med/MED-GDT.json",
+      "category": "Datums",
+      "severity": "CRITICAL",
+      "feature_type": "datum"
+    },
+    {
+      "id": "MED-GDT-011",
+      "file": "med/MED-GDT.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "MED-GDT-012",
+      "file": "med/MED-GDT.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "MED-GDT-013",
+      "file": "med/MED-GDT.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "MED-GDT-014",
+      "file": "med/MED-GDT.json",
+      "category": "Datums",
+      "severity": "MAJOR",
+      "feature_type": "datum"
+    },
+    {
+      "id": "MED-GEA-001",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-002",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-003",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-004",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-005",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "CRITICAL",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-006",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-007",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-008",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-009",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-010",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MINOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GEA-011",
+      "file": "med/MED-GEA.json",
+      "category": "Gears",
+      "severity": "MAJOR",
+      "feature_type": "gear"
+    },
+    {
+      "id": "MED-GP-001",
+      "file": "med/MED-GP.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-GP-002",
+      "file": "med/MED-GP.json",
+      "category": "Content",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GP-003",
+      "file": "med/MED-GP.json",
+      "category": "Content",
+      "severity": "MAJOR",
+      "feature_type": "note"
+    },
+    {
+      "id": "MED-GP-004",
+      "file": "med/MED-GP.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GP-005",
+      "file": "med/MED-GP.json",
+      "category": "Content",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GP-006",
+      "file": "med/MED-GP.json",
+      "category": "Compliance",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-GP-007",
+      "file": "med/MED-GP.json",
+      "category": "Dimensioning",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-ISO-001",
+      "file": "med/MED-ISO.json",
+      "category": "Projection",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-ISO-002",
+      "file": "med/MED-ISO.json",
+      "category": "Projection",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-KEY-001",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-KEY-002",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MINOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-003",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-004",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-005",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-006",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-KEY-007",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MINOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-008",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-009",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-010",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-KEY-011",
+      "file": "med/MED-KEY.json",
+      "category": "Keys",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-LAY-001",
+      "file": "med/MED-LAY.json",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-002",
+      "file": "med/MED-LAY.json",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-003",
+      "file": "med/MED-LAY.json",
+      "category": "Scale",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-004",
+      "file": "med/MED-LAY.json",
+      "category": "Content",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-005",
+      "file": "med/MED-LAY.json",
+      "category": "Notes",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-006",
+      "file": "med/MED-LAY.json",
+      "category": "Content",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LAY-007",
+      "file": "med/MED-LAY.json",
+      "category": "Views",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-LIM-001",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-LIM-002",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-LIM-003",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-LIM-004",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-LIM-005",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LIM-006",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LIM-007",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LIM-008",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-LIM-009",
+      "file": "med/MED-LIM.json",
+      "category": "Tolerancing",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-001",
+      "file": "med/MED-LW.json",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-002",
+      "file": "med/MED-LW.json",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-003",
+      "file": "med/MED-LW.json",
+      "category": "Sheet",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-004",
+      "file": "med/MED-LW.json",
+      "category": "TitleBlock",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-005",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-006",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-007",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-008",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-009",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-010",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-011",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-012",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-LW-013",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-LW-014",
+      "file": "med/MED-LW.json",
+      "category": "Linework",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-LW-015",
+      "file": "med/MED-LW.json",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-016",
+      "file": "med/MED-LW.json",
+      "category": "Lettering",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-017",
+      "file": "med/MED-LW.json",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-LW-018",
+      "file": "med/MED-LW.json",
+      "category": "Lettering",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-MMC-001",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-002",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-003",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-004",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-005",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-006",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-007",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-MMC-008",
+      "file": "med/MED-MMC.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-001",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-002",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-003",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-004",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-005",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-006",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-007",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-008",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-009",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-010",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "CRITICAL",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-011",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-012",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-013",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-014",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-015",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-016",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-017",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "feature_type": "pneumatic_component"
+    },
+    {
+      "id": "MED-PNE-018",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-019",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-020",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-021",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-022",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-023",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-024",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PNE-025",
+      "file": "med/MED-PNE.json",
+      "category": "Pneumatics",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-POS-001",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "CRITICAL",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-POS-002",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-POS-003",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-POS-004",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-POS-005",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MAJOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-POS-006",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "gdt_frame"
+    },
+    {
+      "id": "MED-POS-007",
+      "file": "med/MED-POS.json",
+      "category": "GD&T",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-001",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-002",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-003",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-004",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-005",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-006",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-007",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-008",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-009",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-PRD-010",
+      "file": "med/MED-PRD.json",
+      "category": "Production",
+      "severity": "MINOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-SEC-001",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-002",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-003",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-SEC-004",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-SEC-005",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MINOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-SEC-006",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "dimension"
+    },
+    {
+      "id": "MED-SEC-007",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-SEC-008",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-009",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-010",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-011",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SEC-012",
+      "file": "med/MED-SEC.json",
+      "category": "Sections",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-SPR-001",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-002",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MINOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-003",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-004",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-005",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MAJOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-006",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MINOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-007",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MINOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-008",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MINOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-SPR-009",
+      "file": "med/MED-SPR.json",
+      "category": "Springs",
+      "severity": "MINOR",
+      "feature_type": "spring"
+    },
+    {
+      "id": "MED-THR-001",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-THR-002",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-THR-003",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-THR-004",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MINOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-THR-005",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "section"
+    },
+    {
+      "id": "MED-THR-006",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-THR-007",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "view"
+    },
+    {
+      "id": "MED-THR-008",
+      "file": "med/MED-THR.json",
+      "category": "Threads",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    },
+    {
+      "id": "MED-WEL-001",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "CRITICAL",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-002",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "CRITICAL",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-003",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-004",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-005",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-006",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-007",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-008",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-009",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-010",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-011",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-012",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-013",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MINOR",
+      "feature_type": "weld"
+    },
+    {
+      "id": "MED-WEL-014",
+      "file": "med/MED-WEL.json",
+      "category": "Welding",
+      "severity": "MAJOR",
+      "feature_type": "sheet"
+    }
+  ]
+}

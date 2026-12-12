@@ -1,0 +1,2004 @@
+{
+  "rules": [
+    {
+      "rule_id": "REL-001",
+      "name": "Recommended drilled-hole aspect ratio",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether drilled-hole depth is greater than the cost-effective depth relative to diameter.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 4 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Holes deeper than 4 diameters typically need peck drilling, slower feed, more chip-control attention, and longer tools.",
+        "details": "Depth-to-diameter ratio >4 requires special attention.",
+        "reference": "Xometry Pro CNC Machining Design Guide; Protolabs Network CNC design guide"
+      },
+      "suggestion": "Reduce depth, increase diameter, drill from both sides, or explicitly allow a deep-hole drilling process.",
+      "source": "Xometry Pro CNC Machining Design Guide; Protolabs Network CNC design guide",
+      "confidence": 0.97,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-002",
+      "name": "Maximum conventional drilled-hole aspect ratio",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a drilled hole exceeds the general manufacturable depth-to-diameter limit.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 10 * diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Beyond 10 diameters, conventional drilling has high chip-packing, heat, drill-wander, breakage, and cycle-time risk; specialist deep-hole tooling is normally required.",
+        "details": "Depth-to-diameter ratio >10 is extreme.",
+        "reference": "Xometry Pro CNC Machining Design Guide; Xometry CNC DFM guide"
+      },
+      "suggestion": "Specify gun drilling, BTA/deep-hole drilling, add an opposite-side access operation, or redesign the hole.",
+      "source": "Xometry Pro CNC Machining Design Guide; Xometry CNC DFM guide",
+      "confidence": 0.98,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-003",
+      "name": "Blind-hole drill-point allowance",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether blind-hole depth includes sufficient additional depth below the required functional depth.",
+      "logic": { "type": "COMPARISON", "condition": "depth < required_depth + 0.25 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Twist drills create a conical point; additional depth is needed so the usable cylindrical depth is available and chips can clear.",
+        "details": "Add at least 25% of hole diameter below required functional depth.",
+        "reference": "Xometry Pro CNC Machining Design Guide"
+      },
+      "suggestion": "Add at least 25 percent of hole diameter below the required functional depth, or use a flat-bottom drilling/boring operation.",
+      "source": "Xometry Pro CNC Machining Design Guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-004",
+      "name": "Blind tapped-hole bottom clearance",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "thread",
+      "description": "Checks whether a blind tapped hole provides extra drill depth after the required thread engagement.",
+      "logic": { "type": "COMPARISON", "condition": "depth < engagement_length + 0.5 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "The drill point and tap lead prevent full threads from forming to the physical bottom of a blind hole.",
+        "details": "Add bottom clearance of at least 0.5 times nominal thread diameter.",
+        "reference": "Xometry CNC design guidance"
+      },
+      "suggestion": "Add bottom clearance of at least 0.5 times nominal thread diameter, or use a bottoming tap with a validated runout allowance.",
+      "source": "Xometry CNC design guidance",
+      "confidence": 0.9,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-005",
+      "name": "Minimum material retention for partial hole",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a partial or edge-intersecting drilled hole remains sufficiently inside the part boundary.",
+      "logic": { "type": "COMPARISON", "condition": "material_supported_arc_fraction < 0.75" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "When too much of a drill exits through an edge, the drill can walk, deflect, burr heavily, or break because the cutting load is asymmetric.",
+        "details": "At least 75% of hole diameter must remain inside material.",
+        "reference": "Xometry Pro CNC Machining Design Guide"
+      },
+      "suggestion": "Move the hole so at least 75 percent of its diameter remains inside material, or use a controlled milling/EDM alternative.",
+      "source": "Xometry Pro CNC Machining Design Guide",
+      "confidence": 0.96,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-006",
+      "name": "Hole-to-wall clearance in metal",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks clearance from a hole edge to an adjacent metal wall or cavity wall.",
+      "logic": { "type": "COMPARISON", "condition": "hole_edge_to_wall_distance < 0.8" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A hole near a thin wall can break through, distort the wall, leave burrs, and reduce dimensional control.",
+        "details": "Keep hole edge at least 0.8 mm from adjacent wall.",
+        "reference": "Xometry Pro CNC Machining Design Guide"
+      },
+      "suggestion": "Move the hole or pocket so its nearest edge is at least 0.8 mm from the wall.",
+      "source": "Xometry Pro CNC Machining Design Guide",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-007",
+      "name": "Hole-to-wall clearance in plastic",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks clearance from a hole edge to an adjacent plastic or composite wall.",
+      "logic": { "type": "COMPARISON", "condition": "material_class in ['plastic','composite'] and hole_edge_to_wall_distance < 1.6" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Plastic and composite walls have lower stiffness and are more susceptible to local heating, deformation, delamination, and breakout.",
+        "details": "Maintain at least 1.6 mm clearance from hole or pocket edges to nearby walls.",
+        "reference": "Xometry Pro CNC Machining Design Guide"
+      },
+      "suggestion": "Maintain at least 1.6 mm clearance from hole or pocket edges to nearby walls.",
+      "source": "Xometry Pro CNC Machining Design Guide",
+      "confidence": 0.93,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-008",
+      "name": "Hole-to-edge clearance by diameter",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a machined hole is too close to a free external edge relative to its diameter.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < 1.5 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Insufficient surrounding material increases breakout, burr formation, edge distortion, clamping difficulty, and loss of local strength.",
+        "details": "Keep center at least 1.5 diameters from free edge.",
+        "reference": "CNC machining DFM design guidance"
+      },
+      "suggestion": "Move the hole centre at least 1.5 diameters from the free edge, unless a specialized partial-hole process is approved.",
+      "source": "CNC machining DFM design guidance",
+      "confidence": 0.72,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-009",
+      "name": "Hole-to-edge preferred clearance",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Warns where a hole has limited material between its edge and the external part edge.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < 2.0 * diameter" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "A two-diameter edge distance provides more stiffness and process margin than the lower 1.5-diameter guideline.",
+        "details": "Preferred edge distance is ≥ 2 diameters.",
+        "reference": "CNC machining DFM design guidance"
+      },
+      "suggestion": "Use a center-to-edge distance of 2 hole diameters or more where layout permits.",
+      "source": "CNC machining DFM design guidance",
+      "confidence": 0.66,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-010",
+      "name": "Hole-to-hole web thickness",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether two adjacent holes leave enough material web between their edges.",
+      "logic": { "type": "COMPARISON", "condition": "hole_edge_to_hole_edge_distance < max(diameter1, diameter2)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Thin webs between holes can distort, tear out, chatter, or become difficult to deburr and inspect.",
+        "details": "Web thickness should be at least the larger hole diameter.",
+        "reference": "CNC machining DFM design guidance"
+      },
+      "suggestion": "Increase edge-to-edge hole spacing to at least the larger hole diameter, or merge the geometry into a slot if function permits.",
+      "source": "CNC machining DFM design guidance",
+      "confidence": 0.71,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-011",
+      "name": "Preferred hole-to-hole web thickness",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Suggests increased hole separation for better machining and local part stiffness.",
+      "logic": { "type": "COMPARISON", "condition": "hole_edge_to_hole_edge_distance < 1.5 * max(diameter1, diameter2)" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "Greater separation reduces interaction between drilling forces and leaves a more robust web for handling and assembly.",
+        "details": "Preferred web thickness is ≥ 1.5 times the larger diameter.",
+        "reference": "CNC machining DFM design guidance"
+      },
+      "suggestion": "Use at least 1.5 times the larger hole diameter between hole edges when layout allows.",
+      "source": "CNC machining DFM design guidance",
+      "confidence": 0.62,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-012",
+      "name": "Pocket-depth-to-width recommendation",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket is deeper than four times its narrowest opening width.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and width is not None and depth > 4 * width" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Deep narrow pockets require long-reach small tools; deflection, chatter, chip recutting, and machining time increase.",
+        "details": "Depth-to-width ratio >4 is problematic.",
+        "reference": "Protolabs Network CNC machining design guide; Xometry CNC design guidance"
+      },
+      "suggestion": "Reduce pocket depth, increase minimum width, or accept long-reach tooling and higher cost.",
+      "source": "Protolabs Network CNC machining design guide; Xometry CNC design guidance",
+      "confidence": 0.98,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-013",
+      "name": "Pocket-depth maximum practical ratio",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket exceeds the commonly cited deep-cavity threshold.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and width is not None and depth > 6 * width" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Cavities deeper than six times their width are generally deep features requiring specialist tooling, reduced cutting parameters, and process validation.",
+        "details": "Depth-to-width ratio >6 is a deep cavity.",
+        "reference": "Protolabs Network CNC machining design guide; Xometry CNC machining design guide"
+      },
+      "suggestion": "Widen or shallow the pocket, machine from another side, split the part, or specify specialized deep-cavity milling.",
+      "source": "Protolabs Network CNC machining design guide; Xometry CNC machining design guide",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-014",
+      "name": "Pocket-depth-to-tool-diameter warning",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks required pocket depth relative to the cutter diameter that can enter the narrowest region.",
+      "logic": { "type": "COMPARISON", "condition": "depth > 3 * tool_diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "As end-mill overhang rises, stiffness decreases rapidly; beyond about 3 diameters, deflection and chatter increasingly affect accuracy and finish.",
+        "details": "Depth-to-tool-diameter ratio >3 requires caution.",
+        "reference": "CNC pocket-milling guidance; tooling stiffness principles"
+      },
+      "suggestion": "Use a larger cutter by widening the pocket, reduce depth, or allow reduced feeds and an extended-reach tool.",
+      "source": "CNC pocket-milling guidance; tooling stiffness principles",
+      "confidence": 0.84,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-015",
+      "name": "Pocket-depth-to-tool-diameter critical limit",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket requires an excessively long end mill relative to cutter diameter.",
+      "logic": { "type": "COMPARISON", "condition": "depth > 6 * tool_diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "At high length-to-diameter ratios, conventional end mills have poor rigidity and can chatter, deflect, break, or fail to meet finish and tolerance requirements.",
+        "details": "Depth-to-tool-diameter ratio >6 is critical.",
+        "reference": "Protolabs Network deep-cavity guidance; CNC pocket-milling guidance"
+      },
+      "suggestion": "Redesign the pocket, use alternative access, or specify a specialized damped long-reach tooling process.",
+      "source": "Protolabs Network deep-cavity guidance; CNC pocket-milling guidance",
+      "confidence": 0.9,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-016",
+      "name": "Pocket internal-radius-to-depth rule",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether an internal vertical corner radius is sufficiently large for a practical cutter at the specified pocket depth.",
+      "logic": { "type": "COMPARISON", "condition": "radius is not None and depth is not None and radius < depth / 3" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Small corner radii force small cutters; a radius of at least one-third of cavity depth enables a more rigid tool and lower machining cost.",
+        "details": "Radius should be ≥ depth/3.",
+        "reference": "Protolabs Network CNC machining design guide"
+      },
+      "suggestion": "Increase each internal vertical-corner radius to at least one-third of pocket depth where functionality permits.",
+      "source": "Protolabs Network CNC machining design guide",
+      "confidence": 0.97,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-017",
+      "name": "Internal-radius-to-tool-radius feasibility",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether an internal corner is physically compatible with the selected end mill.",
+      "logic": { "type": "COMPARISON", "condition": "radius < tool_diameter / 2" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A rotating end mill cannot generate an internal radius smaller than the tool radius.",
+        "details": "Internal radius must be ≥ tool radius.",
+        "reference": "Protolabs Network CNC guide; PCBWay CNC corner-radius guidance"
+      },
+      "suggestion": "Increase the corner radius, select a smaller cutter, include a dog-bone relief, or use EDM.",
+      "source": "Protolabs Network CNC guide; PCBWay CNC corner-radius guidance",
+      "confidence": 0.99,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-018",
+      "name": "Preferred internal-radius-to-tool-radius",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether the internal radius provides enough clearance beyond selected cutter radius for smooth toolpath generation.",
+      "logic": { "type": "COMPARISON", "condition": "radius < 1.3 * tool_diameter / 2" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A radius modestly larger than the tool radius provides cutter clearance and avoids forcing an exact-fit cornering condition.",
+        "details": "Use radius ≥ 1.3 × tool radius.",
+        "reference": "PCBWay CNC corner-radius design guidance; Xometry Pro CNC guide"
+      },
+      "suggestion": "Set internal radius to at least 1.3 times the selected tool radius.",
+      "source": "PCBWay CNC corner-radius design guidance; Xometry Pro CNC guide",
+      "confidence": 0.91,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-019",
+      "name": "Slot-depth-to-width recommendation",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether a milled slot is too deep relative to its width.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and width is not None and depth > 4 * width" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A deep narrow slot requires a small long-reach cutter, increasing deflection, chatter, chip accumulation, and risk of tool breakage.",
+        "details": "Depth-to-width ratio >4 is problematic.",
+        "reference": "Protolabs Network pocket-depth guidance; Xometry pocket guidance"
+      },
+      "suggestion": "Reduce depth, widen the slot, open it to an edge, or use a specialist long-reach process.",
+      "source": "Protolabs Network pocket-depth guidance; Xometry pocket guidance",
+      "confidence": 0.91,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-020",
+      "name": "Slot-depth-to-width critical limit",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether a milled slot exceeds the deep-cavity manufacturability threshold.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and width is not None and depth > 6 * width" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Slots deeper than six times their width have poor cutter access and rigidity and generally require specialist tooling or a different process.",
+        "details": "Depth-to-width ratio >6 is a deep cavity.",
+        "reference": "Protolabs Network deep-cavity guidance"
+      },
+      "suggestion": "Redesign as a wider or shallower slot, machine from another direction, or use EDM/specialized tooling.",
+      "source": "Protolabs Network deep-cavity guidance",
+      "confidence": 0.87,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-021",
+      "name": "Slot-end-radius-to-tool-radius feasibility",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "slot",
+      "description": "Checks whether a closed-end slot radius is at least the cutter radius.",
+      "logic": { "type": "COMPARISON", "condition": "radius < tool_diameter / 2" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A circular end mill leaves an internal arc equal to its own radius at a closed slot end.",
+        "details": "Slot end radius must be ≥ tool radius.",
+        "reference": "Protolabs Network CNC design guide; PCBWay CNC corner guidance"
+      },
+      "suggestion": "Increase slot-end radius, use a smaller cutter, add a relief, or choose EDM.",
+      "source": "Protolabs Network CNC design guide; PCBWay CNC corner guidance",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-022",
+      "name": "Wall-height-to-thickness warning",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Checks whether a wall is tall relative to its thickness.",
+      "logic": { "type": "COMPARISON", "condition": "height > 4 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall thin walls deflect under milling loads and can vibrate, chatter, warp after material removal, or miss tolerance.",
+        "details": "Height-to-thickness ratio >4 is problematic.",
+        "reference": "Protolabs Network CNC machining guide; CNC DFM methodology"
+      },
+      "suggestion": "Increase thickness, reduce height, add supporting ribs, leave sacrificial support material, or revise machining sequence.",
+      "source": "Protolabs Network CNC machining guide; CNC DFM methodology",
+      "confidence": 0.9,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-023",
+      "name": "Wall-height-to-thickness critical limit",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "wall",
+      "description": "Checks for extremely slender CNC-milled walls.",
+      "logic": { "type": "COMPARISON", "condition": "height > 10 * thickness" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A wall with a height greater than ten times its thickness has very low stiffness and normally needs specialized workholding, staged machining, or support.",
+        "details": "Height-to-thickness ratio >10 is extreme.",
+        "reference": "CNC thin-wall machining practice"
+      },
+      "suggestion": "Increase wall thickness, lower the wall, add ribs/supports, or explicitly validate with the manufacturing supplier.",
+      "source": "CNC thin-wall machining practice",
+      "confidence": 0.69,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-024",
+      "name": "Rib-height-to-thickness warning",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "rib",
+      "description": "Checks whether a reinforcing rib is too tall compared with its thickness.",
+      "logic": { "type": "COMPARISON", "condition": "height > 5 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall thin ribs are prone to deflection and chatter during machining and may deform under clamping or post-machining stress release.",
+        "details": "Height-to-thickness ratio >5 is problematic.",
+        "reference": "CNC thin-wall and rib machining practice"
+      },
+      "suggestion": "Increase rib thickness, decrease rib height, or retain temporary support material during machining.",
+      "source": "CNC thin-wall and rib machining practice",
+      "confidence": 0.63,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-025",
+      "name": "Boss-height-to-diameter recommendation",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "boss",
+      "description": "Checks whether an unsupported cylindrical boss is too tall for its base diameter.",
+      "logic": { "type": "COMPARISON", "condition": "height > 3 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tall narrow bosses lack stiffness and are susceptible to vibration, cutter-induced deflection, damage, and tolerance loss.",
+        "details": "Height-to-diameter ratio >3 is problematic.",
+        "reference": "CNC boss-design guidance"
+      },
+      "suggestion": "Increase boss diameter, reduce boss height, or add local fillets and support ribs.",
+      "source": "CNC boss-design guidance",
+      "confidence": 0.72,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-026",
+      "name": "Boss fillet-to-height suggestion",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "boss",
+      "description": "Checks whether a boss-base fillet is sufficiently large relative to boss height.",
+      "logic": { "type": "COMPARISON", "condition": "fillet_radius < 0.1 * height" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "A larger transition radius improves local stiffness and reduces stress concentration while permitting smoother cutter motion.",
+        "details": "Use fillet radius of about 10% of boss height.",
+        "reference": "General CNC design and stress-relief practice"
+      },
+      "suggestion": "Use a base fillet of roughly 10 percent of boss height where clearance and function permit.",
+      "source": "General CNC design and stress-relief practice",
+      "confidence": 0.55,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-027",
+      "name": "Maximum tapped-thread depth",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether thread depth exceeds the recommended maximum relative to nominal thread diameter.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 2 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Deep tapping increases torque, chip packing, tap-breakage risk, and cycle time; additional engagement often provides limited fastening benefit.",
+        "details": "Keep engagement ≤ 2× diameter.",
+        "reference": "Xometry CNC design webinar; Xometry DFM guidance"
+      },
+      "suggestion": "Limit engagement to 2 diameters unless a joint-strength calculation requires more.",
+      "source": "Xometry CNC design webinar; Xometry DFM guidance",
+      "confidence": 0.95,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-028",
+      "name": "Critical tapped-thread depth",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether a tapped thread is deeper than a high-risk maximum depth recommendation.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 3 * diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Taps become increasingly vulnerable to torsional failure and chip packing in deep holes, while engagement beyond three diameters generally adds little practical capacity.",
+        "details": "Engagement >3× diameter is risky.",
+        "reference": "Xometry Engineer's DFM Guide"
+      },
+      "suggestion": "Reduce thread length below 3 diameters, use thread milling, or select a through-hole arrangement.",
+      "source": "Xometry Engineer's DFM Guide",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-029",
+      "name": "Minimum steel thread engagement",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether engagement in steel or comparable-strength material is too short for conventional full-strength fastening guidance.",
+      "logic": { "type": "COMPARISON", "condition": "material_class in ['steel','cast_iron'] and depth < diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "For mating threads of similar strength, engagement around one nominal diameter is the conventional basis for avoiding thread stripping in many joints.",
+        "details": "Use engagement ≥ 1× diameter.",
+        "reference": "NIST screw-thread handbook; Machinery's Handbook thread-engagement method"
+      },
+      "suggestion": "Provide at least one nominal diameter of engagement, then verify with a thread-shear calculation for the actual materials and load.",
+      "source": "NIST screw-thread handbook; Machinery's Handbook thread-engagement method",
+      "confidence": 0.88,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-030",
+      "name": "Recommended steel thread engagement",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether engagement in steel is below a conservative design rule of thumb.",
+      "logic": { "type": "COMPARISON", "condition": "material_class == 'steel' and depth < 1.5 * diameter" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "An engagement length near 1.5 diameters is often used as a conservative allowance for steel joints, depending on fastener and parent-material strength.",
+        "details": "Use ~1.5× diameter for conservative steel engagement.",
+        "reference": "Thread-engagement engineering guidance; Machinery's Handbook method"
+      },
+      "suggestion": "Use about 1.5 diameters where space allows, or validate the joint with a thread-stripping calculation.",
+      "source": "Thread-engagement engineering guidance; Machinery's Handbook method",
+      "confidence": 0.77,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-031",
+      "name": "Minimum aluminum thread engagement",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether engagement in aluminum is below a common conservative engagement guideline.",
+      "logic": { "type": "COMPARISON", "condition": "material_class == 'aluminum' and depth < 2.0 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Aluminum has lower thread shear strength than steel, so more engagement is commonly used to reduce stripping risk.",
+        "details": "Use engagement ≥ 2× diameter for aluminum.",
+        "reference": "NIST screw-thread guidance; thread-engagement engineering guidance"
+      },
+      "suggestion": "Provide at least 2 diameters of engagement or use a threaded insert after checking joint load.",
+      "source": "NIST screw-thread guidance; thread-engagement engineering guidance",
+      "confidence": 0.85,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-032",
+      "name": "Minimum soft-material thread engagement",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether engagement in plastics or very soft materials is short relative to nominal thread size.",
+      "logic": { "type": "COMPARISON", "condition": "material_class in ['plastic','magnesium','soft_polymer'] and depth < 2.5 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Soft materials have low thread shear strength and are vulnerable to stripping, creep, and repeated-assembly damage.",
+        "details": "Use engagement ≥ 2.5× diameter for soft materials.",
+        "reference": "Thread-engagement engineering guidance"
+      },
+      "suggestion": "Increase engagement, use a threaded insert, or validate pull-out and stripping capacity under the real loading condition.",
+      "source": "Thread-engagement engineering guidance",
+      "confidence": 0.67,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-033",
+      "name": "Thread tolerance applicability limit",
+      "category": "RELATIVE",
+      "process": ["TAPPING"],
+      "feature_type": "thread",
+      "description": "Checks whether a standard thread tolerance class is applied beyond its specified engagement-length range.",
+      "logic": { "type": "COMPARISON", "condition": "depth > 2 * diameter and tolerance_basis == 'standard_thread_class'" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Machinery's Handbook notes that common thread-tolerance tables apply to engagement lengths not exceeding two nominal major diameters.",
+        "details": "Standard thread tolerances are valid for engagement ≤ 2× diameter.",
+        "reference": "Machinery's Handbook thread-tolerance tables"
+      },
+      "suggestion": "Keep engagement within 2 diameters or use a thread specification and gauging plan appropriate for longer engagement.",
+      "source": "Machinery's Handbook thread-tolerance tables",
+      "confidence": 0.91,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-034",
+      "name": "Internal thread drill clearance",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "thread",
+      "description": "Checks blind thread hole depth against required thread length and drill-point allowance.",
+      "logic": { "type": "COMPARISON", "condition": "drill_depth < engagement_length + 0.5 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "The drill point and incomplete threads near the hole bottom reduce usable thread depth in blind threaded holes.",
+        "details": "Provide drill depth ≥ engagement + 0.5× diameter.",
+        "reference": "Xometry CNC thread-design guidance"
+      },
+      "suggestion": "Increase tap-drill depth by at least 0.5 times nominal thread diameter, then verify tap lead length.",
+      "source": "Xometry CNC thread-design guidance",
+      "confidence": 0.9,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-035",
+      "name": "Pocket-to-external-wall clearance",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket leaves sufficient remaining wall thickness to the nearest external surface.",
+      "logic": { "type": "COMPARISON", "condition": "remaining_thickness < 0.8" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Insufficient remaining material can cause local flexure, breakthrough, chatter, thermal distortion, and loss of flatness.",
+        "details": "Leave at least 0.8 mm remaining wall thickness.",
+        "reference": "Xometry Pro CNC design guide"
+      },
+      "suggestion": "Increase remaining wall thickness to at least 0.8 mm for metal or revise the pocket depth.",
+      "source": "Xometry Pro CNC design guide",
+      "confidence": 0.86,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-036",
+      "name": "Pocket-to-plastic-wall clearance",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a pocket leaves enough plastic or composite material to the opposite external surface.",
+      "logic": { "type": "COMPARISON", "condition": "material_class in ['plastic','composite'] and remaining_thickness < 1.6" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Plastic and composite sections are less stiff and more heat-sensitive than metals, so a thicker remaining wall is needed.",
+        "details": "Leave at least 1.6 mm of material.",
+        "reference": "Xometry Pro CNC design guide"
+      },
+      "suggestion": "Leave at least 1.6 mm of material, or verify the feature with material-specific machining trials.",
+      "source": "Xometry Pro CNC design guide",
+      "confidence": 0.84,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-037",
+      "name": "Tool flute-length coverage",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether the required axial cutting depth exceeds the flute length of the selected cutting tool.",
+      "logic": { "type": "COMPARISON", "condition": "cut_depth > tool_flute_length" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A tool cannot properly side-cut deeper than its flute length; the shank rubs the wall and causes heat, damage, poor finish, or collision.",
+        "details": "Cut depth must be ≤ flute length.",
+        "reference": "Sandvik Coromant rotating-tool catalog conventions; machining-tool geometry practice"
+      },
+      "suggestion": "Use a cutter with adequate flute length, redesign the depth, or alter the machining approach.",
+      "source": "Sandvik Coromant rotating-tool catalog conventions; machining-tool geometry practice",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-038",
+      "name": "Tool reach-to-diameter warning",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "tool_access",
+      "description": "Checks tool overhang relative to cutter diameter for any deep milled feature.",
+      "logic": { "type": "COMPARISON", "condition": "overhang > 4 * tool_diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Deflection rises strongly with unsupported tool length; overhang above four diameters often requires reduced cutting loads and conservative toolpaths.",
+        "details": "Keep overhang ≤ 4× tool diameter.",
+        "reference": "CNC tooling stiffness principles; Sandvik Coromant rotating-tool references"
+      },
+      "suggestion": "Increase cutter diameter, shorten reach, use an alternative orientation, or allow damped/extended-reach tooling.",
+      "source": "CNC tooling stiffness principles; Sandvik Coromant rotating-tool references",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-039",
+      "name": "Tool reach-to-diameter critical limit",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "tool_access",
+      "description": "Checks whether a required end-mill overhang is beyond general rigid machining practice.",
+      "logic": { "type": "COMPARISON", "condition": "overhang > 8 * tool_diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Extreme overhang produces large tool deflection, vibration, poor surface finish, low material-removal rate, and elevated breakage risk.",
+        "details": "Overhang >8× tool diameter is critical.",
+        "reference": "CNC deep-cavity guidance; tooling stiffness principles"
+      },
+      "suggestion": "Redesign feature access, add machining access from another side, use a larger cutter, or require specialized damped tooling.",
+      "source": "CNC deep-cavity guidance; tooling stiffness principles",
+      "confidence": 0.77,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-040",
+      "name": "Milled internal-radius reach ratio",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether the cutter implied by the internal radius can reach the pocket depth with a conventional ratio.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and radius is not None and depth > 8 * radius" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "The maximum feasible cutter diameter is approximately twice the internal radius; a deep pocket with a small radius therefore forces an excessively slender cutter.",
+        "details": "Keep depth ≤ 8× radius for reasonable tool rigidity.",
+        "reference": "Protolabs Network corner-radius and deep-cavity guidance"
+      },
+      "suggestion": "Increase internal radius, reduce depth, or revise the feature to allow another machining direction.",
+      "source": "Protolabs Network corner-radius and deep-cavity guidance",
+      "confidence": 0.89,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-041",
+      "name": "Milled internal-radius critical reach",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether the internal radius forces a cutter reach beyond a practical deep-cavity limit.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and radius is not None and depth > 12 * radius" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A very small corner radius in a deep cavity forces a small cutter with extreme reach, which is not reliable in conventional milling.",
+        "details": "Depth >12× radius is extreme.",
+        "reference": "Derived from Protolabs Network tool-radius and deep-cavity limits"
+      },
+      "suggestion": "Increase corner radius, shallow the pocket, add relief, or use EDM/special tooling.",
+      "source": "Derived from Protolabs Network tool-radius and deep-cavity limits",
+      "confidence": 0.8,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-042",
+      "name": "Deep-pocket floor-radius relation",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "pocket",
+      "description": "Checks whether a floor fillet is too large relative to the available pocket depth.",
+      "logic": { "type": "COMPARISON", "condition": "floor_fillet_radius >= depth" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A floor radius equal to or larger than the pocket depth can eliminate the intended flat floor or create an ambiguous/degenerate toolpath.",
+        "details": "Floor radius should be smaller than pocket depth.",
+        "reference": "General parametric CNC feature-validity practice"
+      },
+      "suggestion": "Keep floor radius smaller than pocket depth, or model the feature as a full-radius groove instead of a flat-bottom pocket.",
+      "source": "General parametric CNC feature-validity practice",
+      "confidence": 0.74,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-043",
+      "name": "Counterbore depth for fastener clearance",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "counterbore",
+      "description": "Checks whether a counterbore is deep enough for the mating screw-head height plus machining clearance.",
+      "logic": { "type": "COMPARISON", "condition": "depth < fastener_head_height + 0.25" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A shallow counterbore leaves the fastener head proud of the surface and may prevent assembly or interference-free seating.",
+        "details": "Depth should be ≥ head height + 0.25 mm.",
+        "reference": "CNC counterbore design guidance"
+      },
+      "suggestion": "Set counterbore depth to screw-head height plus approximately 0.1–0.3 mm clearance.",
+      "source": "CNC counterbore design guidance",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-044",
+      "name": "Counterbore diameter for fastener clearance",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "counterbore",
+      "description": "Checks whether counterbore diameter provides radial clearance around the mating screw head.",
+      "logic": { "type": "COMPARISON", "condition": "diameter < fastener_head_diameter + 0.76" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Insufficient radial clearance can prevent seating because of head-size variation, burrs, coating thickness, and feature-position tolerance.",
+        "details": "Provide 0.76–1.52 mm clearance.",
+        "reference": "CNC counterbore and clearance-hole guidance"
+      },
+      "suggestion": "Provide counterbore diameter approximately 0.76–1.52 mm larger than screw-head diameter, subject to the fastener standard.",
+      "source": "CNC counterbore and clearance-hole guidance",
+      "confidence": 0.7,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-045",
+      "name": "Countersink depth-to-sheet thickness",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "countersink",
+      "description": "Checks whether a sheet-metal countersink removes more than the recommended fraction of sheet thickness.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and thickness is not None and depth > 0.6 * thickness" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A countersink deeper than 60 percent of material thickness leaves inadequate residual section and can weaken or deform the sheet.",
+        "details": "Keep countersink depth ≤ 0.6× thickness.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Limit countersink depth to 0.6 times sheet thickness, increase sheet thickness, or use a formed/dimpled feature.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.98,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-046",
+      "name": "Countersink-to-countersink spacing",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "countersink",
+      "description": "Checks center-to-center spacing between adjacent sheet-metal countersinks.",
+      "logic": { "type": "COMPARISON", "condition": "center_distance < 8 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Closely spaced countersinks remove significant local material and may cause distortion, insufficient web strength, or tool interference.",
+        "details": "Space centers ≥ 8× material thickness.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Separate countersink centers by at least 8 times material thickness.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-047",
+      "name": "Countersink-to-edge clearance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "countersink",
+      "description": "Checks distance from a sheet-metal countersink center to the nearest free edge.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < 4 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A countersink near an edge reduces residual material and can cause edge deformation, splitting, or insufficient fastener bearing area.",
+        "details": "Keep center ≥ 4× thickness from edge.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Move the countersink center at least 4 times sheet thickness from the edge.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-048",
+      "name": "Countersink-to-bend clearance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "countersink",
+      "description": "Checks whether a sheet-metal countersink is sufficiently far from a bend.",
+      "logic": { "type": "COMPARISON", "condition": "bend_distance < 3 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Countersinks near bend zones may deform during bending and reduce local section strength.",
+        "details": "Keep center ≥ 3× thickness from bend line.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Move the countersink center at least 3 times material thickness from the bend line.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-049",
+      "name": "Sheet-metal hole-to-edge distance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks whether a hole or slot is too close to a free sheet edge.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < 2 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Features near the blank edge can bulge, tear, deform, or lose dimensional accuracy during punching and forming.",
+        "details": "Keep edge distance ≥ 2× thickness.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Keep the nearest edge of holes and slots at least 2 times sheet thickness from the part edge.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.97,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-050",
+      "name": "Sheet-metal hole-to-hole spacing",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks whether holes or slots are too closely spaced in sheet material.",
+      "logic": { "type": "COMPARISON", "condition": "center_distance < 6 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Close features may distort during punching or forming and leave weak webs between cutouts.",
+        "details": "Space centers ≥ 6× thickness.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Keep holes and slots at least 6 times material thickness apart.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.97,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-051",
+      "name": "Sheet-metal hole-to-bend distance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks whether a circular hole is sufficiently far from a bend edge.",
+      "logic": { "type": "COMPARISON", "condition": "center_to_bend_distance < 2.5 * thickness + bend_radius" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Holes placed too near bends can elongate, distort, or crack as material flows through the bend zone.",
+        "details": "Keep center ≥ 2.5T + bend_radius from bend line.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Move hole center at least 2.5 times sheet thickness plus bend radius from the bend line.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.97,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-052",
+      "name": "Sheet-metal slot-to-bend distance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "slot",
+      "description": "Checks whether a slot has sufficient clearance from a bend edge.",
+      "logic": { "type": "COMPARISON", "condition": "slot_center_to_bend_distance < 4 * thickness + bend_radius" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Slots need more bend clearance than round holes because their long edges concentrate deformation and can tear or distort.",
+        "details": "Keep slot center ≥ 4T + bend_radius from bend line.",
+        "reference": "Xometry Sheet Metal Design Guide"
+      },
+      "suggestion": "Move the slot center at least 4 times sheet thickness plus bend radius from the bend line.",
+      "source": "Xometry Sheet Metal Design Guide",
+      "confidence": 0.96,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-053",
+      "name": "Protolabs hole-to-bend clearance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks generic hole or slot distance from a sheet-metal bend line using Protolabs' conservative guideline.",
+      "logic": { "type": "COMPARISON", "condition": "edge_to_bend_distance < 4 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Features too close to a bend can deform as the bend is formed and can interfere with press-brake tooling.",
+        "details": "Keep edge ≥ 4× thickness from bend line.",
+        "reference": "Protolabs sheet-metal bend-radius guidance"
+      },
+      "suggestion": "Place holes and slots at least 4 material thicknesses from bend lines.",
+      "source": "Protolabs sheet-metal bend-radius guidance",
+      "confidence": 0.93,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-054",
+      "name": "Minimum inside bend radius",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks whether the internal bend radius is smaller than sheet thickness for general ductile sheet-metal bending.",
+      "logic": { "type": "COMPARISON", "condition": "radius is not None and thickness is not None and radius < thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Tight radii concentrate strain on the outside bend fibers and increase cracking, thinning, and springback variability.",
+        "details": "Use inside radius ≥ 1× thickness.",
+        "reference": "Xometry sheet-metal bend-radius reference; Protolabs guidance"
+      },
+      "suggestion": "Set inside bend radius to at least one material thickness unless the material and bend direction have been qualified.",
+      "source": "Xometry sheet-metal bend-radius reference; Protolabs guidance",
+      "confidence": 0.98,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-055",
+      "name": "Hard-material bend radius",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks whether a hard or brittle sheet metal has adequate bend radius relative to thickness.",
+      "logic": { "type": "COMPARISON", "condition": "material_class in ['hard_aluminum','stainless_steel','brittle_alloy'] and inside_radius < 1.5 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Harder and less ductile materials have lower allowable strain at the outer bend surface and need larger radii to avoid cracks.",
+        "details": "Use inside radius ≥ 1.5× thickness.",
+        "reference": "Xometry Pro sheet-metal bending guidance"
+      },
+      "suggestion": "Use at least 1.5 times thickness or select a material-specific value from the fabricator's bend-radius table.",
+      "source": "Xometry Pro sheet-metal bending guidance",
+      "confidence": 0.89,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-056",
+      "name": "6061-T6 bend radius",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks whether 6061-T6 aluminum uses a bend radius suitable for its limited ductility.",
+      "logic": { "type": "COMPARISON", "condition": "material is not None and radius is not None and thickness is not None and material == 'aluminum_6061_T6' and radius < 2.0 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "6061-T6 is prone to outside-fiber cracking during tight bends due to its temper and lower formability.",
+        "details": "Use inside radius ≥ 2× thickness.",
+        "reference": "JS Precision sheet-metal DFM guidance"
+      },
+      "suggestion": "Use an inside bend radius of at least 2 times thickness; use 3 times thickness where grain direction or hardness warrants it.",
+      "source": "JS Precision sheet-metal DFM guidance",
+      "confidence": 0.84,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-057",
+      "name": "Bend radius for 1–6 mm sheet",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks Xometry's bend-radius recommendation for sheet thickness from 1 mm through 6 mm.",
+      "logic": { "type": "COMPARISON", "condition": "thickness is not None and radius is not None and thickness >= 1 and thickness <= 6 and radius < 1.0 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "For this thickness range, keep the inside radius at least equal to the sheet thickness.",
+        "details": "Use inside radius ≥ 1× thickness.",
+        "reference": "Xometry bend-radius reference table"
+      },
+      "suggestion": "Use at least 1 times sheet thickness as internal bend radius.",
+      "source": "Xometry bend-radius reference table",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-058",
+      "name": "Bend radius for 6–12 mm sheet",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks Xometry's bend-radius recommendation for sheet thickness above 6 mm through 12 mm.",
+      "logic": { "type": "COMPARISON", "condition": "thickness is not None and radius is not None and thickness > 6 and thickness <= 12 and radius < 1.5 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Thicker material requires a larger bend radius to avoid excessive tensile strain and cracking.",
+        "details": "Use inside radius ≥ 1.5× thickness.",
+        "reference": "Xometry bend-radius reference table"
+      },
+      "suggestion": "Use an inside bend radius of at least 1.5 times sheet thickness.",
+      "source": "Xometry bend-radius reference table",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-059",
+      "name": "Bend radius for 12–25 mm sheet",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend",
+      "description": "Checks Xometry's bend-radius recommendation for sheet thickness above 12 mm through 25 mm.",
+      "logic": { "type": "COMPARISON", "condition": "thickness is not None and radius is not None and thickness > 12 and thickness <= 25 and radius < 2.0 * thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Very thick sheet has high bending force and strain requirements, making tight radii difficult and crack-prone.",
+        "details": "Use inside radius ≥ 2× thickness.",
+        "reference": "Xometry bend-radius reference table"
+      },
+      "suggestion": "Use an inside bend radius of at least 2 times thickness; consider 3 times thickness for low-ductility material.",
+      "source": "Xometry bend-radius reference table",
+      "confidence": 0.93,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-060",
+      "name": "Minimum press-brake flange length",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "flange",
+      "description": "Checks whether a flange is long enough for conventional press-brake tooling relative to bend radius and thickness.",
+      "logic": { "type": "COMPARISON", "condition": "flange_length < 4 * thickness + inside_radius" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Short flanges may not provide sufficient die and punch contact area and can be difficult to form accurately.",
+        "details": "Use flange length ≥ 4× thickness + bend radius.",
+        "reference": "JS Precision sheet-metal DFM guidance"
+      },
+      "suggestion": "Increase flange length to at least 4 times material thickness plus inside bend radius.",
+      "source": "JS Precision sheet-metal DFM guidance",
+      "confidence": 0.85,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-061",
+      "name": "Bend-relief depth requirement",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend_relief",
+      "description": "Checks whether bend-relief depth is adequate relative to inside bend radius and sheet thickness.",
+      "logic": { "type": "COMPARISON", "condition": "relief_depth < inside_radius + thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Insufficient relief leaves material trapped at the bend termination, causing tearing, bulging, cracking, or flange distortion.",
+        "details": "Relief depth ≥ bend radius + thickness.",
+        "reference": "JS Precision sheet-metal DFM guidance; Protolabs sheet-metal design guidance"
+      },
+      "suggestion": "Set bend-relief depth to at least bend radius plus sheet thickness.",
+      "source": "JS Precision sheet-metal DFM guidance; Protolabs sheet-metal design guidance",
+      "confidence": 0.92,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-062",
+      "name": "Bend-relief width recommendation",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "bend_relief",
+      "description": "Checks whether a bend-relief notch is excessively wide relative to bend radius.",
+      "logic": { "type": "COMPARISON", "condition": "relief_width > inside_radius" },
+      "severity": "INFO",
+      "explanation": {
+        "summary": "An unnecessarily wide relief removes material and may weaken the corner without improving bend formation.",
+        "details": "Keep relief width ≤ bend radius unless clearance requires more.",
+        "reference": "Protolabs sheet-metal DFM guidance"
+      },
+      "suggestion": "Keep relief width no greater than the bend radius unless assembly clearance requires more.",
+      "source": "Protolabs sheet-metal DFM guidance",
+      "confidence": 0.8,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-063",
+      "name": "Sheet-metal hole diameter-to-thickness",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks whether a punched or laser-cut hole is smaller than the material thickness.",
+      "logic": { "type": "COMPARISON", "condition": "diameter is not None and thickness is not None and diameter < thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Holes smaller than material thickness are harder to punch cleanly and can cause tool breakage, distortion, or poor feature quality.",
+        "details": "Hole diameter should be ≥ material thickness.",
+        "reference": "Protolabs Sheet Metal Design Guidelines"
+      },
+      "suggestion": "Use hole or slot widths at least equal to sheet thickness, or confirm laser/punch capability.",
+      "source": "Protolabs Sheet Metal Design Guidelines",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-064",
+      "name": "Sheet-metal slot width-to-thickness",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "slot",
+      "description": "Checks whether a sheet-metal slot is narrower than the material thickness.",
+      "logic": { "type": "COMPARISON", "condition": "width is not None and thickness is not None and width < thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Very narrow slots are difficult to punch or cut cleanly and can cause feature deformation or disproportionate tooling cost.",
+        "details": "Slot width should be ≥ material thickness.",
+        "reference": "Protolabs Sheet Metal Design Guidelines"
+      },
+      "suggestion": "Increase slot width to at least material thickness.",
+      "source": "Protolabs Sheet Metal Design Guidelines",
+      "confidence": 0.96,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-065",
+      "name": "Thin-sheet hole-to-edge rule",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks Protolabs' published minimum hole-edge distance for sheet at or below 0.914 mm thickness.",
+      "logic": { "type": "COMPARISON", "condition": "thickness <= 0.914 and edge_distance < 1.574" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Thin material is susceptible to edge distortion and tear-out when holes are placed too close to the blank edge.",
+        "details": "Minimum edge distance is 1.574 mm for thin sheet.",
+        "reference": "Protolabs Sheet Metal Design Guidelines"
+      },
+      "suggestion": "Move the hole center at least 1.574 mm from the material edge.",
+      "source": "Protolabs Sheet Metal Design Guidelines",
+      "confidence": 0.92,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-066",
+      "name": "Thick-sheet hole-to-edge rule",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks Protolabs' published minimum hole-edge distance for sheet thicker than 0.914 mm.",
+      "logic": { "type": "COMPARISON", "condition": "thickness > 0.914 and edge_distance < 3.175" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Thicker sheet requires adequate surrounding material to prevent distortion and maintain edge integrity.",
+        "details": "Minimum edge distance is 3.175 mm for thick sheet.",
+        "reference": "Protolabs Sheet Metal Design Guidelines"
+      },
+      "suggestion": "Move the hole center at least 3.175 mm from the material edge.",
+      "source": "Protolabs Sheet Metal Design Guidelines",
+      "confidence": 0.92,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-067",
+      "name": "Sheet cut hole-to-edge rule",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks Xometry's hole-to-edge design limit for sheet-cut parts.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < min(2 * thickness, 3.175)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Hole edges near sheet boundaries can deform during cutting and subsequent handling, especially in thinner sheet.",
+        "details": "Edge distance ≥ 2× thickness (capped at 3.175 mm).",
+        "reference": "Xometry Sheet Cutting Mini Guide"
+      },
+      "suggestion": "Move the hole edge at least 2 times material thickness from the part edge, up to the cited 3.175 mm cap.",
+      "source": "Xometry Sheet Cutting Mini Guide",
+      "confidence": 0.93,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-068",
+      "name": "Sheet cut hole-to-hole rule",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hole",
+      "description": "Checks Xometry's hole-to-hole separation limit for sheet-cut parts.",
+      "logic": { "type": "COMPARISON", "condition": "hole_edge_to_hole_edge_distance < min(6 * thickness, 3.175)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Adjacent holes with insufficient web thickness can distort, leave fragile material bridges, and be difficult to cut consistently.",
+        "details": "Web thickness ≥ 6× thickness (capped at 3.175 mm).",
+        "reference": "Xometry Sheet Cutting Mini Guide"
+      },
+      "suggestion": "Separate hole edges by at least 6 times material thickness, up to the cited 3.175 mm cap.",
+      "source": "Xometry Sheet Cutting Mini Guide",
+      "confidence": 0.93,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-069",
+      "name": "Sheet-metal hardware edge clearance",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hardware_insert",
+      "description": "Checks whether a hardware insert is too close to a free sheet edge relative to the manufacturer-required centerline clearance.",
+      "logic": { "type": "COMPARISON", "condition": "edge_distance < hardware_min_edge_distance" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "PEM and similar inserts require a minimum edge distance for clinching force, material flow, pull-out resistance, and prevention of edge cracking.",
+        "details": "Follow manufacturer's edge distance.",
+        "reference": "Protolabs Sheet Metal Design Guidelines; PEM catalog specification practice"
+      },
+      "suggestion": "Use the insert manufacturer's stated minimum center-to-edge distance or move the insert inward.",
+      "source": "Protolabs Sheet Metal Design Guidelines; PEM catalog specification practice",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-070",
+      "name": "Sheet-metal hardware spacing",
+      "category": "RELATIVE",
+      "process": ["SHEET_METAL"],
+      "feature_type": "hardware_insert",
+      "description": "Checks spacing between inserts against the hardware manufacturer's required center-to-center distance.",
+      "logic": { "type": "COMPARISON", "condition": "center_distance < hardware_min_center_spacing" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Closely spaced inserts can interfere with clinching, distort the sheet, and reduce pull-through or torque-out performance.",
+        "details": "Follow manufacturer's center spacing.",
+        "reference": "Protolabs Sheet Metal Design Guidelines; PEM catalog specification practice"
+      },
+      "suggestion": "Meet the insert maker's minimum center-to-center spacing or choose smaller hardware.",
+      "source": "Protolabs Sheet Metal Design Guidelines; PEM catalog specification practice",
+      "confidence": 0.97,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-071",
+      "name": "Tolerance-to-nominal warning",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether requested bilateral tolerance is unusually tight relative to nominal feature size.",
+      "logic": { "type": "COMPARISON", "condition": "tolerance is not None and value is not None and value != 0 and abs(tolerance) / value < 0.001" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A tolerance smaller than 0.1 percent of nominal size often needs controlled workholding, stable thermal conditions, precision tooling, and substantial inspection effort.",
+        "details": "Consider loosening tolerance or using GD&T.",
+        "reference": "CNC DFM tolerance-review methodology; ISO 2768 general-tolerance context"
+      },
+      "suggestion": "Confirm functional necessity, use GD&T with datums where appropriate, or relax the tolerance.",
+      "source": "CNC DFM tolerance-review methodology; ISO 2768 general-tolerance context",
+      "confidence": 0.65,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-072",
+      "name": "Tolerance-to-nominal critical ratio",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a requested bilateral tolerance is exceptionally tight relative to nominal size.",
+      "logic": { "type": "COMPARISON", "condition": "tolerance is not None and value is not None and value != 0 and abs(tolerance) / value < 0.00025" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A tolerance below 0.025 percent of nominal size is generally beyond routine CNC capability and may require grinding, lapping, climate control, and high-resolution metrology.",
+        "details": "Use precision process plan or revise tolerance.",
+        "reference": "Precision-machining DFM practice"
+      },
+      "suggestion": "Use a precision process plan and capability study, or revise the feature tolerance.",
+      "source": "Precision-machining DFM practice",
+      "confidence": 0.55,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-073",
+      "name": "ISO 2768-f 0.5–3 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general fine tolerance is tighter than the ISO 2768-1 value for a nominal size from 0.5 mm through 3 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal >= 0.5 and nominal <= 3 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.05" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class assigns plus or minus 0.05 mm in this nominal-size range.",
+        "details": "Minimum tolerance is ±0.05 mm under ISO 2768-f.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use at least plus or minus 0.05 mm for general ISO 2768-f tolerance, or define an explicit precision tolerance and process.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-074",
+      "name": "ISO 2768-f 6–30 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general fine tolerance is tighter than ISO 2768-1 for nominal dimensions above 6 mm through 30 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal > 6 and nominal <= 30 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.10" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class assigns plus or minus 0.10 mm in this nominal-size range.",
+        "details": "Minimum tolerance is ±0.10 mm under ISO 2768-f.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use plus or minus 0.10 mm or looser as a general tolerance, or designate the dimension as a special controlled feature.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-075",
+      "name": "ISO 2768-f 30–120 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general fine tolerance is tighter than ISO 2768-1 for nominal dimensions above 30 mm through 120 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal > 30 and nominal <= 120 and tolerance_class == 'ISO_2768_f' and abs(tolerance) < 0.15" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 fine class assigns plus or minus 0.15 mm for this size interval.",
+        "details": "Minimum tolerance is ±0.15 mm under ISO 2768-f.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use plus or minus 0.15 mm or looser as a general tolerance, or explicitly engineer a tighter process capability.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-076",
+      "name": "ISO 2768-m 0.5–3 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general medium tolerance is tighter than ISO 2768-1 for nominal dimensions from 0.5 mm through 3 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal >= 0.5 and nominal <= 3 and tolerance_class == 'ISO_2768_m' and abs(tolerance) < 0.10" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 medium class assigns plus or minus 0.10 mm for this small nominal-size range.",
+        "details": "Minimum tolerance is ±0.10 mm under ISO 2768-m.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use at least plus or minus 0.10 mm under ISO 2768-m, or explicitly define a precision tolerance.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-077",
+      "name": "ISO 2768-m 6–30 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general medium tolerance is tighter than ISO 2768-1 for nominal dimensions above 6 mm through 30 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal > 6 and nominal <= 30 and tolerance_class == 'ISO_2768_m' and abs(tolerance) < 0.20" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 medium class assigns plus or minus 0.20 mm for this range.",
+        "details": "Minimum tolerance is ±0.20 mm under ISO 2768-m.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use plus or minus 0.20 mm or looser under ISO 2768-m, or explicitly specify the tighter tolerance.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-078",
+      "name": "ISO 2768-m 30–120 mm tolerance",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "dimension",
+      "description": "Checks whether a general medium tolerance is tighter than ISO 2768-1 for nominal dimensions above 30 mm through 120 mm.",
+      "logic": { "type": "COMPARISON", "condition": "nominal > 30 and nominal <= 120 and tolerance_class == 'ISO_2768_m' and abs(tolerance) < 0.30" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "ISO 2768-1 medium class assigns plus or minus 0.30 mm for this range.",
+        "details": "Minimum tolerance is ±0.30 mm under ISO 2768-m.",
+        "reference": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide"
+      },
+      "suggestion": "Use plus or minus 0.30 mm or looser under ISO 2768-m, or set an explicit controlled tolerance.",
+      "source": "ISO 2768-1 tolerance tables; Protolabs Network ISO tolerance guide",
+      "confidence": 0.95,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-079",
+      "name": "Surface finish versus tolerance warning",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "surface",
+      "description": "Checks whether the specified surface roughness is too coarse relative to a tight dimensional tolerance.",
+      "logic": { "type": "COMPARISON", "condition": "surface_finish is not None and tolerance is not None and surface_finish > 0.5 * abs(tolerance)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "When roughness consumes a large fraction of the dimensional tolerance zone, contact surfaces and measurement results become inconsistent.",
+        "details": "Roughness should be ≤ 0.5× tolerance.",
+        "reference": "Surface-texture and precision-machining design practice"
+      },
+      "suggestion": "Specify a finer surface finish, relax dimensional tolerance, or define the functional measurement/filtering method.",
+      "source": "Surface-texture and precision-machining design practice",
+      "confidence": 0.58,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-080",
+      "name": "Surface finish versus precision-fit tolerance",
+      "category": "RELATIVE",
+      "process": ["GRINDING"],
+      "feature_type": "surface",
+      "description": "Checks whether a surface finish is disproportionately coarse for a precision fit or sealing dimension.",
+      "logic": { "type": "COMPARISON", "condition": "surface_finish is not None and tolerance is not None and surface_finish > 0.25 * abs(tolerance)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "For close fits, surface asperities can consume a meaningful portion of tolerance and impair repeatable assembly or sealing.",
+        "details": "Consider finer finish or grinding.",
+        "reference": "Precision-machining and surface-texture practice"
+      },
+      "suggestion": "Specify a finer finish, use grinding/honing if needed, and define form requirements separately through GD&T.",
+      "source": "Precision-machining and surface-texture practice",
+      "confidence": 0.52,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-081",
+      "name": "Milling surface finish versus cutter nose radius",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "surface",
+      "description": "Checks whether the programmed feed per tooth is compatible with the requested theoretical finish for a ball-nose or radiused milling tool.",
+      "logic": { "type": "COMPARISON", "condition": "feed_per_tooth > sqrt(8 * nose_radius * ra)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "The cusp-height relationship means feed must decrease or tool nose radius must increase to achieve a finer theoretical finish.",
+        "details": "Reduce feed or increase nose radius to meet finish.",
+        "reference": "Machinery's Handbook milling surface-finish geometry"
+      },
+      "suggestion": "Reduce feed per tooth, increase effective tool radius, reduce stepover, or add a finish pass.",
+      "source": "Machinery's Handbook milling surface-finish geometry",
+      "confidence": 0.76,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-082",
+      "name": "Turning surface finish versus feed",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "surface",
+      "description": "Checks whether turning feed rate is compatible with requested theoretical roughness and insert nose radius.",
+      "logic": { "type": "COMPARISON", "condition": "feed_per_rev > sqrt(8 * nose_radius * ra)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "In turning, theoretical roughness rises approximately with feed squared and falls with insert nose radius.",
+        "details": "Reduce feed or increase nose radius to meet finish.",
+        "reference": "Machinery's Handbook turning surface-finish relationships"
+      },
+      "suggestion": "Reduce feed per revolution, select a larger nose radius with adequate stability, or use a finish pass.",
+      "source": "Machinery's Handbook turning surface-finish relationships",
+      "confidence": 0.8,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-083",
+      "name": "Milling cusp-height versus stepover",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "surface",
+      "description": "Checks whether radial stepover is too large for a requested finish with a ball-end mill.",
+      "logic": { "type": "COMPARISON", "condition": "stepover > sqrt(8 * ball_radius * scallop_height)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Large stepover creates scallops that exceed the intended surface texture or form requirement.",
+        "details": "Reduce stepover or use larger ball radius to meet scallop.",
+        "reference": "Machining surface-finish geometry; ball-end-milling practice"
+      },
+      "suggestion": "Reduce stepover, use a larger ball-end radius, or add a finishing toolpath.",
+      "source": "Machining surface-finish geometry; ball-end-milling practice",
+      "confidence": 0.78,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-084",
+      "name": "Grinding stock allowance minimum",
+      "category": "RELATIVE",
+      "process": ["GRINDING"],
+      "feature_type": "surface",
+      "description": "Checks whether enough stock remains for a subsequent grinding operation.",
+      "logic": { "type": "COMPARISON", "condition": "stock_allowance < 2 * target_ra" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Insufficient grind allowance may leave prior-process waviness, tool marks, or distorted material that grinding cannot fully remove.",
+        "details": "Provide adequate grinding stock based on material and process.",
+        "reference": "Grinding-process planning practice"
+      },
+      "suggestion": "Provide validated grinding stock allowance based on material, size, wheel, and required form; use this check only as an early DFM flag.",
+      "source": "Grinding-process planning practice",
+      "confidence": 0.45,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-085",
+      "name": "Hole positional tolerance versus diameter",
+      "category": "RELATIVE",
+      "process": ["ALL"],
+      "feature_type": "hole",
+      "description": "Checks whether position tolerance is unusually tight relative to hole diameter.",
+      "logic": { "type": "COMPARISON", "condition": "position_tolerance < 0.1 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "A small positional zone relative to hole diameter increases datum, fixture, probing, inspection, and scrap sensitivity.",
+        "details": "Consider MMC/LMC or larger position tolerance.",
+        "reference": "ASME Y14.5 GD&T application practice"
+      },
+      "suggestion": "Confirm the functional requirement; use a datum scheme and MMC/LMC modifiers where appropriate under ASME Y14.5.",
+      "source": "ASME Y14.5 GD&T application practice",
+      "confidence": 0.61,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-086",
+      "name": "Hole diameter tolerance versus diameter",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a hole size tolerance is exceptionally small compared with nominal hole diameter.",
+      "logic": { "type": "COMPARISON", "condition": "size_tolerance / diameter < 0.002" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Very tight hole-size tolerances relative to diameter generally require reaming, boring, honing, controlled tool wear, and dedicated gauging.",
+        "details": "Consider finishing operation.",
+        "reference": "Machining tolerance and hole-finishing practice"
+      },
+      "suggestion": "Specify a finishing process such as reaming or boring, or relax tolerance if a drilled finish is acceptable.",
+      "source": "Machining tolerance and hole-finishing practice",
+      "confidence": 0.63,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-087",
+      "name": "Reamed-hole stock allowance",
+      "category": "RELATIVE",
+      "process": ["DRILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a predrilled hole leaves an appropriate diameter allowance for reaming.",
+      "logic": { "type": "COMPARISON", "condition": "predrill_diameter >= final_ream_diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A reamer needs material to remove; an equal or oversized predrilled hole prevents the reamer from sizing and finishing the hole correctly.",
+        "details": "Predrill must be undersize.",
+        "reference": "Machinery's Handbook reaming practice"
+      },
+      "suggestion": "Specify a pilot-hole diameter below final reamed diameter using the reamer supplier's material-specific allowance.",
+      "source": "Machinery's Handbook reaming practice",
+      "confidence": 0.96,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-088",
+      "name": "Bored-hole stock allowance",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "hole",
+      "description": "Checks whether a rough drilled hole remains undersize before boring to final dimension.",
+      "logic": { "type": "COMPARISON", "condition": "rough_diameter >= final_bore_diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "Boring removes material from the hole wall; a rough hole at or beyond final size leaves no finishing allowance.",
+        "details": "Rough hole must be undersize.",
+        "reference": "Machinery's Handbook boring practice"
+      },
+      "suggestion": "Maintain positive radial stock before boring and select allowance based on bore diameter, material, and required finish.",
+      "source": "Machinery's Handbook boring practice",
+      "confidence": 0.94,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-089",
+      "name": "Turning slender-shaft support warning",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "shaft",
+      "description": "Checks the length-to-diameter ratio of a turned shaft for deflection risk.",
+      "logic": { "type": "COMPARISON", "condition": "unsupported_length > 10 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Long slender shafts deflect under cutting force and can chatter, taper, or whip at speed without tailstock, steady-rest, or follow-rest support.",
+        "details": "Use support or reduce unsupported length.",
+        "reference": "Machinery's Handbook turning and workholding practice"
+      },
+      "suggestion": "Use tailstock/steady support, reduce unsupported length, increase shaft diameter, or revise sequence and cutting parameters.",
+      "source": "Machinery's Handbook turning and workholding practice",
+      "confidence": 0.83,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-090",
+      "name": "Turning slender-shaft critical ratio",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "shaft",
+      "description": "Checks for extreme unsupported shaft slenderness during turning.",
+      "logic": { "type": "COMPARISON", "condition": "unsupported_length > 20 * diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "An unsupported length greater than 20 diameters is highly prone to deflection, chatter, whipping, poor cylindricity, and unsafe rotation.",
+        "details": "Extreme slenderness – require support.",
+        "reference": "Machinery's Handbook turning practice"
+      },
+      "suggestion": "Require tailstock, steady rest, follow rest, specialized process planning, or redesign the shaft geometry.",
+      "source": "Machinery's Handbook turning practice",
+      "confidence": 0.79,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-091",
+      "name": "Turning bore depth-to-diameter warning",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "bore",
+      "description": "Checks whether a bored internal diameter has a high depth-to-diameter ratio.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 4 * diameter" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Long boring bars deflect and chatter, causing taper, poor roundness, reduced finish, and limited achievable tolerance.",
+        "details": "Use larger/damped bar or reduce depth.",
+        "reference": "Sandvik Coromant boring-bar application principles"
+      },
+      "suggestion": "Reduce depth, enlarge bore diameter, use a larger/damped boring bar, or machine from both ends.",
+      "source": "Sandvik Coromant boring-bar application principles",
+      "confidence": 0.82,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-092",
+      "name": "Turning bore depth-to-diameter critical limit",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "bore",
+      "description": "Checks whether a bored feature requires an extreme boring-bar reach.",
+      "logic": { "type": "COMPARISON", "condition": "depth is not None and diameter is not None and depth > 10 * diameter" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "At very high length-to-diameter ratios, boring-bar vibration dominates unless specialized damped tooling and conservative machining parameters are used.",
+        "details": "Extreme depth – require special tooling.",
+        "reference": "Sandvik Coromant deep-boring tooling principles"
+      },
+      "suggestion": "Redesign for shorter reach, machine from both ends, or specify damped long-reach boring tooling.",
+      "source": "Sandvik Coromant deep-boring tooling principles",
+      "confidence": 0.76,
+      "enabled": true,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-093",
+      "name": "Groove-width-to-tool-width feasibility",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "groove",
+      "description": "Checks whether a turned groove is narrower than the selected grooving insert cutting width.",
+      "logic": { "type": "COMPARISON", "condition": "groove_width < tool_width" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A grooving insert cannot cut a groove narrower than its own cutting width.",
+        "details": "Groove width must be ≥ insert width.",
+        "reference": "Sandvik Coromant and ISCAR grooving-tool catalog geometry"
+      },
+      "suggestion": "Increase groove width, select a narrower insert from the tooling catalog, or choose another process.",
+      "source": "Sandvik Coromant and ISCAR grooving-tool catalog geometry",
+      "confidence": 0.98,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-094",
+      "name": "Groove-depth-to-width warning",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "groove",
+      "description": "Checks whether a turned groove is deep relative to its width.",
+      "logic": { "type": "COMPARISON", "condition": "groove_depth > 3 * groove_width" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Deep narrow grooves increase insert side rubbing, chip jamming, tool deflection, and risk of poor wall finish.",
+        "details": "Depth-to-width ratio >3 is problematic.",
+        "reference": "Turning grooving application practice"
+      },
+      "suggestion": "Increase groove width, reduce depth, specify a multi-pass groove strategy, or select dedicated deep-grooving tooling.",
+      "source": "Turning grooving application practice",
+      "confidence": 0.68,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-095",
+      "name": "Chamfer-width-to-wall thickness",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "chamfer",
+      "description": "Checks whether a chamfer would consume the full thickness of a local wall.",
+      "logic": { "type": "COMPARISON", "condition": "chamfer_leg >= wall_thickness" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A chamfer as large as the surrounding wall removes the supporting material and can create breakthrough or an unintended knife edge.",
+        "details": "Chamfer leg must be < wall thickness.",
+        "reference": "Parametric machining feature-validity practice"
+      },
+      "suggestion": "Reduce chamfer size, increase local wall thickness, or redesign as a controlled edge break.",
+      "source": "Parametric machining feature-validity practice",
+      "confidence": 0.83,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-096",
+      "name": "Chamfer-to-hole wall remaining thickness",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "hole",
+      "description": "Checks whether a hole chamfer leaves a sufficiently supported cylindrical land.",
+      "logic": { "type": "COMPARISON", "condition": "chamfer_depth >= local_thickness" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "A chamfer deeper than the local thickness becomes a countersink through the part and can invalidate the intended hole geometry.",
+        "details": "Chamfer depth must be < local thickness.",
+        "reference": "Parametric machining feature-validity practice"
+      },
+      "suggestion": "Reduce chamfer depth, increase part thickness, or explicitly define the feature as a countersink.",
+      "source": "Parametric machining feature-validity practice",
+      "confidence": 0.88,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-097",
+      "name": "Counterbore remaining floor thickness",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "counterbore",
+      "description": "Checks whether a counterbore leaves enough material before the far-side external surface.",
+      "logic": { "type": "COMPARISON", "condition": "local_thickness - counterbore_depth < 0.8" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "Very thin remaining material can flex, break through, distort, or fail under clamp and fastener loads.",
+        "details": "Remaining thickness should be ≥ 0.8 mm.",
+        "reference": "CNC DFM wall-thickness guidance"
+      },
+      "suggestion": "Reduce counterbore depth, increase local thickness, or redesign the fastening method.",
+      "source": "CNC DFM wall-thickness guidance",
+      "confidence": 0.75,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-098",
+      "name": "Countersink major diameter versus wall",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "countersink",
+      "description": "Checks whether a countersink major diameter is too large for the available local wall or edge distance.",
+      "logic": { "type": "COMPARISON", "condition": "countersink_radius > edge_distance" },
+      "severity": "RED",
+      "explanation": {
+        "summary": "When the countersink radius exceeds distance to a free edge, the conical cut breaks through the side wall and cannot form a complete seating surface.",
+        "details": "Countersink must fit within the material.",
+        "reference": "Geometric CNC feature-validity practice"
+      },
+      "suggestion": "Move the hole inward, reduce countersink diameter, or increase local material width.",
+      "source": "Geometric CNC feature-validity practice",
+      "confidence": 0.9,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-099",
+      "name": "Fillet radius versus adjoining wall thickness",
+      "category": "RELATIVE",
+      "process": ["MILLING"],
+      "feature_type": "fillet",
+      "description": "Checks whether an internal fillet consumes the available wall thickness.",
+      "logic": { "type": "COMPARISON", "condition": "fillet_radius >= min(wall_thickness1, wall_thickness2)" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "An oversized fillet can eliminate the nominal wall section, create unintended breakthrough, or change the intended load path.",
+        "details": "Fillet radius must be smaller than both adjoining wall thicknesses.",
+        "reference": "Parametric CAD and machining feature-validity practice"
+      },
+      "suggestion": "Reduce fillet radius or increase adjoining wall thickness; verify the resulting minimum section in CAD.",
+      "source": "Parametric CAD and machining feature-validity practice",
+      "confidence": 0.77,
+      "enabled": false,
+      "feedback_weight": 1.0
+    },
+    {
+      "rule_id": "REL-100",
+      "name": "Threaded-boss outside diameter",
+      "category": "RELATIVE",
+      "process": ["TURNING"],
+      "feature_type": "boss",
+      "description": "Checks whether an external threaded boss has sufficient wall outside the minor thread diameter.",
+      "logic": { "type": "COMPARISON", "condition": "boss_od < thread_major + 2 * min_wall_thickness" },
+      "severity": "YELLOW",
+      "explanation": {
+        "summary": "An undersized boss leaves inadequate wall around the thread root, increasing deformation, stripping, and machining fragility.",
+        "details": "Boss OD must be ≥ thread major + 2× wall.",
+        "reference": "Xometry standard-thread constraining geometry; threaded-feature design practice"
+      },
+      "suggestion": "Increase boss outside diameter or reduce thread size; validate against the thread's minor diameter and required structural wall.",
+      "source": "Xometry standard-thread constraining geometry; threaded-feature design practice",
+      "confidence": 0.73,
+      "enabled": false,
+      "feedback_weight": 1.0
+    }
+  ]
+}

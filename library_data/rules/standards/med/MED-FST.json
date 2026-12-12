@@ -1,0 +1,160 @@
+{
+  "standard": "MED",
+  "family": "FST",
+  "edition": "2nd",
+  "rules": [
+    {
+      "id": "MED-FST-001",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "requirement": "Nuts and bolts shall not normally be drawn on detail drawings unless they are of a special type; they are shown on assembly drawings and called up in parts lists.",
+      "checklist_line": "Standard nut or bolt drawn on a detail drawing",
+      "condition": "bool(m['drawing'].get('is_detail_drawing') and any(f.get('kind') in ['nut','bolt'] and not f.get('is_special') for f in m['fasteners']))",
+      "feature_type": "sheet",
+      "suggestion": "Remove the standard fastener from the detail drawing; call it up in the parts list instead"
+    },
+    {
+      "id": "MED-FST-002",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "requirement": "When only a single view of a nut or bolt is shown, the across-corners position shall be used as first choice since it is instantly recognizable.",
+      "checklist_line": "Single-view nut/bolt not shown in across-corners position",
+      "condition": "any(f.get('single_view_only') and not f['shown_across_corners_first_choice'] for f in m['fasteners'])",
+      "feature_type": "view",
+      "suggestion": "Redraw the fastener across corners"
+    },
+    {
+      "id": "MED-FST-003",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "requirement": "Standard washers shall be plain or chamfered; the standard thicknesses and diameters shall be taken from BS 4320.",
+      "checklist_line": "Washer dimensions not per BS 4320",
+      "condition": "any(f.get('kind') == 'plain_washer' and not f.get('per_bs4320') for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Add BS 4320 washer dimensions"
+    },
+    {
+      "id": "MED-FST-004",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "requirement": "The lay of the locking wire between the anchorage and the component shall be such as to resist any tendency of the locked parts to become loose.",
+      "checklist_line": "Wire lock lay would not resist loosening",
+      "condition": "any(f.get('kind') == 'wire_lock' and not f['wire_lay_resists_loosening'] for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Replace the wire lay so that loosening increases tension in the wire"
+    },
+    {
+      "id": "MED-FST-005",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "requirement": "The locking wire shall only be used once.",
+      "checklist_line": "Locking wire reused on the drawing",
+      "condition": "any(f.get('kind') == 'wire_lock' and not f['wire_used_once'] for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Replace the wire; locking wire is single-use"
+    },
+    {
+      "id": "MED-FST-006",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "requirement": "Tab washers are deformed on assembly and shall only be used once.",
+      "checklist_line": "Tab washer reused on the drawing",
+      "condition": "any(f.get('kind') == 'tab_washer' and not f['tab_used_once'] for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Replace the tab washer; it is single-use"
+    },
+    {
+      "id": "MED-FST-007",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MINOR",
+      "requirement": "Locking plates may be used repeatedly provided they remain a good fit around the hexagon of the nut or bolt head.",
+      "checklist_line": "Locking plate reused but no longer a good fit",
+      "condition": "any(f.get('kind') == 'locking_plate' and f.get('is_reused') and not f.get('remains_good_fit') for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Replace the locking plate"
+    },
+    {
+      "id": "MED-FST-008",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "requirement": "Taper pins shall have a taper of 1 in 50.",
+      "checklist_line": "Taper pin taper not 1 in 50",
+      "condition": "any(f.get('kind') == 'taper_pin' and f.get('taper_ratio') != '1:50' for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the 1 in 50 taper"
+    },
+    {
+      "id": "MED-FST-009",
+      "standard": "MED",
+      "family": "FST",
+      "edition": "2nd",
+      "editions": [
+        "2nd"
+      ],
+      "clause": "Ch.16",
+      "category": "Fasteners",
+      "severity": "MAJOR",
+      "requirement": "Split cotter pins shall be dimensioned by the diameter of the hole for which they are intended, followed by the required length, per BS 1574.",
+      "checklist_line": "Split cotter pin size stated as shank diameter instead of hole diameter",
+      "condition": "any(f.get('kind') == 'split_cotter_pin' and f.get('sized_by') != 'hole_diameter' for f in m['fasteners'])",
+      "feature_type": "sheet",
+      "suggestion": "Add the split cotter pin by the hole diameter, not the shank diameter"
+    }
+  ]
+}

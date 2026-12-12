@@ -1,0 +1,33 @@
+{
+  "standard": "ASME",
+  "file_count": 2,
+  "rule_count": 126,
+  "families": {
+    "Y14.5-2009": {
+      "file": "ASME-Y14.5-2009.json",
+      "editions": [
+        "2009"
+      ],
+      "rules": 15
+    },
+    "Y14.5-2018": {
+      "file": "ASME-Y14.5-2018.json",
+      "editions": [
+        "2018"
+      ],
+      "rules": 111
+    }
+  },
+  "by_severity": {
+    "MAJOR": 112,
+    "MINOR": 9,
+    "CRITICAL": 5
+  },
+  "by_category": {
+    "GD&T": 93,
+    "Tolerancing": 11,
+    "Datums": 15,
+    "Dimensioning": 5,
+    "Notes": 2
+  }
+}
