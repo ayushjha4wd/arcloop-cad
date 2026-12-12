@@ -206,5 +206,8 @@ def main() -> None:
     import uvicorn
     port = int(os.environ.get("ARCLOOP_PORT", "8765"))
     WORKDIR.mkdir(parents=True, exist_ok=True)
-    print(f"Arcloop CAD → http://127.0.0.1:{port}  (kernel={get_backend().name}, tools={len(registry.tools)})")
+    try:   # windowed/frozen builds may have no console, or a non-UTF-8 one
+        print(f"Arcloop CAD -> http://127.0.0.1:{port}  (kernel={get_backend().name}, tools={len(registry.tools)})", flush=True)
+    except Exception:
+        pass
     uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
