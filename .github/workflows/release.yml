@@ -15,7 +15,7 @@ jobs:
           - os: windows-latest
             triple: x86_64-pc-windows-msvc
             ext: .exe
-          - os: macos-14
+          - os: macos-latest
             triple: aarch64-apple-darwin
             ext: ""
           - os: ubuntu-22.04
@@ -23,8 +23,8 @@ jobs:
             ext: ""
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.11" }
       - uses: dtolnay/rust-toolchain@stable
       - name: Linux system libraries
@@ -56,7 +56,7 @@ jobs:
         run: |
           cargo install tauri-cli --version "^2" --locked
           cargo tauri build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: arcloop-cad-${{ matrix.triple }}
           path: |
